@@ -3,136 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b06">
+<meta name="theme-color" content="#060905">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>RC Command</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Control panel for a Bluetooth RC car with an ESP32. Shows a live military-style radar sweep and has buttons for horn, siren, flashlight, LEDs, light patterns, a flashlight servo and a cooling fan. Dark green phosphor look, opens in a Web Bluetooth browser such as Bluefy on iPhone. Includes a demo mode with a simulated car.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Saira+Stencil+One&family=Share+Tech+Mono&display=swap">
 <style>
-/* Layout: sticky title bar + tab strip, one scrolling column of olive panels, radar on top.
-   Deliberately a single dark look (night-vision green on olive black), so no light theme. */
+/* Tactical console: night-vision green on olive black. Stencil headings, mono data.
+   Layout: sticky title + tabs, then status strip, then one column of notched olive panels. */
 :root{
-  --bg:#070b06; --panel:#0e160c; --olive:#3a4a28; --green:#4dff3c; --amber:#ffb300;
-  --red:#ff4136; --dim:#8ba676;
-  --display:'Chakra Petch','Arial Narrow',system-ui,sans-serif;
+  --bg:#060905; --panel:#0b130a; --panel2:#111d0e; --olive:#3a4a28; --olive2:#27331a;
+  --green:#4dff3c; --gdim:#2f9d25; --amber:#ffb300; --red:#ff4136; --dim:#8ba676; --text:#c4f3b8;
+  --stencil:'Saira Stencil One','Arial Black',Impact,system-ui,sans-serif;
+  --label:'Chakra Petch','Arial Narrow',system-ui,sans-serif;
   --mono:'Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{background:var(--bg)}
-body{
-  color:var(--green);font-family:var(--mono);font-size:14px;
-  padding-block:0 24px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  -webkit-tap-highlight-color:transparent;
-}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.35 var(--mono);
+  padding:0 max(14px,env(safe-area-inset-right,0px)) 28px max(14px,env(safe-area-inset-left,0px));
+  -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* ---- header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--panel);
-  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)));
-  padding:10px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--olive)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{margin:0;font:700 16px/1.2 var(--display);letter-spacing:.18em;color:var(--green)}
-.pill{border:1px solid var(--red);color:var(--red);background:#ff413618;padding:3px 10px;font-size:12px;letter-spacing:.1em}
+  margin:0 calc(-1*max(14px,env(safe-area-inset-right,0px))) 0 calc(-1*max(14px,env(safe-area-inset-left,0px)));
+  padding:8px max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--olive)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font:400 19px/1.1 var(--stencil);letter-spacing:.12em;color:var(--green);text-shadow:0 0 10px #4dff3c55}
+h1 small{display:block;font:500 10px var(--label);letter-spacing:.32em;color:var(--dim);text-shadow:none;margin-top:2px}
+.pill{border:1px solid var(--red);color:var(--red);background:#ff413618;padding:3px 9px;font:700 12px var(--label);letter-spacing:.14em}
 .pill.on{border-color:var(--green);color:var(--green);background:#4dff3c18}
 .pill.mid{border-color:var(--amber);color:var(--amber);background:#ffb30018}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px}
-.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;color:var(--dim);
-  font:700 13px var(--display);letter-spacing:.14em;cursor:pointer}
-.tab[aria-selected=true]{color:var(--green);border-bottom-color:var(--green)}
-.conn{display:flex;align-items:center;gap:10px;padding:10px 0;color:var(--dim);font-size:12px;letter-spacing:.06em}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);margin-top:6px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0 9px;color:var(--dim);
+  font:700 11.5px var(--label);letter-spacing:.1em;cursor:pointer}
+.tab[aria-selected=true]{color:var(--green);border-bottom-color:var(--green);text-shadow:0 0 8px #4dff3c66}
+
+.conn{display:flex;align-items:center;gap:8px;padding:10px 0 8px;color:var(--dim);font-size:12px;letter-spacing:.05em}
 .conn span{flex:1;min-width:0;overflow-wrap:anywhere}
-.btn{border:1px solid var(--olive);background:none;color:var(--dim);padding:10px 14px;cursor:pointer;letter-spacing:.1em;font-weight:700}
+.btn{border:1px solid var(--olive);background:none;color:var(--dim);padding:9px 12px;cursor:pointer;letter-spacing:.1em;font:700 12px var(--label)}
 .btn.go{background:var(--green);border-color:var(--green);color:#000}
 .btn.demo{color:var(--amber);border-color:var(--amber)}
-main{padding-top:12px;max-width:640px;margin-inline:auto}
-section[hidden]{display:none}
-.panel{border:1px solid var(--olive);background:var(--panel);margin-bottom:12px}
-.panel>h2{margin:0;padding:6px 12px;background:#3a4a2899;font:700 12px var(--display);letter-spacing:.2em;color:var(--green)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}
+.cell{border:1px solid var(--olive2);background:var(--panel);padding:5px 6px;min-width:0}
+.cell small{display:block;color:var(--dim);font:500 9px var(--label);letter-spacing:.2em}
+.cell b{display:block;font:400 14px var(--mono);margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cell b.ok{color:var(--green)}.cell b.warn{color:var(--amber)}.cell b.bad{color:var(--red)}.cell b.off{color:var(--dim)}
+@keyframes blink{50%{opacity:.35}}
+.blink{animation:blink .6s steps(2) infinite}
+
+main{max-width:640px;margin:0 auto}
+
+/* ---- panels */
+.panel{position:relative;border:1px solid var(--olive);background:var(--panel);margin-bottom:12px}
+.panel::before,.panel::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--green);opacity:.7}
+.panel::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.panel::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.panel>h2{margin:0;padding:6px 14px;background:linear-gradient(90deg,#3a4a28cc,#3a4a2833);font:400 13px var(--stencil);letter-spacing:.2em;color:var(--green)}
 .panel>div{padding:12px;display:grid;gap:10px}
+.panel.hazard>h2{background:repeating-linear-gradient(-45deg,#ffb300 0 10px,#0b130a 10px 20px);color:#000;text-shadow:0 0 3px #fff9}
 .note{color:var(--dim);font-size:12px;line-height:1.5;margin:0}
-.lbl{color:var(--dim);font-size:11px;letter-spacing:.2em}
+.lbl{color:var(--dim);font:500 11px var(--label);letter-spacing:.22em}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
 .tog{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--olive);
-  background:none;color:var(--dim);font-weight:700;letter-spacing:.08em;cursor:pointer;text-align:left}
-.tog i{width:10px;height:10px;border-radius:50%;background:var(--olive);flex:none}
+  background:none;color:var(--dim);font:700 13px var(--label);letter-spacing:.1em;cursor:pointer;text-align:left}
+.tog i{width:10px;height:10px;border-radius:50%;background:var(--olive2);flex:none;box-shadow:inset 0 0 0 1px var(--olive)}
 .tog b{margin-left:auto}
-.tog[aria-pressed=true]{color:var(--c,var(--green));border-color:var(--c,var(--green));background:color-mix(in srgb,var(--c,var(--green)) 15%,transparent)}
-.tog[aria-pressed=true] i{background:var(--c,var(--green))}
+.tog[aria-pressed=true]{color:var(--c,var(--green));border-color:var(--c,var(--green));background:color-mix(in srgb,var(--c,var(--green)) 14%,transparent)}
+.tog[aria-pressed=true] i{background:var(--c,var(--green));box-shadow:0 0 8px var(--c,var(--green))}
 .seg{display:flex;gap:6px}
-.seg button{flex:1;min-width:0;height:42px;border:1px solid var(--olive);background:none;color:var(--dim);font-weight:700;font-size:12px;cursor:pointer}
-.seg button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#4dff3c33}
+.seg button{flex:1;min-width:0;height:42px;border:1px solid var(--olive);background:none;color:var(--dim);font:700 12px var(--label);letter-spacing:.06em;cursor:pointer}
+.seg button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#4dff3c2e}
+.seg.red button[aria-pressed=true]{color:var(--red);border-color:var(--red);background:#ff413622}
+.locked .needs-arm{opacity:.4}
+
 .reads{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.read{border:1px solid var(--olive);background:var(--panel);padding:8px 4px;text-align:center}
-.read small{display:block;color:var(--dim);font-size:10px;letter-spacing:.2em}
-.read b{display:block;font:700 20px var(--display);margin-top:4px;font-variant-numeric:tabular-nums}
-.screen{border:1px solid var(--olive);background:#000}
-.screen.alert{border:2px solid var(--red)}
+.read{border:1px solid var(--olive2);background:var(--panel);padding:7px 4px;text-align:center}
+.read small{display:block;color:var(--dim);font:500 10px var(--label);letter-spacing:.2em}
+.read b{display:block;font:400 21px var(--mono);margin-top:3px;font-variant-numeric:tabular-nums}
+.read em{display:block;font-style:normal;color:var(--dim);font-size:10px;margin-top:1px;min-height:12px}
+
+.screen{position:relative;border:1px solid var(--olive);background:#000;box-shadow:inset 0 0 40px #4dff3c14}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,#0000 0 2px,#00000038 2px 3px)}
+.screen.alert{border:2px solid var(--red);box-shadow:inset 0 0 40px #ff413633}
 canvas{display:block;width:100%;aspect-ratio:1.8;max-width:100%}
-.warn{color:var(--red);text-align:center;font:700 14px var(--display);letter-spacing:.3em;margin:8px 0 0}
+.warn{color:var(--red);text-align:center;font:400 15px var(--stencil);letter-spacing:.3em;margin:8px 0 0}
+
+.crow{display:grid;grid-template-columns:34px 1fr 1fr 44px;gap:6px;align-items:center;width:100%;border:1px solid var(--olive2);
+  background:none;padding:9px 10px;text-align:left;cursor:pointer;font-size:13px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.crow.near{border-color:var(--red);color:var(--red)}
+.crow span:last-child{text-align:right;color:var(--dim)}
+.empty{color:var(--dim);font-size:12px;padding:6px 0}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{min-height:64px;border:1px solid var(--olive);background:var(--panel2);cursor:pointer;text-align:left;padding:8px 12px}
+.mode b{display:block;font:400 15px var(--stencil);letter-spacing:.12em;color:var(--green)}
+.mode small{display:block;color:var(--dim);font-size:11px;margin-top:3px;line-height:1.3}
+.mode.hot{border-color:var(--amber)}.mode.hot b{color:var(--amber)}
+.mode.sel{box-shadow:inset 0 0 0 2px var(--green)}
+
 .horn{position:relative;width:100%;height:84px;border:2px solid var(--green);background:#4dff3c1f;color:var(--green);
-  font:700 20px var(--display);letter-spacing:.2em;cursor:pointer;overflow:hidden}
+  font:400 22px var(--stencil);letter-spacing:.18em;cursor:pointer;overflow:hidden}
 .horn.act{border-color:var(--amber);color:var(--amber);background:#ffb3004d}
 .horn.dis{opacity:.4}
 .horn i{position:absolute;left:0;bottom:0;height:6px;background:var(--amber);width:0}
 .range{display:flex;align-items:center;gap:12px}
 input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
-.val{width:56px;text-align:right;font-weight:700}
-.kv{display:flex;gap:10px}.kv span:first-child{width:110px;color:var(--dim);flex:none}.kv span:last-child{min-width:0;overflow-wrap:anywhere}
-.off{width:100%;height:56px;border:2px solid var(--red);background:#ff413626;color:var(--red);font:700 18px var(--display);letter-spacing:.35em;cursor:pointer}
-.warnbox{border:1px solid var(--amber);color:var(--amber);padding:10px 12px;margin:12px 0;font-size:12px;line-height:1.5}
-:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-</style>
+.val{width:60px;text-align:right;font-weight:700}
+.kv{display:flex;gap:10px}.kv span:first-child{width:112px;color:var(--dim);flex:none}.kv span:last-child{min-width:0;overflow-wrap:anywhere}
+.off{width:100%;height:58px;border:2px solid var(--red);background:#ff413626;color:var(--red);font:400 20px var(--stencil);letter-spacing:.3em;cursor:pointer}
 
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lamp{border:1px solid var(--olive2);padding:8px 2px;text-align:center;font:700 10px var(--label);letter-spacing:.1em;color:var(--dim)}
+.lamp i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 6px;background:var(--olive2)}
+.lamp.on{color:var(--green)}.lamp.on i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.lamp.amb{color:var(--amber)}.lamp.amb i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.lamp.red{color:var(--red)}.lamp.red i{background:var(--red);box-shadow:0 0 8px var(--red)}
+.log{height:230px;overflow:auto;border:1px solid var(--olive2);background:#030502;padding:8px;font-size:12px;line-height:1.5}
+.log div{white-space:pre-wrap;overflow-wrap:anywhere}
+.log .t{color:var(--dim)}.log .ok{color:var(--green)}.log .warn{color:var(--amber)}.log .err{color:var(--red)}
+.warnbox{border:1px solid var(--amber);color:var(--amber);padding:10px 12px;margin:0 0 12px;font-size:12px;line-height:1.5}
+</style>
 </head>
 <body>
+
 <div class="top">
-  <div class="bar"><h1>RC-CAR // COMMAND</h1><span class="pill" id="pill">OFFLINE</span></div>
-  <div class="conn"><span id="msg">NOT CONNECTED</span><button class="btn demo" id="demoBtn">DEMO</button><button class="btn go" id="connBtn">CONNECT</button></div>
+  <div class="bar"><h1>RC-01 // COMMAND<small>TACTICAL CONTROL CONSOLE</small></h1><span class="pill" id="pill">OFFLINE</span></div>
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" aria-selected="true" data-t="radar">RADAR</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="ops">OPS</button>
     <button class="tab" role="tab" aria-selected="false" data-t="audio">AUDIO</button>
     <button class="tab" role="tab" aria-selected="false" data-t="lights">LIGHTS</button>
     <button class="tab" role="tab" aria-selected="false" data-t="system">SYSTEM</button>
   </div>
 </div>
 
-<main>
-  <div class="warnbox" id="nobt" hidden>This browser cannot use Bluetooth. On iPhone, open this page in the free <b>Bluefy</b> browser. You can still tap DEMO to try the screens with a simulated car.</div>
+<div class="conn"><span id="msg">NOT CONNECTED</span><button class="btn demo" id="demoBtn">DEMO</button><button class="btn go" id="connBtn">CONNECT</button></div>
+<div class="strip">
+  <div class="cell"><small>LOCAL TIME</small><b id="cTime" class="off">--:--:--</b></div>
+  <div class="cell"><small>MISSION T+</small><b id="cMis" class="off">--:--:--</b></div>
+  <div class="cell"><small>LINK AGE</small><b id="cLink" class="off">--</b></div>
+  <div class="cell"><small>THREAT</small><b id="cThreat" class="off">OFFLINE</b></div>
+</div>
 
+<main id="main">
+  <div class="warnbox" id="nobt" hidden>This browser cannot use Bluetooth. On iPhone, open this page in the free <b>Bluefy</b> browser. You can still tap DEMO to try the console with a simulated car.</div>
+
+  <!-- ===================== RADAR ===================== -->
   <section id="s-radar">
     <div class="reads">
-      <div class="read"><small>BEARING</small><b id="rBear">90°</b></div>
-      <div class="read"><small>LAST</small><b id="rLast">--</b></div>
-      <div class="read"><small>NEAREST</small><b id="rNear">--</b></div>
+      <div class="read"><small>BEARING</small><b id="rBear">90°</b><em>&nbsp;</em></div>
+      <div class="read"><small>LAST RANGE</small><b id="rLast">--</b><em>&nbsp;</em></div>
+      <div class="read"><small>NEAREST</small><b id="rNear">--</b><em id="rNearSub">&nbsp;</em></div>
     </div>
     <div class="screen" id="screen"><canvas id="cv" role="img" aria-label="Radar display, 180 degree sweep"></canvas></div>
-    <p class="warn" id="warn" hidden>!! PROXIMITY ALERT !!</p>
-    <div class="panel" style="margin-top:12px"><h2>SCAN CONTROL</h2><div>
+    <p class="warn blink" id="warn" hidden>!! PROXIMITY ALERT !!</p>
+
+    <div class="panel" style="margin-top:12px"><h2>CONTACTS</h2><div>
+      <div id="contacts"></div>
+      <p class="note">Tap a contact to aim the flashlight at it.</p>
+    </div></div>
+
+    <div class="panel"><h2>SCAN CONTROL</h2><div>
       <button class="tog" id="radarTog" aria-pressed="false"><i></i>RADAR SCAN<b>OFF</b></button>
+      <button class="tog" id="holdTog" aria-pressed="false" style="--c:var(--amber)"><i></i>HOLD DISPLAY (FREEZE)<b>OFF</b></button>
       <div class="lbl">RANGE (cm)</div>
       <div class="seg" id="rangeSeg"><button data-v="100">100</button><button data-v="200">200</button><button data-v="300">300</button></div>
       <div class="lbl">SWEEP SPEED</div>
       <div class="seg" id="speedSeg"><button data-v="1">SLOW</button><button data-v="2">MEDIUM</button><button data-v="3">FAST</button></div>
+      <div class="lbl">CONTACT PERSISTENCE</div>
+      <div class="seg" id="lifeSeg"><button data-v="1500">SHORT</button><button data-v="2500">MEDIUM</button><button data-v="5000">LONG</button></div>
+      <div class="lbl">ALERT DISTANCE</div>
+      <div class="range"><input type="range" id="alertCm" min="10" max="100" step="5" aria-label="Alert distance"><span class="val" id="alertVal">30 cm</span></div>
+      <button class="tog" id="soundTog" aria-pressed="false" style="--c:var(--amber)"><i></i>ALERT TONE (PHONE)<b>OFF</b></button>
       <button class="tog" id="mirrorTog" aria-pressed="false" style="--c:var(--amber)"><i></i>FLIP LEFT / RIGHT<b>OFF</b></button>
     </div></div>
   </section>
 
+  <!-- ===================== OPS ===================== -->
+  <section id="s-ops" hidden>
+    <div class="panel"><h2>CONTROL LOCK</h2><div>
+      <button class="tog" id="lockTog" aria-pressed="false" style="--c:var(--red)"><i></i>CONTROLS SAFE (LOCKED)<b>OFF</b></button>
+      <p class="note">When SAFE is on, horn, siren and mission modes are blocked so nothing sounds by accident. ALL OFF always works.</p>
+    </div></div>
+
+    <div class="panel" id="modePanel"><h2>MISSION MODES</h2><div>
+      <div class="modes needs-arm">
+        <button class="mode" data-m="patrol"><b>PATROL</b><small>Radar on, fan on, LEDs slow blink</small></button>
+        <button class="mode" data-m="stealth"><b>STEALTH</b><small>All lights off, radar on, quiet</small></button>
+        <button class="mode" data-m="night"><b>NIGHT OPS</b><small>Flashlight steady, radar on</small></button>
+        <button class="mode hot" data-m="pursuit"><b>PURSUIT</b><small>Siren, police flash, police LEDs</small></button>
+      </div>
+      <button class="mode" data-m="stand" style="width:100%;min-height:52px"><b>STAND DOWN</b><small>Everything off, flashlight centred</small></button>
+      <div class="row2"><span class="lbl">ACTIVE MODE</span><b id="modeLbl">NONE</b></div>
+    </div></div>
+
+    <div class="panel"><h2>FLASHLIGHT AUTOPILOT</h2><div>
+      <div class="seg" id="aimSeg"><button data-v="off">MANUAL</button><button data-v="track">TRACK NEAREST</button><button data-v="sweep">SEARCHLIGHT</button></div>
+      <button class="tog" id="invertTog" aria-pressed="false" style="--c:var(--amber)"><i></i>INVERT AIM DIRECTION<b>OFF</b></button>
+      <p class="note">TRACK NEAREST points the flashlight at the closest radar contact (radar must be on). SEARCHLIGHT sweeps it left and right on its own. Any manual aim on the Lights tab stops the autopilot.</p>
+    </div></div>
+
+    <div class="panel"><h2>PROXIMITY AUTO-RESPONSE</h2><div>
+      <div class="lbl">WHEN A CONTACT IS CLOSER THAN THE ALERT DISTANCE</div>
+      <div class="seg red" id="autoSeg"><button data-v="off">NONE</button><button data-v="led">LED STROBE</button><button data-v="flash">FLASH STROBE</button><button data-v="horn">HORN</button></div>
+      <p class="note">The previous light settings come back about 3 seconds after the contact clears. The horn repeats at most once every 6 seconds. Set the alert distance on the Radar tab.</p>
+    </div></div>
+  </section>
+
+  <!-- ===================== AUDIO ===================== -->
   <section id="s-audio" hidden>
-    <div class="panel"><h2>HORN / SIREN</h2><div>
+    <div class="panel"><h2>HORN / SIREN</h2><div class="needs-arm">
       <button class="horn" id="horn"><span id="hornTxt">HORN  (2 SEC)</span><i id="hornBar"></i></button>
       <button class="tog" id="sirenTog" aria-pressed="false" style="--c:var(--red)"><i></i>POLICE SIREN<b>OFF</b></button>
       <p class="note">The music pauses for the horn (2 seconds) and while the siren is on, then it resumes by itself.</p>
     </div></div>
     <div class="panel"><h2>VOLUME</h2><div><div class="range"><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volume"><span class="val" id="volVal">70%</span></div></div></div>
-    <div class="panel"><h2>MUSIC</h2><div>
+    <div class="panel"><h2>MUSIC LINK</h2><div>
       <div class="kv"><span>PHONE AUDIO</span><span id="phoneAud">NOT LINKED</span></div>
-      <p class="note">To play music: open the iPhone Settings app, Bluetooth, tap "RC-CAR Audio" once to pair, then play anything in any music app.</p>
+      <p class="note">To play music: iPhone Settings > Bluetooth, connect the speaker entry named RC-CAR, then play anything and choose RC-CAR as the audio output.</p>
     </div></div>
   </section>
 
+  <!-- ===================== LIGHTS ===================== -->
   <section id="s-lights" hidden>
     <div class="panel"><h2>FLASHLIGHT</h2><div>
       <button class="tog" id="flashTog" aria-pressed="false"><i></i>FLASHLIGHT<b>OFF</b></button>
@@ -142,6 +240,7 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
     <div class="panel"><h2>FLASHLIGHT AIM (SERVO)</h2><div>
       <div class="seg" id="servoSeg"><button data-v="0">0°</button><button data-v="90">90°</button><button data-v="180">180°</button></div>
       <div class="range"><input type="range" id="servo" min="0" max="180" step="1" aria-label="Flashlight angle"><span class="val" id="servoVal">90°</span></div>
+      <p class="note" id="aimNote" hidden>Autopilot is flying the flashlight. Moving the slider here takes manual control.</p>
     </div></div>
     <div class="panel"><h2>LED BAR</h2><div>
       <button class="tog led" data-i="0" aria-pressed="false" style="--c:var(--amber)"><i></i>LED 1<b>OFF</b></button>
@@ -153,13 +252,36 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
     </div></div>
   </section>
 
+  <!-- ===================== SYSTEM ===================== -->
   <section id="s-system" hidden>
+    <div class="panel hazard"><h2>EMERGENCY</h2><div><button class="off" id="allOff">ALL OFF</button></div></div>
+    <div class="panel"><h2>SYSTEMS BOARD</h2><div>
+      <div class="board" id="board">
+        <div class="lamp" data-k="link"><i></i>LINK</div>
+        <div class="lamp" data-k="radar"><i></i>RADAR</div>
+        <div class="lamp" data-k="audio"><i></i>MUSIC</div>
+        <div class="lamp" data-k="siren"><i></i>SIREN</div>
+        <div class="lamp" data-k="flash"><i></i>FLASH</div>
+        <div class="lamp" data-k="leds"><i></i>LEDS</div>
+        <div class="lamp" data-k="fan"><i></i>FAN</div>
+        <div class="lamp" data-k="auto"><i></i>AUTO</div>
+      </div>
+    </div></div>
     <div class="panel"><h2>COOLING</h2><div><button class="tog" id="fanTog" aria-pressed="false"><i></i>COOLING FAN (12 V)<b>OFF</b></button></div></div>
-    <div class="panel"><h2>EMERGENCY</h2><div><button class="off" id="allOff">ALL OFF</button></div></div>
-    <div class="panel"><h2>LINK</h2><div>
+    <div class="panel"><h2>LINK TELEMETRY</h2><div>
       <div class="kv"><span>STATUS</span><span id="sysMsg">NOT CONNECTED</span></div>
-      <div class="kv"><span>CAR</span><span>RC-CAR</span></div>
+      <div class="kv"><span>LINK AGE</span><span id="mLink">--</span></div>
+      <div class="kv"><span>RADAR RATE</span><span id="mRate">--</span></div>
+      <div class="kv"><span>MISSION TIME</span><span id="mUp">--</span></div>
       <p class="note">If the car loses contact for 3 seconds it switches everything off by itself: horn, siren, lights, fan and radar. Keep this page open on screen while driving.</p>
+    </div></div>
+    <div class="panel"><h2>DISPLAY</h2><div>
+      <button class="tog" id="wakeTog" aria-pressed="false" style="--c:var(--amber)"><i></i>KEEP SCREEN AWAKE<b>OFF</b></button>
+      <button class="tog" id="verboseTog" aria-pressed="false" style="--c:var(--amber)"><i></i>SHOW RAW COMMANDS IN LOG<b>OFF</b></button>
+    </div></div>
+    <div class="panel"><h2>OPERATIONS LOG</h2><div>
+      <div class="log" id="log" role="log" aria-live="off"></div>
+      <div class="seg"><button id="logCopy">COPY LOG</button><button id="logClear">CLEAR LOG</button></div>
     </div></div>
   </section>
 </main>
@@ -167,116 +289,126 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
 <script>
 (function(){
 'use strict';
-var NUS='6e400001-b5a3-f393-e0a9-e50e24dcca9e', RXU='6e400002-b5a3-f393-e0a9-e50e24dcca9e', TXU='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
-var HORN_MS=2000, BLIP_MS=2500, CLOSE_CM=30;
-var $=function(id){return document.getElementById(id)};
-var now=function(){return performance.now()};
+const NUS='6e400001-b5a3-f393-e0a9-e50e24dcca9e', RXU='6e400002-b5a3-f393-e0a9-e50e24dcca9e', TXU='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+const HORN_MS=2000;
+const $=id=>document.getElementById(id);
+const now=()=>performance.now();
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+const p2=n=>(n<10?'0':'')+n;
+const hms=s=>{s=Math.max(0,Math.floor(s));return p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60);};
 
-// ---------------------------------------------------------- state
-var S={link:'off',msg:'NOT CONNECTED',flash:false,leds:[false,false,false],fan:false,siren:false,hornCar:false,
-  radar:false,servo:90,patF:1,patL:1,vol:70,range:200,speed:3,phone:false,hornUntil:0,
-  blips:[],trail:[],sweep:90,last:-1,mirror:false,ignoreUntil:0};
-var transport=null, hb=null, rxBuf='', lastServoSend=0, lastVolSend=0, demo=null;
+// ------------------------------------------------------------------ state
+const S={link:'off',msg:'NOT CONNECTED',
+  flash:false,leds:[false,false,false],fan:false,siren:false,hornCar:false,radar:false,servo:90,patF:1,patL:1,vol:70,
+  range:200,speed:3,phone:false,hornUntil:0,
+  blips:[],trail:[],sweep:90,last:-1,
+  mirror:false,hold:false,holdT:0,life:2500,alertCm:30,sound:false,autoAct:'off',aim:'off',invert:false,locked:false,verbose:false,
+  mode:'NONE',ignoreUntil:0,lastRx:0,connectedAt:0,rate:0};
+let transport=null, hb=null, rxBuf='', lastServoSend=0, lastVolSend=0, demo=null, rcount=0, userClosed=false, busy=false;
+const connected=()=>S.link==='on';
 
-function clamp(v,a,b){return v<a?a:(v>b?b:v)}
-function connected(){return S.link==='on'}
+// ------------------------------------------------------------------ settings (remembered on this phone)
+const KEYS=['mirror','life','alertCm','sound','autoAct','invert','verbose'];
+function loadPrefs(){ try{ const o=JSON.parse(localStorage.getItem('rc01')||'{}'); KEYS.forEach(k=>{ if(k in o) S[k]=o[k]; }); }catch(e){} S.life=[1500,2500,5000].includes(S.life)?S.life:2500; S.alertCm=clamp(+S.alertCm||30,10,100); }
+function savePrefs(){ try{ const o={}; KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem('rc01',JSON.stringify(o)); }catch(e){} }
 
-// ---------------------------------------------------------- transport
-function send(line){ if(transport&&connected()) transport.send(line); }
+// ------------------------------------------------------------------ operations log
+const logEl=$('log'), logLines=[];
+function log(msg,kind){
+  const d=new Date(), t=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
+  logLines.push(t+'  '+msg); if(logLines.length>300) logLines.shift();
+  const row=document.createElement('div'); row.className=kind||'';
+  row.innerHTML='<span class="t"></span> <span></span>';
+  row.children[0].textContent=t; row.children[1].textContent=msg;
+  logEl.appendChild(row); while(logEl.children.length>150) logEl.removeChild(logEl.firstChild);
+  logEl.scrollTop=logEl.scrollHeight;
+}
+
+// ------------------------------------------------------------------ phone alert tone
+let actx=null;
+function ensureAudio(){ try{ if(!actx){ const C=window.AudioContext||window.webkitAudioContext; if(C) actx=new C(); } if(actx&&actx.state==='suspended') actx.resume(); }catch(e){} }
+function beep(freq,ms){ if(!actx) return; try{ const o=actx.createOscillator(), g=actx.createGain(); o.type='square'; o.frequency.value=freq; g.gain.value=0.06; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+ms/1000); }catch(e){} }
+document.addEventListener('pointerdown',ensureAudio,{passive:true});
+
+// ------------------------------------------------------------------ transport
+function send(line){ if(transport&&connected()){ transport.send(line); if(S.verbose) log('TX  '+line,''); } }
 function cmd(line){ S.ignoreUntil=now()+600; send(line); render(); }
-
 function onBytes(text){
-  rxBuf+=text; var i;
-  while((i=rxBuf.indexOf('\n'))>=0){
-    var line=rxBuf.slice(0,i).trim(); rxBuf=rxBuf.slice(i+1);
-    if(line) parse(line);
-  }
+  rxBuf+=text; let i;
+  while((i=rxBuf.indexOf('\n'))>=0){ const line=rxBuf.slice(0,i).trim(); rxBuf=rxBuf.slice(i+1); if(line) parse(line); }
   if(rxBuf.length>200) rxBuf='';
 }
 function parse(line){
-  var p=line.split(',');
-  if(p[0]==='R'&&p.length>=3){
-    var a=parseInt(p[1],10), d=parseInt(p[2],10);
-    if(!isNaN(a)&&!isNaN(d)) onRadar(clamp(a,0,180),d);
-  } else if(p[0]==='S'&&p.length>=16){ applyStatus(p); }
+  S.lastRx=now();
+  const p=line.split(',');
+  if(p[0]==='R'&&p.length>=3){ const a=parseInt(p[1],10), d=parseInt(p[2],10); rcount++; if(!isNaN(a)&&!isNaN(d)) onRadar(clamp(a,0,180),d); }
+  else if(p[0]==='S'&&p.length>=16){ applyStatus(p); }
 }
 function onRadar(a,d){
-  var t=now(); S.sweep=a; S.last=d;
-  S.blips=S.blips.filter(function(b){return Math.abs(b.a-a)>1&&t-b.t<=BLIP_MS});
+  if(S.hold) return;
+  const t=now(); S.sweep=a; S.last=d;
+  S.blips=S.blips.filter(b=>Math.abs(b.a-a)>1&&t-b.t<=5200);
   if(d>0) S.blips.push({a:a,d:d,t:t});
   S.trail.push({a:a,t:t}); if(S.trail.length>24) S.trail.shift();
-  renderReadouts();
 }
 function applyStatus(p){
-  var b=function(i){return p[i]==='1'}, n=function(i,d){var v=parseInt(p[i],10);return isNaN(v)?d:v};
-  S.phone=b(15);
+  const b=i=>p[i]==='1', n=(i,d)=>{const v=parseInt(p[i],10);return isNaN(v)?d:v;};
+  const wasPhone=S.phone; S.phone=b(15);
+  if(S.phone!==wasPhone) log(S.phone?'MUSIC LINK: phone audio connected':'MUSIC LINK: phone audio lost',S.phone?'ok':'warn');
   if(now()>=S.ignoreUntil){
     S.flash=b(1); S.leds=[b(2),b(3),b(4)]; S.fan=b(5); S.siren=b(6); S.hornCar=b(7);
-    var r=b(8); if(S.radar&&!r){S.blips=[];S.trail=[];} S.radar=r;
+    const r=b(8); if(S.radar&&!r){S.blips=[];S.trail=[];} S.radar=r;
     S.servo=clamp(n(9,S.servo),0,180); S.patF=clamp(n(10,S.patF),1,5); S.patL=clamp(n(11,S.patL),1,5);
     S.vol=clamp(n(12,S.vol),0,100); S.range=clamp(n(13,S.range),30,400); S.speed=clamp(n(14,S.speed),1,3);
   }
   render();
 }
-function resetState(){
+function resetCar(){
   S.flash=false;S.leds=[false,false,false];S.fan=false;S.siren=false;S.hornCar=false;S.radar=false;
   S.servo=90;S.patF=1;S.patL=1;S.vol=70;S.range=200;S.speed=3;S.phone=false;S.hornUntil=0;
-  S.blips=[];S.trail=[];S.sweep=90;S.last=-1;
+  S.blips=[];S.trail=[];S.sweep=90;S.last=-1;S.hold=false;S.aim='off';S.mode='NONE';auto.active=false;
 }
 function setLink(l,m){S.link=l;S.msg=m;render();}
 
-// ---- real car over Web Bluetooth
 function BleTransport(){
-  var dev=null, rx=null, queue=Promise.resolve(), enc=new TextEncoder(), dec=new TextDecoder();
+  let dev=null, rx=null, queue=Promise.resolve(); const enc=new TextEncoder(), dec=new TextDecoder(); const me=this;
   this.connect=async function(){
     dev=await navigator.bluetooth.requestDevice({filters:[{services:[NUS]},{name:'RC-CAR'}],optionalServices:[NUS]});
     dev.addEventListener('gattserverdisconnected',function(){ if(transport===me) lost(); });
     setLink('busy','LINKING ...');
-    var srv=await dev.gatt.connect();
-    var svc=await srv.getPrimaryService(NUS);
-    rx=await svc.getCharacteristic(RXU);
-    var tx=await svc.getCharacteristic(TXU);
+    const srv=await dev.gatt.connect(); const svc=await srv.getPrimaryService(NUS);
+    rx=await svc.getCharacteristic(RXU); const tx=await svc.getCharacteristic(TXU);
     tx.addEventListener('characteristicvaluechanged',function(e){ onBytes(dec.decode(e.target.value.buffer)); });
     await tx.startNotifications();
   };
   this.send=function(line){
-    var data=enc.encode(line+'\n'); var c=rx; if(!c) return;
-    queue=queue.then(function(){
-      return (c.writeValueWithoutResponse?c.writeValueWithoutResponse(data):c.writeValue(data));
-    }).catch(function(){});
+    const data=enc.encode(line+'\n'); const c=rx; if(!c) return;
+    queue=queue.then(()=>c.writeValueWithoutResponse?c.writeValueWithoutResponse(data):c.writeValue(data)).catch(()=>{});
   };
   this.close=function(){ try{ if(dev&&dev.gatt.connected) dev.gatt.disconnect(); }catch(e){} };
-  var me=this;
 }
 
-// ---- simulated car (same protocol and behaviour as the firmware)
 function DemoTransport(){
-  var st={flash:0,l:[0,0,0],fan:0,siren:0,horn:0,radar:0,servo:90,pf:1,pl:1,vol:70,range:200,speed:3};
-  var ang=0, dir=1, timers=[], me=this, hornT=null;
-  var obstacles=[{a:35,d:120,w:14},{a:100,d:60,w:20},{a:150,d:22,w:10},{a:170,d:170,w:8}];
-  function out(s){ setTimeout(function(){ onBytes(s); },0); }
-  function status(){
-    out(['S',st.flash,st.l[0],st.l[1],st.l[2],st.fan,st.siren,st.horn,st.radar,st.servo,st.pf,st.pl,st.vol,st.range,st.speed,1].join(',')+'\n');
-  }
+  const st={flash:0,l:[0,0,0],fan:0,siren:0,horn:0,radar:0,servo:90,pf:1,pl:1,vol:70,range:200,speed:3};
+  let ang=0, dir=1, hornT=null, radarT=null; const t0=Date.now();
+  const fixed=[{a:35,d:120,w:14},{a:105,d:60,w:20},{a:150,d:22,w:10},{a:172,d:170,w:8}];
+  const out=s=>setTimeout(()=>onBytes(s),0);
+  const status=()=>out(['S',st.flash,st.l[0],st.l[1],st.l[2],st.fan,st.siren,st.horn,st.radar,st.servo,st.pf,st.pl,st.vol,st.range,st.speed,1].join(',')+'\n');
   function reading(a){
-    var best=-1;
-    obstacles.forEach(function(o){ if(Math.abs(o.a-a)<=o.w/2&&o.d<=st.range&&(best<0||o.d<best)) best=o.d+Math.round(Math.random()*3-1); });
+    const mover={a:62+38*Math.sin((Date.now()-t0)/3500),d:85+25*Math.sin((Date.now()-t0)/5200),w:12};
+    let best=-1; fixed.concat([mover]).forEach(o=>{ if(Math.abs(o.a-a)<=o.w/2&&o.d<=st.range&&(best<0||o.d<best)) best=Math.round(o.d+Math.random()*3-1); });
     return best;
   }
-  var stepMs={1:60,2:40,3:26};
-  function loop(){
-    if(st.radar){ out('R,'+ang+','+reading(ang)+'\n'); ang+=dir*3; if(ang>=180){ang=180;dir=-1;} else if(ang<=0){ang=0;dir=1;} }
-    timers.radar=setTimeout(loop,stepMs[st.speed]);
-  }
-  loop();
-  timers.st=setInterval(status,1000);
+  const stepMs={1:60,2:40,3:26};
+  (function loop(){ if(st.radar){ out('R,'+ang+','+reading(ang)+'\n'); ang+=dir*3; if(ang>=180){ang=180;dir=-1;} else if(ang<=0){ang=0;dir=1;} } radarT=setTimeout(loop,stepMs[st.speed]); })();
+  const si=setInterval(status,1000);
   this.send=function(line){
-    var p=line.split(','), c=p[0], a=p[1], b=p[2];
-    if(c==='HORN'){ if(!st.horn&&!st.siren){ st.horn=1; clearTimeout(hornT); hornT=setTimeout(function(){st.horn=0;status();},HORN_MS);} }
+    const p=line.split(','), c=p[0], a=p[1], b=p[2];
+    if(c==='HORN'){ if(!st.horn&&!st.siren){ st.horn=1; clearTimeout(hornT); hornT=setTimeout(()=>{st.horn=0;status();},HORN_MS);} }
     else if(c==='SIREN') st.siren=+a?1:0;
     else if(c==='VOL') st.vol=clamp(+a,0,100);
     else if(c==='FLASH') st.flash=+a?1:0;
-    else if(c==='LED'){ var i=+a-1; if(i>=0&&i<3) st.l[i]=+b?1:0; }
+    else if(c==='LED'){ const i=+a-1; if(i>=0&&i<3) st.l[i]=+b?1:0; }
     else if(c==='PAT'){ if(a==='F') st.pf=clamp(+b,1,5); else if(a==='L') st.pl=clamp(+b,1,5); }
     else if(c==='SERVO') st.servo=clamp(+a,0,180);
     else if(c==='FAN') st.fan=+a?1:0;
@@ -286,205 +418,300 @@ function DemoTransport(){
     else if(c!=='PING'&&c!=='GET') return;
     status();
   };
-  this.close=function(){ clearTimeout(timers.radar); clearInterval(timers.st); clearTimeout(hornT); };
+  this.close=function(){ clearTimeout(radarT); clearInterval(si); clearTimeout(hornT); };
 }
 
 function startSession(t,label){
-  transport=t; resetState(); rxBuf='';
-  setLink('on',label);
-  clearInterval(hb); hb=setInterval(function(){send('PING')},1000);
+  transport=t; resetCar(); rxBuf=''; S.lastRx=now(); S.connectedAt=now();
+  setLink('on',label); log(label,'ok');
+  clearInterval(hb); hb=setInterval(()=>send('PING'),1000);
   send('GET');
 }
 function lost(){
-  clearInterval(hb); hb=null; transport=null; resetState();
-  setLink('off',userClosed?'DISCONNECTED':'LINK LOST');
+  clearInterval(hb); hb=null; transport=null; resetCar();
+  setLink('off',userClosed?'DISCONNECTED':'LINK LOST'); log(userClosed?'LINK CLOSED BY OPERATOR':'LINK LOST - car failsafe switches everything off',userClosed?'':'err');
 }
-var userClosed=false, busy=false;
 async function connect(){
   if(busy||connected()) return; busy=true; userClosed=false;
-  var t=new BleTransport();
-  try{
-    setLink('busy','SELECT RC-CAR IN THE LIST ...');
-    await t.connect(); transport=t;
-    startSession(t,'LINK ESTABLISHED');
-  }catch(e){
-    t.close(); transport=null;
-    var m=(e&&e.name==='NotFoundError')?'NO CAR SELECTED':'LINK FAILED - TRY AGAIN';
-    setLink('off',m);
-  }finally{ busy=false; }
+  const t=new BleTransport();
+  try{ setLink('busy','SELECT RC-CAR IN THE LIST ...'); await t.connect(); transport=t; startSession(t,'LINK ESTABLISHED'); }
+  catch(e){ t.close(); transport=null; setLink('off',(e&&e.name==='NotFoundError')?'NO CAR SELECTED':'LINK FAILED - TRY AGAIN'); log('CONNECT FAILED: '+((e&&e.name)||'error'),'err'); }
+  finally{ busy=false; }
 }
-function disconnect(){
-  userClosed=true;
-  if(transport){ var t=transport; t.close(); if(t===demo){ demo=null; lost(); } }
-}
-function startDemo(){
-  if(connected()) return;
-  demo=new DemoTransport(); startSession(demo,'DEMO MODE - SIMULATED CAR');
-}
+function disconnect(){ userClosed=true; if(transport){ const t=transport; t.close(); if(t===demo){ demo=null; lost(); } } }
+function startDemo(){ if(connected()) return; demo=new DemoTransport(); startSession(demo,'DEMO MODE - SIMULATED CAR'); }
 
-// ---------------------------------------------------------- actions
-function act(fn){ return function(){ if(!connected()) return; fn.apply(null,arguments); }; }
-var A={
-  flash:act(function(v){S.flash=v;cmd('FLASH,'+(v?1:0));}),
-  led:act(function(i,v){S.leds[i]=v;cmd('LED,'+(i+1)+','+(v?1:0));}),
-  patF:act(function(p){S.patF=p;cmd('PAT,F,'+p);}),
-  patL:act(function(p){S.patL=p;cmd('PAT,L,'+p);}),
-  servo:act(function(a,force){S.servo=clamp(a,0,180);var t=now();
-    if(force||t-lastServoSend>=60){lastServoSend=t;cmd('SERVO,'+S.servo);}else render();}),
-  vol:act(function(v,force){S.vol=clamp(v,0,100);var t=now();
-    if(force||t-lastVolSend>=80){lastVolSend=t;cmd('VOL,'+S.vol);}else render();}),
-  fan:act(function(v){S.fan=v;cmd('FAN,'+(v?1:0));}),
-  siren:act(function(v){S.siren=v;cmd('SIREN,'+(v?1:0));}),
-  horn:act(function(){ if(S.siren||hornActive()) return; S.hornUntil=now()+HORN_MS; if(navigator.vibrate) try{navigator.vibrate(30)}catch(e){} cmd('HORN,1'); }),
-  radar:act(function(v){S.radar=v;if(!v){S.blips=[];S.trail=[];}cmd('RADAR,'+(v?1:0));}),
-  range:act(function(r){S.range=r;S.blips=[];cmd('RANGE,'+r);}),
-  speed:act(function(s){S.speed=s;cmd('SPEED,'+s);}),
-  allOff:act(function(){
-    S.flash=false;S.leds=[false,false,false];S.fan=false;S.siren=false;S.radar=false;S.blips=[];S.trail=[];
+// ------------------------------------------------------------------ actions
+const act=fn=>function(){ if(!connected()) return; return fn.apply(null,arguments); };
+const hornRemaining=()=>Math.max(0,S.hornUntil-now());
+const hornActive=()=>S.hornCar||hornRemaining()>0;
+function manualAim(){ if(S.aim!=='off'){ S.aim='off'; log('AUTOPILOT OFF (manual aim)','warn'); } }
+const A={
+  flash:act(v=>{S.flash=v;cmd('FLASH,'+(v?1:0));}),
+  led:act((i,v)=>{S.leds[i]=v;cmd('LED,'+(i+1)+','+(v?1:0));}),
+  patF:act(p=>{S.patF=p;cmd('PAT,F,'+p);}),
+  patL:act(p=>{S.patL=p;cmd('PAT,L,'+p);}),
+  servo:act((a,force)=>{S.servo=clamp(Math.round(a),0,180);const t=now(); if(force||t-lastServoSend>=60){lastServoSend=t;cmd('SERVO,'+S.servo);}else render();}),
+  vol:act((v,force)=>{S.vol=clamp(v,0,100);const t=now(); if(force||t-lastVolSend>=80){lastVolSend=t;cmd('VOL,'+S.vol);}else render();}),
+  fan:act(v=>{S.fan=v;cmd('FAN,'+(v?1:0));log('FAN '+(v?'ON':'OFF'),'');}),
+  siren:act(v=>{S.siren=v;cmd('SIREN,'+(v?1:0));log('SIREN '+(v?'ON':'OFF'),v?'warn':'');}),
+  horn:act(()=>{ if(S.siren||hornActive()) return; S.hornUntil=now()+HORN_MS; cmd('HORN,1'); log('HORN 2 s','warn'); }),
+  radar:act(v=>{S.radar=v;if(!v){S.blips=[];S.trail=[];}cmd('RADAR,'+(v?1:0));log('RADAR '+(v?'SCAN ON':'SCAN OFF'),'');}),
+  range:act(r=>{S.range=r;S.blips=[];cmd('RANGE,'+r);}),
+  speed:act(s=>{S.speed=s;cmd('SPEED,'+s);}),
+  allOff:act(()=>{
+    S.flash=false;S.leds=[false,false,false];S.fan=false;S.siren=false;S.radar=false;S.blips=[];S.trail=[];S.aim='off';S.mode='NONE';auto.active=false;
     S.ignoreUntil=now()+600;
-    ['SIREN,0','FLASH,0','LED,1,0','LED,2,0','LED,3,0','FAN,0','RADAR,0'].forEach(send); render();
+    ['SIREN,0','FLASH,0','LED,1,0','LED,2,0','LED,3,0','FAN,0','RADAR,0'].forEach(send); log('ALL OFF','warn'); render();
   })
 };
-function hornRemaining(){return Math.max(0,S.hornUntil-now())}
-function hornActive(){return S.hornCar||hornRemaining()>0}
 
-// ---------------------------------------------------------- UI wiring
-function setTog(el,on){ el.setAttribute('aria-pressed',on?'true':'false'); var b=el.querySelector('b'); if(b) b.textContent=on?'ON':'OFF'; }
-function setSeg(id,val){ Array.prototype.forEach.call($(id).children,function(b){ b.setAttribute('aria-pressed',(+b.dataset.v===val)?'true':'false'); }); }
-function seg(id,fn){ $(id).addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) fn(+b.dataset.v); }); }
+// ------------------------------------------------------------------ mission modes
+const MODES={
+  patrol:{name:'PATROL',run(){A.siren(false);A.flash(false);A.range(200);A.speed(3);A.radar(true);A.fan(true);[0,1,2].forEach(i=>A.led(i,true));A.patL(2);}},
+  stealth:{name:'STEALTH',run(){A.siren(false);A.flash(false);[0,1,2].forEach(i=>A.led(i,false));A.speed(2);A.radar(true);}},
+  night:{name:'NIGHT OPS',run(){A.siren(false);[0,1,2].forEach(i=>A.led(i,false));A.patF(1);A.flash(true);A.servo(90,true);A.radar(true);}},
+  pursuit:{name:'PURSUIT',run(){A.patF(4);A.flash(true);A.patL(4);[0,1,2].forEach(i=>A.led(i,true));A.siren(true);}},
+  stand:{name:'STAND DOWN',run(){A.allOff();A.servo(90,true);}}
+};
+function runMode(k){
+  if(!connected()) return;
+  if(S.locked&&k!=='stand'){ log('MODE BLOCKED: controls are SAFE (locked)','warn'); return; }
+  S.aim='off'; MODES[k].run(); S.mode=MODES[k].name; log('MODE: '+MODES[k].name,'ok'); render();
+}
 
-$('tabs').addEventListener('click',function(e){
-  var b=e.target.closest('.tab'); if(!b) return;
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){ t.setAttribute('aria-selected',t===b?'true':'false'); });
-  ['radar','audio','lights','system'].forEach(function(n){ $('s-'+n).hidden=(n!==b.dataset.t); });
+// ------------------------------------------------------------------ contacts and threat
+function contacts(t){
+  const live=S.blips.filter(b=>b.d>0&&t-b.t<=S.life).sort((x,y)=>x.a-y.a);
+  const groups=[];
+  live.forEach(b=>{ const g=groups[groups.length-1]; if(g&&b.a-g.amax<=6&&Math.abs(b.d-g.d)<=25){ g.amax=b.a; g.asum+=b.a; g.n++; g.d=Math.min(g.d,b.d); g.t=Math.max(g.t,b.t); } else groups.push({amin:b.a,amax:b.a,asum:b.a,n:1,d:b.d,t:b.t}); });
+  return groups.map(g=>({a:Math.round(g.asum/g.n),d:g.d,t:g.t})).sort((x,y)=>x.d-y.d);
+}
+function threat(cs){
+  if(!connected()) return {k:'off',txt:'OFFLINE'};
+  if(!S.radar) return {k:'off',txt:'STANDBY'};
+  const c=cs[0]; if(!c) return {k:'ok',txt:'CLEAR'};
+  if(c.d<S.alertCm) return {k:'bad',txt:'DANGER'};
+  if(c.d<S.alertCm*2) return {k:'warn',txt:'CAUTION'};
+  return {k:'ok',txt:'CLEAR'};
+}
+const dispBrg=a=>(S.mirror?180-a:a);
+const brg3=a=>('00'+dispBrg(a)).slice(-3)+'°';
+
+// ------------------------------------------------------------------ autopilot, proximity response, alert tone
+const auto={active:false,snap:null,clearSince:0,lastHorn:0,lastAim:0,sweepDir:1,lastSweep:0,nextBeep:0};
+function tick(){
+  if(!connected()) return;
+  const t=now(), cs=contacts(S.hold?S.holdT:t), c=cs[0];
+
+  // flashlight autopilot
+  if(S.aim==='track'&&S.radar&&c&&t-auto.lastAim>=250){
+    let target=S.invert?180-c.a:c.a;
+    if(Math.abs(target-S.servo)>=4){ auto.lastAim=t; A.servo(target,true); }
+  } else if(S.aim==='sweep'&&t-auto.lastSweep>=160){
+    auto.lastSweep=t; let a=S.servo+auto.sweepDir*8;
+    if(a>=180){a=180;auto.sweepDir=-1;} else if(a<=0){a=0;auto.sweepDir=1;}
+    A.servo(a,true);
+  }
+
+  // proximity auto-response
+  const danger=S.radar&&c&&c.d<S.alertCm;
+  if(danger){
+    auto.clearSince=0;
+    if(!auto.active&&S.autoAct!=='off'){
+      auto.active=true; auto.snap={leds:S.leds.slice(),patL:S.patL,flash:S.flash,patF:S.patF};
+      log('CONTACT '+c.d+' cm @ '+brg3(c.a)+' - response: '+S.autoAct.toUpperCase(),'err');
+      if(S.autoAct==='led'){ A.patL(3); [0,1,2].forEach(i=>A.led(i,true)); }
+      else if(S.autoAct==='flash'){ A.patF(3); A.flash(true); }
+    }
+    if(S.autoAct==='horn'&&!S.locked&&t-auto.lastHorn>=6000&&!hornActive()){ auto.lastHorn=t; if(!auto.active){auto.active=true;} A.horn(); }
+  } else if(auto.active){
+    if(!auto.clearSince) auto.clearSince=t;
+    if(t-auto.clearSince>=3000){
+      auto.active=false;
+      if(auto.snap){ if(S.autoAct==='led'){ A.patL(auto.snap.patL); auto.snap.leds.forEach((v,i)=>A.led(i,v)); } else if(S.autoAct==='flash'){ A.patF(auto.snap.patF); A.flash(auto.snap.flash); } }
+      log('CONTACT CLEAR - settings restored','ok'); auto.snap=null;
+    }
+  }
+
+  // phone alert tone
+  if(S.sound&&danger&&t>=auto.nextBeep){ beep(c.d<S.alertCm/2?1320:880,90); auto.nextBeep=t+120+Math.min(560,c.d/S.alertCm*560); }
+}
+setInterval(tick,100);
+setInterval(()=>{ S.rate=rcount; rcount=0; },1000);
+
+// ------------------------------------------------------------------ wake lock
+let wake=null;
+async function setWake(on){
+  try{
+    if(on){ if(!navigator.wakeLock) throw new Error('unsupported'); wake=await navigator.wakeLock.request('screen'); log('SCREEN AWAKE ON','ok'); }
+    else { if(wake){ await wake.release(); wake=null; } log('SCREEN AWAKE OFF',''); }
+    return on;
+  }catch(e){ log('KEEP AWAKE not available in this browser','warn'); return false; }
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&$('wakeTog').getAttribute('aria-pressed')==='true'&&navigator.wakeLock){ navigator.wakeLock.request('screen').then(w=>{wake=w;}).catch(()=>{}); } });
+
+// ------------------------------------------------------------------ UI wiring
+const setTog=(el,on)=>{ el.setAttribute('aria-pressed',on?'true':'false'); const b=el.querySelector('b'); if(b) b.textContent=on?'ON':'OFF'; };
+const setSeg=(id,val)=>{ Array.prototype.forEach.call($(id).children,b=>b.setAttribute('aria-pressed',(String(b.dataset.v)===String(val))?'true':'false')); };
+const seg=(id,fn)=>$(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) fn(b.dataset.v); });
+const blocked=what=>{ if(S.locked){ log(what+' BLOCKED: controls are SAFE (locked)','warn'); return true; } return false; };
+
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab'); if(!b) return;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));
+  ['radar','ops','audio','lights','system'].forEach(n=>{ $('s-'+n).hidden=(n!==b.dataset.t); });
   if(b.dataset.t==='radar') sizeCanvas();
 });
-$('connBtn').addEventListener('click',function(){ connected()?disconnect():connect(); });
-$('demoBtn').addEventListener('click',function(){ connected()?disconnect():startDemo(); });
-$('radarTog').addEventListener('click',function(){ A.radar(!S.radar); });
-$('mirrorTog').addEventListener('click',function(){ S.mirror=!S.mirror; render(); });
-$('flashTog').addEventListener('click',function(){ A.flash(!S.flash); });
-$('sirenTog').addEventListener('click',function(){ A.siren(!S.siren); });
-$('fanTog').addEventListener('click',function(){ A.fan(!S.fan); });
-$('horn').addEventListener('click',function(){ A.horn(); });
-$('allOff').addEventListener('click',function(){ A.allOff(); });
-Array.prototype.forEach.call(document.querySelectorAll('.led'),function(b){ b.addEventListener('click',function(){ var i=+b.dataset.i; A.led(i,!S.leds[i]); }); });
-seg('rangeSeg',A.range); seg('speedSeg',A.speed); seg('patF',A.patF); seg('patL',A.patL);
-seg('servoSeg',function(v){A.servo(v,true);});
-$('servo').addEventListener('input',function(e){ A.servo(+e.target.value); });
-$('servo').addEventListener('change',function(e){ A.servo(+e.target.value,true); });
-$('vol').addEventListener('input',function(e){ A.vol(+e.target.value); });
-$('vol').addEventListener('change',function(e){ A.vol(+e.target.value,true); });
+$('connBtn').addEventListener('click',()=>{ connected()?disconnect():connect(); });
+$('demoBtn').addEventListener('click',()=>{ connected()?disconnect():startDemo(); });
+$('radarTog').addEventListener('click',()=>A.radar(!S.radar));
+$('holdTog').addEventListener('click',()=>{ S.hold=!S.hold; if(S.hold) S.holdT=now(); log('DISPLAY '+(S.hold?'FROZEN':'LIVE'),''); render(); });
+$('mirrorTog').addEventListener('click',()=>{ S.mirror=!S.mirror; savePrefs(); render(); });
+$('soundTog').addEventListener('click',()=>{ ensureAudio(); S.sound=!S.sound; if(S.sound) beep(880,120); savePrefs(); render(); });
+$('flashTog').addEventListener('click',()=>A.flash(!S.flash));
+$('sirenTog').addEventListener('click',()=>{ if(blocked('SIREN')) return; A.siren(!S.siren); });
+$('fanTog').addEventListener('click',()=>A.fan(!S.fan));
+$('horn').addEventListener('click',()=>{ if(blocked('HORN')) return; A.horn(); });
+$('allOff').addEventListener('click',()=>A.allOff());
+$('lockTog').addEventListener('click',()=>{ S.locked=!S.locked; log('CONTROLS '+(S.locked?'SAFE (locked)':'ARMED'),S.locked?'warn':'ok'); render(); });
+$('invertTog').addEventListener('click',()=>{ S.invert=!S.invert; savePrefs(); render(); });
+$('wakeTog').addEventListener('click',async()=>{ const on=$('wakeTog').getAttribute('aria-pressed')!=='true'; const r=await setWake(on); setTog($('wakeTog'),r); });
+$('verboseTog').addEventListener('click',()=>{ S.verbose=!S.verbose; savePrefs(); render(); });
+document.querySelectorAll('.led').forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.i; A.led(i,!S.leds[i]); }));
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>runMode(b.dataset.m)));
+seg('rangeSeg',v=>A.range(+v)); seg('speedSeg',v=>A.speed(+v)); seg('patF',v=>A.patF(+v)); seg('patL',v=>A.patL(+v));
+seg('lifeSeg',v=>{ S.life=+v; savePrefs(); render(); });
+seg('autoSeg',v=>{ S.autoAct=v; auto.active=false; auto.snap=null; log('AUTO-RESPONSE: '+v.toUpperCase(),''); savePrefs(); render(); });
+seg('aimSeg',v=>{ if(!connected()) return; if(v!==S.aim){ S.aim=v; log('FLASHLIGHT AUTOPILOT: '+(v==='off'?'MANUAL':v.toUpperCase()),'ok'); } render(); });
+seg('servoSeg',v=>{ manualAim(); A.servo(+v,true); });
+$('servo').addEventListener('input',e=>{ manualAim(); A.servo(+e.target.value); });
+$('servo').addEventListener('change',e=>A.servo(+e.target.value,true));
+$('vol').addEventListener('input',e=>A.vol(+e.target.value));
+$('vol').addEventListener('change',e=>A.vol(+e.target.value,true));
+$('alertCm').addEventListener('input',e=>{ S.alertCm=+e.target.value; savePrefs(); render(); });
+$('contacts').addEventListener('click',e=>{ const b=e.target.closest('.crow'); if(!b||!connected()) return; manualAim(); A.servo(S.invert?180-(+b.dataset.a):+b.dataset.a,true); log('LIGHT AIMED at contact '+brg3(+b.dataset.a),''); });
+$('logClear').addEventListener('click',()=>{ logEl.innerHTML=''; logLines.length=0; });
+$('logCopy').addEventListener('click',async()=>{
+  const text=logLines.join('\n'); let ok=false;
+  try{ await navigator.clipboard.writeText(text); ok=true; }catch(e){}
+  if(!ok){ try{ const r=document.createRange(); r.selectNodeContents(logEl); const s=getSelection(); s.removeAllRanges(); s.addRange(r); ok=document.execCommand('copy'); s.removeAllRanges(); }catch(e){} }
+  $('logCopy').textContent=ok?'COPIED':'SELECT + COPY MANUALLY'; setTimeout(()=>{$('logCopy').textContent='COPY LOG';},1800);
+});
 
-function nearest(){
-  var t=now(),best=null;
-  S.blips.forEach(function(b){ if(b.d>0&&t-b.t<=BLIP_MS&&(best===null||b.d<best)) best=b.d; });
-  return best;
-}
-function renderReadouts(){
-  var n=nearest(), alert=S.radar&&n!==null&&n<CLOSE_CM;
-  $('rBear').textContent=S.sweep+'°';
-  $('rLast').textContent=S.last>0?S.last+' cm':'--';
-  $('rNear').textContent=n!==null?n+' cm':'--';
-  $('rNear').style.color=alert?'var(--red)':'var(--green)';
-  $('warn').hidden=!alert;
-  $('screen').classList.toggle('alert',alert);
-}
+// ------------------------------------------------------------------ render
 function render(){
-  var pill=$('pill'); pill.className='pill'+(S.link==='on'?' on':(S.link==='busy'?' mid':''));
+  const pill=$('pill'); pill.className='pill'+(S.link==='on'?' on':(S.link==='busy'?' mid':''));
   pill.textContent=S.link==='on'?'ONLINE':(S.link==='busy'?'LINKING':'OFFLINE');
   $('msg').textContent=S.msg; $('sysMsg').textContent=S.msg;
-  $('nobt').hidden=!!navigator.bluetooth||connected();
-  var cb=$('connBtn'), isDemo=(transport===demo&&demo);
-  cb.textContent=connected()&&!isDemo?'DISCONNECT':'CONNECT';
-  cb.className='btn'+(connected()&&!isDemo?'':' go'); cb.hidden=connected()&&isDemo;
+  const cb=$('connBtn'), isDemo=!!(demo&&transport===demo);
+  cb.textContent=connected()&&!isDemo?'DISCONNECT':'CONNECT'; cb.className='btn'+(connected()&&!isDemo?'':' go'); cb.hidden=connected()&&isDemo;
   $('demoBtn').textContent=isDemo?'STOP DEMO':'DEMO'; $('demoBtn').hidden=connected()&&!isDemo;
-  setTog($('radarTog'),S.radar); setTog($('mirrorTog'),S.mirror); setTog($('flashTog'),S.flash);
-  setTog($('sirenTog'),S.siren); setTog($('fanTog'),S.fan);
-  Array.prototype.forEach.call(document.querySelectorAll('.led'),function(b){ setTog(b,S.leds[+b.dataset.i]); });
+  $('nobt').hidden=!!navigator.bluetooth||connected();
+  setTog($('radarTog'),S.radar); setTog($('holdTog'),S.hold); setTog($('mirrorTog'),S.mirror); setTog($('soundTog'),S.sound);
+  setTog($('flashTog'),S.flash); setTog($('sirenTog'),S.siren); setTog($('fanTog'),S.fan); setTog($('lockTog'),S.locked);
+  setTog($('invertTog'),S.invert); setTog($('verboseTog'),S.verbose);
+  $('lockTog').querySelector('b').textContent=S.locked?'SAFE':'ARMED';
+  document.querySelectorAll('.led').forEach(b=>setTog(b,S.leds[+b.dataset.i]));
   setSeg('rangeSeg',S.range); setSeg('speedSeg',S.speed); setSeg('patF',S.patF); setSeg('patL',S.patL);
-  setSeg('servoSeg',S.servo);
-  $('servo').value=S.servo; $('servoVal').textContent=S.servo+'°';
+  setSeg('lifeSeg',S.life); setSeg('autoSeg',S.autoAct); setSeg('aimSeg',S.aim); setSeg('servoSeg',S.servo);
+  $('servo').value=S.servo; $('servoVal').textContent=S.servo+'°'; $('aimNote').hidden=(S.aim==='off');
   $('vol').value=S.vol; $('volVal').textContent=S.vol+'%';
+  $('alertCm').value=S.alertCm; $('alertVal').textContent=S.alertCm+' cm';
   $('phoneAud').textContent=S.phone?'LINKED':'NOT LINKED'; $('phoneAud').style.color=S.phone?'var(--green)':'var(--amber)';
-  renderReadouts();
+  $('modeLbl').textContent=S.mode;
+  document.querySelectorAll('.mode').forEach(m=>m.classList.toggle('sel',MODES[m.dataset.m].name===S.mode));
+  document.body.classList.toggle('locked',S.locked);
+  renderLive();
+}
+let lastLive=0;
+function renderLive(force){
+  const t=now(); if(!force&&t-lastLive<200) return; lastLive=t;
+  const vt=S.hold?S.holdT:t, cs=contacts(vt), th=threat(cs), c=cs[0];
+  const d=new Date();
+  const set=(id,txt,cls)=>{ const e=$(id); if(e.textContent!==txt) e.textContent=txt; if(cls!==undefined) e.className=cls; };
+  set('cTime',p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds()),'ok');
+  set('cMis',connected()?'T+'+hms((t-S.connectedAt)/1000):'--:--:--',connected()?'ok':'off');
+  const age=connected()?(t-S.lastRx)/1000:null;
+  set('cLink',age===null?'--':age.toFixed(1)+' s',age===null?'off':(age<2.5?'ok':(age<4?'warn':'bad')));
+  set('cThreat',th.txt,th.k+(th.k==='bad'?' blink':''));
+  set('mLink',age===null?'--':age.toFixed(1)+' s'); set('mRate',connected()?S.rate+' readings/s':'--'); set('mUp',connected()?hms((t-S.connectedAt)/1000):'--');
+  set('rBear',brg3(S.sweep)); set('rLast',S.last>0?S.last+' cm':'--');
+  set('rNear',c?c.d+' cm':'--'); set('rNearSub',c?'@ '+brg3(c.a):'\u00a0');
+  $('rNear').style.color=(th.k==='bad')?'var(--red)':'var(--green)';
+  const alert=th.k==='bad'; $('warn').hidden=!alert; $('screen').classList.toggle('alert',alert);
+  // contacts list
+  const el=$('contacts'); let html='';
+  if(!S.radar||!connected()) html='<div class="empty">'+(connected()?'Radar scan is off.':'Not connected.')+'</div>';
+  else if(!cs.length) html='<div class="empty">No contacts.</div>';
+  else cs.slice(0,5).forEach((k,i)=>{ html+='<button class="crow'+(k.d<S.alertCm?' near':'')+'" data-a="'+k.a+'"><span>C'+(i+1)+'</span><span>BRG '+brg3(k.a)+'</span><span>RNG '+k.d+' cm</span><span>'+((vt-k.t)/1000).toFixed(1)+'s</span></button>'; });
+  if(el.dataset.h!==html){ el.innerHTML=html; el.dataset.h=html; }
+  // systems board
+  const lamp=(k,cls)=>{ const e=document.querySelector('.lamp[data-k="'+k+'"]'); if(e) e.className='lamp'+(cls?' '+cls:''); };
+  lamp('link',connected()?(age<2.5?'on':(age<4?'amb':'red')):'red'); lamp('radar',S.radar?'on':''); lamp('audio',S.phone?'on':'amb');
+  lamp('siren',S.siren?'red':''); lamp('flash',S.flash?'on':''); lamp('leds',S.leds.some(Boolean)?'on':''); lamp('fan',S.fan?'on':'');
+  lamp('auto',(auto.active?'red':((S.aim!=='off'||S.autoAct!=='off')?'amb':'')));
 }
 
-// horn button animation (button state only)
+// horn button state
 function hornUI(){
-  var act=hornActive(), btn=$('horn');
-  btn.classList.toggle('act',act); btn.classList.toggle('dis',S.siren);
-  $('hornTxt').textContent=act?'HORN SOUNDING ...':'HORN  (2 SEC)';
-  $('hornBar').style.width=act?(hornRemaining()/HORN_MS*100)+'%':'0';
+  const a=hornActive(), btn=$('horn'); btn.classList.toggle('act',a); btn.classList.toggle('dis',S.siren||S.locked);
+  $('hornTxt').textContent=a?'HORN SOUNDING ...':(S.locked?'HORN  (LOCKED)':'HORN  (2 SEC)'); $('hornBar').style.width=a?(hornRemaining()/HORN_MS*100)+'%':'0';
 }
 
-// ---------------------------------------------------------- radar drawing
-var cv=$('cv'), ctx=cv.getContext('2d'), dpr=1, W=0, H=0;
-function sizeCanvas(){
-  var r=cv.getBoundingClientRect(); if(!r.width) return;
-  dpr=Math.min(3,window.devicePixelRatio||1); W=r.width; H=r.height;
-  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
-}
+// ------------------------------------------------------------------ radar drawing
+const cv=$('cv'), ctx=cv.getContext('2d'); let dpr=1, W=0, H=0;
+function sizeCanvas(){ const r=cv.getBoundingClientRect(); if(!r.width) return; dpr=Math.min(3,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
 window.addEventListener('resize',sizeCanvas);
-function rgba(a,al){return 'rgba(77,255,60,'+Math.max(0,Math.min(1,al))+')';}
-function theta(d){return (S.mirror?180-d:d)*Math.PI/180}
+const G=a=>'rgba(77,255,60,'+Math.max(0,Math.min(1,a))+')';
+const theta=d=>(S.mirror?180-d:d)*Math.PI/180;
 function drawRadar(){
   if(!W) return;
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-  var t=now(), cx=W/2, cy=H-20, R=Math.max(40,Math.min(W/2-26,cy-22));
-  var P=function(r,th){return [cx+r*Math.cos(th),cy-r*Math.sin(th)]};
-  ctx.lineWidth=1;
-  ctx.fillStyle=rgba(0,.05); ctx.beginPath(); ctx.arc(cx,cy,R,Math.PI,2*Math.PI); ctx.closePath(); ctx.fill();
+  const t=S.hold?S.holdT:now(), cx=W/2, cy=H-20, R=Math.max(40,Math.min(W/2-26,cy-24));
+  const P=(r,th)=>[cx+r*Math.cos(th),cy-r*Math.sin(th)];
+  // dial
+  const gr=ctx.createRadialGradient(cx,cy,0,cx,cy,R); gr.addColorStop(0,G(.10)); gr.addColorStop(1,G(.02));
+  ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(cx,cy,R,Math.PI,2*Math.PI); ctx.closePath(); ctx.fill();
   ctx.font='10px "Share Tech Mono",monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  for(var k=1;k<=4;k++){
-    var r=R*k/4; ctx.strokeStyle=rgba(0,k===4?.45:.2); ctx.lineWidth=k===4?1.2:1;
-    ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,2*Math.PI); ctx.stroke();
-    ctx.fillStyle=rgba(0,.75); ctx.fillText(Math.round(S.range*k/4),cx+r,cy+10);
-  }
-  ctx.strokeStyle=rgba(0,.45); ctx.beginPath(); ctx.moveTo(cx-R,cy); ctx.lineTo(cx+R,cy); ctx.stroke();
-  for(var d=0;d<=180;d+=30){
-    var th=d*Math.PI/180, e=P(R,th), l=P(R+14,th);
-    ctx.strokeStyle=rgba(0,.2); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke();
-    ctx.fillStyle=rgba(0,.75); ctx.fillText((S.mirror?180-d:d)+'°',l[0],l[1]);
-  }
+  for(let k=1;k<=4;k++){ const r=R*k/4; ctx.strokeStyle=G(k===4?.55:.22); ctx.lineWidth=k===4?1.4:1; ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,2*Math.PI); ctx.stroke(); ctx.fillStyle=G(.8); ctx.fillText(Math.round(S.range*k/4),cx+r,cy+10); }
+  ctx.strokeStyle=G(.5); ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(cx-R,cy); ctx.lineTo(cx+R,cy); ctx.stroke();
+  for(let d=0;d<=180;d+=10){ const th=d*Math.PI/180, major=d%30===0, a=P(R,th), b=P(R-(major?12:6),th);
+    ctx.strokeStyle=G(major?.5:.3); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    if(major){ ctx.strokeStyle=G(.18); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(b[0],b[1]); ctx.stroke(); const l=P(R+14,th); ctx.fillStyle=G(.85); ctx.fillText((S.mirror?180-d:d)+'°',l[0],l[1]); } }
+  // alert ring
+  if(S.alertCm<=S.range){ const r=R*S.alertCm/S.range; ctx.setLineDash([5,5]); ctx.strokeStyle='rgba(255,65,54,.7)'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,2*Math.PI); ctx.stroke(); ctx.setLineDash([]); }
   // trail
-  S.trail.forEach(function(b){
-    var age=t-b.t; if(age<0||age>600) return;
-    var e=P(R,theta(b.a)); ctx.strokeStyle=rgba(0,.35*(1-age/600)); ctx.lineWidth=5;
-    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke();
-  });
+  if(!S.hold) S.trail.forEach(b=>{ const age=t-b.t; if(age<0||age>600) return; const e=P(R,theta(b.a)); ctx.strokeStyle=G(.34*(1-age/600)); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke(); });
   // blips
-  S.blips.forEach(function(b){
-    var age=t-b.t; if(age<0||age>BLIP_MS||b.d<=0||b.d>S.range) return;
-    var a=1-age/BLIP_MS, r=Math.min(1,b.d/S.range)*R, th=theta(b.a);
-    ctx.lineWidth=7; ctx.strokeStyle=(b.d<CLOSE_CM?'rgba(255,65,54,':'rgba(77,255,60,')+(0.25+0.75*a)+')';
-    ctx.beginPath(); ctx.arc(cx,cy,r,-th-0.045,-th+0.045); ctx.stroke();
-  });
+  S.blips.forEach(b=>{ const age=t-b.t; if(age<0||age>S.life||b.d<=0||b.d>S.range) return; const a=1-age/S.life, r=Math.min(1,b.d/S.range)*R, th=theta(b.a);
+    ctx.lineWidth=7; ctx.shadowBlur=10; ctx.shadowColor=b.d<S.alertCm?'#ff4136':'#4dff3c'; ctx.strokeStyle=(b.d<S.alertCm?'rgba(255,65,54,':'rgba(77,255,60,')+(0.25+0.75*a)+')';
+    ctx.beginPath(); ctx.arc(cx,cy,r,-th-0.045,-th+0.045); ctx.stroke(); ctx.shadowBlur=0; });
+  // nearest contact marker
+  const cs=contacts(t); if(cs[0]&&S.radar&&cs[0].d<=S.range){ const c=cs[0], r=Math.min(1,c.d/S.range)*R, p=P(r,theta(c.a)), danger=c.d<S.alertCm, col=danger?'#ff4136':'#4dff3c';
+    ctx.strokeStyle=col; ctx.lineWidth=1.5; const s=11; ctx.beginPath();
+    ctx.moveTo(p[0]-s,p[1]-s+5); ctx.lineTo(p[0]-s,p[1]-s); ctx.lineTo(p[0]-s+5,p[1]-s);
+    ctx.moveTo(p[0]+s,p[1]-s+5); ctx.lineTo(p[0]+s,p[1]-s); ctx.lineTo(p[0]+s-5,p[1]-s);
+    ctx.moveTo(p[0]-s,p[1]+s-5); ctx.lineTo(p[0]-s,p[1]+s); ctx.lineTo(p[0]-s+5,p[1]+s);
+    ctx.moveTo(p[0]+s,p[1]+s-5); ctx.lineTo(p[0]+s,p[1]+s); ctx.lineTo(p[0]+s-5,p[1]+s); ctx.stroke();
+    ctx.font='11px "Share Tech Mono",monospace'; ctx.textAlign=p[0]>W*0.7?'right':'left'; ctx.fillStyle=col; ctx.fillText('C1 '+c.d+'cm '+brg3(c.a),p[0]+(p[0]>W*0.7?-s-4:s+4),p[1]-s-4); ctx.textAlign='center'; }
   // sweep line
-  if(S.radar){
-    var e2=P(R,theta(S.sweep));
-    ctx.lineWidth=9; ctx.strokeStyle=rgba(0,.2); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e2[0],e2[1]); ctx.stroke();
-    ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#4dff3c'; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e2[0],e2[1]); ctx.stroke(); ctx.lineCap='butt';
-  } else {
-    ctx.font='14px "Share Tech Mono",monospace'; ctx.fillStyle=rgba(0,.5); ctx.fillText('SCAN OFF',cx,cy-R*.4);
-  }
+  if(S.radar){ const e=P(R,theta(S.sweep)); ctx.shadowBlur=12; ctx.shadowColor='#4dff3c';
+    ctx.lineWidth=9; ctx.strokeStyle=G(.2); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke();
+    ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#4dff3c'; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke(); ctx.lineCap='butt'; ctx.shadowBlur=0; }
+  else { ctx.font='14px "Share Tech Mono",monospace'; ctx.fillStyle=G(.5); ctx.fillText('SCAN OFF',cx,cy-R*.4); }
+  if(S.hold){ ctx.font='13px "Share Tech Mono",monospace'; ctx.fillStyle='#ffb300'; ctx.textAlign='left'; ctx.fillText('DISPLAY HOLD',10,16); ctx.textAlign='center'; }
   ctx.fillStyle='#4dff3c'; ctx.beginPath(); ctx.arc(cx,cy,4,0,2*Math.PI); ctx.fill();
 }
-function frame(){
-  drawRadar(); hornUI();
-  var n=nearest(), al=S.radar&&n!==null&&n<CLOSE_CM;
-  if(al) $('screen').style.borderColor=(Math.floor(now()/250)%2)?'var(--olive)':'var(--red)'; else $('screen').style.borderColor='';
-  renderReadouts();
-  requestAnimationFrame(frame);
-}
+function frame(){ drawRadar(); hornUI(); renderLive(); requestAnimationFrame(frame); }
 
-// ---------------------------------------------------------- start
-$('nobt').hidden=!!navigator.bluetooth;
-window.addEventListener('pagehide',function(){ if(transport&&transport.close) transport.close(); });
+// ------------------------------------------------------------------ start
+loadPrefs();
+window.addEventListener('pagehide',()=>{ if(transport&&transport.close) transport.close(); });
+log('CONSOLE READY','ok');
 render(); sizeCanvas(); requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sizeCanvas);
 })();
 </script>
-
 </body>
 </html>
