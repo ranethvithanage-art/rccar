@@ -1,23 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skin="nv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060905">
+<meta name="theme-color" id="themeColor" content="#020802">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>RC Command</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Saira+Stencil+One&family=Share+Tech+Mono&display=swap">
+<title>RC-01 Command</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Orbitron:wght@500;700;900&family=Saira+Stencil+One&family=Share+Tech+Mono&display=swap">
 <style>
 /* Tactical console: night-vision green on olive black. Stencil headings, mono data.
    Layout: sticky title + tabs, then status strip, then one column of notched olive panels. */
 :root{
-  --bg:#060905; --panel:#0b130a; --panel2:#111d0e; --olive:#3a4a28; --olive2:#27331a;
-  --green:#4dff3c; --gdim:#2f9d25; --amber:#ffb300; --red:#ff4136; --dim:#8ba676; --text:#c4f3b8;
-  --stencil:'Saira Stencil One','Arial Black',Impact,system-ui,sans-serif;
+  --bg:#020802; --panel:#071007; --panel2:#0c1a0b; --olive:#2f6a1f; --olive2:#1a3a12;
+  --green:#39ff14; --gdim:#22b80c; --amber:#ffb300; --red:#ff4136; --dim:#8fbf80; --text:#d2ffc8;
+  --stencil:'Orbitron','Arial Black',Impact,system-ui,sans-serif;
   --label:'Chakra Petch','Arial Narrow',system-ui,sans-serif;
   --mono:'Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
+  --grid:#39ff1412; --h1:15.5px;
   color-scheme:dark;
 }
+:root[data-skin=hud]{--bg:#02070d;--panel:#07121c;--panel2:#0a1a28;--olive:#1d5470;--olive2:#123347;--green:#3df0ff;--gdim:#1fa0b0;--dim:#7fb2c6;--text:#d6f8ff;--grid:#3df0ff14;--stencil:'Orbitron','Arial Black',system-ui,sans-serif;--h1:15.5px}
+:root[data-skin=ion]{--bg:#07040f;--panel:#110b1f;--panel2:#1a1030;--olive:#4a2f7a;--olive2:#2d1b4d;--green:#b48cff;--gdim:#7a55cc;--dim:#a493c9;--text:#ece3ff;--grid:#b48cff14;--stencil:'Orbitron','Arial Black',system-ui,sans-serif;--h1:15.5px}
+
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.35 var(--mono);
@@ -32,15 +36,15 @@ button{font:inherit;color:inherit}
   margin:0 calc(-1*max(14px,env(safe-area-inset-right,0px))) 0 calc(-1*max(14px,env(safe-area-inset-left,0px)));
   padding:8px max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--olive)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{margin:0;font:400 19px/1.1 var(--stencil);letter-spacing:.12em;color:var(--green);text-shadow:0 0 10px #4dff3c55}
+h1{margin:0;font:700 var(--h1)/1.1 var(--stencil);letter-spacing:.12em;color:var(--green);text-shadow:0 0 10px color-mix(in srgb,var(--green) 33%,transparent)}
 h1 small{display:block;font:500 10px var(--label);letter-spacing:.32em;color:var(--dim);text-shadow:none;margin-top:2px}
 .pill{border:1px solid var(--red);color:var(--red);background:#ff413618;padding:3px 9px;font:700 12px var(--label);letter-spacing:.14em}
-.pill.on{border-color:var(--green);color:var(--green);background:#4dff3c18}
+.pill.on{border-color:var(--green);color:var(--green);background:color-mix(in srgb,var(--green) 9%,transparent)}
 .pill.mid{border-color:var(--amber);color:var(--amber);background:#ffb30018}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:6px}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0 9px;color:var(--dim);
-  font:700 11.5px var(--label);letter-spacing:.1em;cursor:pointer}
-.tab[aria-selected=true]{color:var(--green);border-bottom-color:var(--green);text-shadow:0 0 8px #4dff3c66}
+  font:700 11px var(--label);letter-spacing:.06em;cursor:pointer}
+.tab[aria-selected=true]{color:var(--green);border-bottom-color:var(--green);text-shadow:0 0 8px color-mix(in srgb,var(--green) 40%,transparent)}
 
 .conn{display:flex;align-items:center;gap:8px;padding:10px 0 8px;color:var(--dim);font-size:12px;letter-spacing:.05em}
 .conn span{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -62,8 +66,9 @@ main{max-width:640px;margin:0 auto}
 .panel::before,.panel::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--green);opacity:.7}
 .panel::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
 .panel::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-.panel>h2{margin:0;padding:6px 14px;background:linear-gradient(90deg,#3a4a28cc,#3a4a2833);font:400 13px var(--stencil);letter-spacing:.2em;color:var(--green)}
-.panel>div{padding:12px;display:grid;gap:10px}
+.panel>h2{margin:0;padding:6px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--olive) 80%,transparent),color-mix(in srgb,var(--olive) 20%,transparent));font:400 13px var(--stencil);letter-spacing:.2em;color:var(--green)}
+.panel>div{padding:12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.panel>div>*{min-width:0}
 .panel.hazard>h2{background:repeating-linear-gradient(-45deg,#ffb300 0 10px,#0b130a 10px 20px);color:#000;text-shadow:0 0 3px #fff9}
 .note{color:var(--dim);font-size:12px;line-height:1.5;margin:0}
 .lbl{color:var(--dim);font:500 11px var(--label);letter-spacing:.22em}
@@ -77,7 +82,7 @@ main{max-width:640px;margin:0 auto}
 .tog[aria-pressed=true] i{background:var(--c,var(--green));box-shadow:0 0 8px var(--c,var(--green))}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;min-width:0;height:42px;border:1px solid var(--olive);background:none;color:var(--dim);font:700 12px var(--label);letter-spacing:.06em;cursor:pointer}
-.seg button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#4dff3c2e}
+.seg button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,transparent)}
 .seg.red button[aria-pressed=true]{color:var(--red);border-color:var(--red);background:#ff413622}
 .locked .needs-arm{opacity:.4}
 
@@ -87,7 +92,7 @@ main{max-width:640px;margin:0 auto}
 .read b{display:block;font:400 21px var(--mono);margin-top:3px;font-variant-numeric:tabular-nums}
 .read em{display:block;font-style:normal;color:var(--dim);font-size:10px;margin-top:1px;min-height:12px}
 
-.screen{position:relative;border:1px solid var(--olive);background:#000;box-shadow:inset 0 0 40px #4dff3c14}
+.screen{position:relative;border:1px solid var(--olive);background:#000;box-shadow:inset 0 0 40px color-mix(in srgb,var(--green) 8%,transparent)}
 .screen::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,#0000 0 2px,#00000038 2px 3px)}
 .screen.alert{border:2px solid var(--red);box-shadow:inset 0 0 40px #ff413633}
@@ -107,7 +112,7 @@ canvas{display:block;width:100%;aspect-ratio:1.8;max-width:100%}
 .mode.hot{border-color:var(--amber)}.mode.hot b{color:var(--amber)}
 .mode.sel{box-shadow:inset 0 0 0 2px var(--green)}
 
-.horn{position:relative;width:100%;height:84px;border:2px solid var(--green);background:#4dff3c1f;color:var(--green);
+.horn{position:relative;width:100%;height:84px;border:2px solid var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);
   font:400 22px var(--stencil);letter-spacing:.18em;cursor:pointer;overflow:hidden}
 .horn.act{border-color:var(--amber);color:var(--amber);background:#ffb3004d}
 .horn.dis{opacity:.4}
@@ -116,7 +121,7 @@ canvas{display:block;width:100%;aspect-ratio:1.8;max-width:100%}
 input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
 .val{width:60px;text-align:right;font-weight:700}
 .kv{display:flex;gap:10px}.kv span:first-child{width:112px;color:var(--dim);flex:none}.kv span:last-child{min-width:0;overflow-wrap:anywhere}
-.off{width:100%;height:58px;border:2px solid var(--red);background:#ff413626;color:var(--red);font:400 20px var(--stencil);letter-spacing:.3em;cursor:pointer}
+.alloff{width:100%;height:58px;border:2px solid var(--red);background:#ff413626;color:var(--red);font:400 20px var(--stencil);letter-spacing:.3em;cursor:pointer}
 
 .board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .lamp{border:1px solid var(--olive2);padding:8px 2px;text-align:center;font:700 10px var(--label);letter-spacing:.1em;color:var(--dim)}
@@ -127,10 +132,101 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
 .log{height:230px;overflow:auto;border:1px solid var(--olive2);background:#030502;padding:8px;font-size:12px;line-height:1.5}
 .log div{white-space:pre-wrap;overflow-wrap:anywhere}
 .log .t{color:var(--dim)}.log .ok{color:var(--green)}.log .warn{color:var(--amber)}.log .err{color:var(--red)}
+.pl-now{border:1px solid var(--olive2);background:#030502;padding:10px 12px;display:grid;gap:6px}
+.pl-now b{font:400 15px var(--stencil);letter-spacing:.08em;color:var(--green);overflow-wrap:anywhere}
+.pl-now .tm{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.pl-ctl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px}
+.pl-ctl button,.pl-add{height:52px;border:1px solid var(--olive);background:var(--panel2);color:var(--green);font:700 13px var(--label);letter-spacing:.12em;cursor:pointer}
+.pl-ctl button.go{border:2px solid var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);font-size:15px}
+.pl-add{display:flex;align-items:center;justify-content:center;border:2px dashed var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.pl-add input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.trk{display:grid;grid-template-columns:30px minmax(0,1fr) 44px;gap:6px;align-items:center;border:1px solid var(--olive2);margin-bottom:4px;font-size:13px}
+.trk>button{background:none;border:0;color:inherit;cursor:pointer;text-align:left;padding:10px 8px;min-height:44px}
+.trk .n{color:var(--dim);text-align:center;padding:0;font-variant-numeric:tabular-nums}
+.trk .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk .x{color:var(--red);text-align:center;font-size:18px;padding:0}
+.trk.cur{border-color:var(--green);color:var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.panel{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/34px 34px,
+  radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--green) 9%,transparent),transparent 60%)}
+.top,main,.conn,.strip{position:relative;z-index:1}
+/* boot / welcome */
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));cursor:pointer;transition:opacity .5s,transform .5s;text-align:center}
+#boot.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.bootlogo{width:min(52vw,210px);aspect-ratio:1;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--green) 50%,transparent))}
+.bootlogo .sw{transform-origin:100px 100px;animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bootT{font:900 22px var(--stencil);letter-spacing:.14em;color:var(--green);text-shadow:0 0 14px color-mix(in srgb,var(--green) 60%,transparent)}
+.bootS{font:500 11px var(--label);letter-spacing:.34em;color:var(--dim);margin-top:-8px}
+.bootlines{font:12px/1.75 var(--mono);color:var(--dim);width:min(88vw,330px);min-height:136px;text-align:left}
+.bootlines div{display:flex;justify-content:space-between;gap:10px;animation:fin .25s both}
+.bootlines b{color:var(--green);font-weight:400}
+@keyframes fin{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.bootbar{width:min(88vw,330px);height:4px;background:var(--olive2);overflow:hidden}
+.bootbar i{display:block;height:100%;width:0;background:var(--green);box-shadow:0 0 10px var(--green);transition:width .3s}
+.bootgo{font:700 13px var(--label);letter-spacing:.32em;color:var(--green);min-height:20px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+/* welcome tour */
+#tour{position:fixed;inset:0;z-index:90;background:#000000c8;display:flex;align-items:center;justify-content:center;padding:16px}
+#tour .card{width:min(100%,380px);border:1px solid var(--green);background:var(--panel);padding:18px 16px;display:grid;gap:12px;box-shadow:0 0 30px color-mix(in srgb,var(--green) 25%,transparent)}
+#tour .st{font:700 11px var(--label);letter-spacing:.3em;color:var(--dim)}
+#tour h3{margin:0;font:700 18px var(--stencil);letter-spacing:.1em;color:var(--green)}
+#tour p{margin:0;font-size:13.5px;line-height:1.55}
+#tour .dots{display:flex;gap:6px}#tour .dots i{width:22px;height:3px;background:var(--olive2)}#tour .dots i.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+#tour .nav{display:flex;gap:8px}#tour .nav button{flex:1;height:46px;border:1px solid var(--olive);background:none;color:var(--dim);font:700 13px var(--label);letter-spacing:.14em;cursor:pointer}
+#tour .nav .go{background:var(--green);border-color:var(--green);color:#000}
+/* assistant */
+.orbrow{display:flex;align-items:center;gap:14px}
+.orb{position:relative;width:58px;height:58px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,var(--green) 40%,var(--gdim) 75%);
+  box-shadow:0 0 18px color-mix(in srgb,var(--green) 55%,transparent);animation:breathe 3.2s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--green);opacity:.5}
+.orb.listen{animation:breathe .8s ease-in-out infinite;box-shadow:0 0 28px var(--green)}
+.orb.speak{animation:breathe .5s ease-in-out infinite;background:radial-gradient(circle at 35% 30%,#fff9,var(--amber) 40%,#b36b00 75%);box-shadow:0 0 28px var(--amber)}
+@keyframes breathe{50%{transform:scale(1.09)}}
+.orbrow h3{margin:0;font:700 15px var(--stencil);letter-spacing:.14em;color:var(--green)}
+.orbrow small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
+.chat{height:min(44vh,360px);overflow:auto;border:1px solid var(--olive2);background:#00000050;padding:10px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.msg{max-width:90%;padding:8px 10px;font-size:13.5px;line-height:1.45;border:1px solid var(--olive2);overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:color-mix(in srgb,var(--green) 14%,transparent);border-color:var(--olive)}
+.msg.ai{align-self:flex-start;border-color:var(--green);color:var(--text)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chips button{flex:none;border:1px solid var(--olive);background:var(--panel2);color:var(--dim);padding:8px 11px;font:700 12px var(--label);letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.askrow{display:flex;gap:6px}
+.askrow input{flex:1;min-width:0;height:48px;border:1px solid var(--olive);background:#00000060;color:var(--text);padding:0 12px;font:16px var(--mono);border-radius:0}
+.askrow button{width:56px;height:48px;border:1px solid var(--green);background:none;color:var(--green);font:700 12px var(--label);letter-spacing:.08em;cursor:pointer}
+.askrow button.mic[aria-pressed=true]{background:var(--green);color:#000}
+.askrow button:disabled{opacity:.35;border-color:var(--olive);color:var(--dim)}
+.fab{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;opacity:.92;
+  border:1px solid var(--green);background:radial-gradient(circle at 35% 30%,#fff6,var(--gdim));color:#001014;font:900 13px var(--stencil);cursor:pointer;
+  box-shadow:0 0 22px color-mix(in srgb,var(--green) 55%,transparent)}
+@media (prefers-reduced-motion:reduce){.orb,.bootlogo .sw,.bootgo{animation:none}}
 .warnbox{border:1px solid var(--amber);color:var(--amber);padding:10px 12px;margin:0 0 12px;font-size:12px;line-height:1.5}
 </style>
 </head>
 <body>
+<div id="boot" role="button" tabindex="0" aria-label="Start the console">
+  <svg class="bootlogo" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor" stop-opacity=".75"/></linearGradient></defs>
+    <g style="color:var(--green)" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="100" cy="100" r="92" opacity=".9"/><circle cx="100" cy="100" r="64" opacity=".5"/><circle cx="100" cy="100" r="34" opacity=".35"/>
+      <path d="M100 8V192M8 100H192" opacity=".25"/>
+      <g class="sw"><path d="M100 100 L100 8 A92 92 0 0 1 192 100 Z" fill="url(#sg)" stroke="none" transform="rotate(-90 100 100)"/><line x1="100" y1="100" x2="192" y2="100" stroke-width="3"/></g>
+      <circle cx="138" cy="62" r="4" fill="currentColor" stroke="none"/><circle cx="70" cy="128" r="3" fill="currentColor" stroke="none" opacity=".7"/><circle cx="100" cy="100" r="5" fill="currentColor" stroke="none"/>
+    </g>
+  </svg>
+  <div class="bootT">RC-01 // COMMAND</div><div class="bootS">TACTICAL CONTROL CONSOLE</div>
+  <div class="bootlines" id="bootLines"></div>
+  <div class="bootbar"><i id="bootBar"></i></div>
+  <div class="bootgo" id="bootGo">&nbsp;</div>
+</div>
+<div id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourH"><div class="card">
+  <div class="st" id="tourSt">STEP 1 OF 4</div><h3 id="tourH"></h3><p id="tourP"></p>
+  <div class="dots" id="tourDots"></div>
+  <div class="nav"><button id="tourBack">BACK</button><button id="tourSkip">SKIP</button><button class="go" id="tourNext">NEXT</button></div>
+</div></div>
+<button class="fab" id="fab" aria-label="Open the NOVA assistant">AI</button>
 
 <div class="top">
   <div class="bar"><h1>RC-01 // COMMAND<small>TACTICAL CONTROL CONSOLE</small></h1><span class="pill" id="pill">OFFLINE</span></div>
@@ -140,6 +236,7 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
     <button class="tab" role="tab" aria-selected="false" data-t="audio">AUDIO</button>
     <button class="tab" role="tab" aria-selected="false" data-t="lights">LIGHTS</button>
     <button class="tab" role="tab" aria-selected="false" data-t="system">SYSTEM</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="ai">AI</button>
   </div>
 </div>
 
@@ -198,6 +295,8 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
         <button class="mode" data-m="stealth"><b>STEALTH</b><small>All lights off, radar on, quiet</small></button>
         <button class="mode" data-m="night"><b>NIGHT OPS</b><small>Flashlight steady, radar on</small></button>
         <button class="mode hot" data-m="pursuit"><b>PURSUIT</b><small>Siren, police flash, police LEDs</small></button>
+        <button class="mode" data-m="party"><b>PARTY</b><small>Chasing LEDs, blinking flashlight</small></button>
+        <button class="mode" data-m="stand"><b>STAND DOWN</b><small>Everything off, light centred</small></button>
       </div>
       <button class="mode" data-m="stand" style="width:100%;min-height:52px"><b>STAND DOWN</b><small>Everything off, flashlight centred</small></button>
       <div class="row2"><span class="lbl">ACTIVE MODE</span><b id="modeLbl">NONE</b></div>
@@ -221,12 +320,27 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
     <div class="panel"><h2>HORN / SIREN</h2><div class="needs-arm">
       <button class="horn" id="horn"><span id="hornTxt">HORN  (2 SEC)</span><i id="hornBar"></i></button>
       <button class="tog" id="sirenTog" aria-pressed="false" style="--c:var(--red)"><i></i>POLICE SIREN<b>OFF</b></button>
-      <p class="note">The music pauses for the horn (2 seconds) and while the siren is on, then it resumes by itself.</p>
+      <p class="note">The horn (2 seconds) and the siren play on top of the music. Pause the music yourself if you want the horn alone.</p>
     </div></div>
-    <div class="panel"><h2>VOLUME</h2><div><div class="range"><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volume"><span class="val" id="volVal">70%</span></div></div></div>
+    <div class="panel"><h2>PLAYLIST</h2><div>
+      <div class="seg"><button id="plOutCar" aria-pressed="true">PLAY ON CAR</button><button id="plOutPhone" aria-pressed="false">PLAY ON PHONE</button></div>
+      <label class="pl-add" id="plAddLbl">+ ADD MUSIC FROM THIS PHONE<input type="file" id="plFile" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg" multiple></label>
+      <div class="pl-now"><b id="plTitle">NO TRACK SELECTED</b>
+        <input type="range" id="plSeek" min="0" max="1000" value="0" aria-label="Track position">
+        <div class="tm"><span id="plCur">0:00</span><span id="plDur">0:00</span></div></div>
+      <div class="pl-ctl"><button id="plPrev" aria-label="Previous track">PREV</button><button id="plPlay" class="go" aria-label="Play or pause">PLAY</button><button id="plNext" aria-label="Next track">NEXT</button></div>
+      <div class="seg"><button id="plShuf" aria-pressed="false">SHUFFLE OFF</button><button id="plRep" aria-pressed="false">REPEAT OFF</button></div>
+      <button class="pl-add" id="plTest" type="button" style="border-style:solid;height:44px">+ ADD TEST SONG (BUILT IN)</button>
+      <div id="plList"><div class="empty">No music yet. Tap ADD MUSIC and pick songs you have downloaded to the phone (Files app).</div></div>
+      <audio id="plAudio" preload="metadata" playsinline></audio>
+      <div class="range"><span class="lbl">CAR MUSIC</span><input type="range" id="musVol" min="0" max="100" step="5" value="70" aria-label="Car music volume"><span class="val" id="musVolVal">70%</span></div>
+      <p class="note" id="plStat">Connect to the car, then press PLAY. Songs are sent from this app to the car speaker.</p>
+      <p class="note" id="plNote">Songs stay inside this app on this phone. For the car they are sent as 16 kHz mono sound (clear on a small speaker, not hi-fi). Keep this app open and the screen on while music plays.</p>
+    </div></div>
+    <div class="panel"><h2>HORN / SIREN VOLUME</h2><div><div class="range"><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volume"><span class="val" id="volVal">70%</span></div></div></div>
     <div class="panel"><h2>MUSIC LINK</h2><div>
-      <div class="kv"><span>PHONE AUDIO</span><span id="phoneAud">NOT LINKED</span></div>
-      <p class="note">To play music: iPhone Settings > Bluetooth, connect the speaker entry named RC-CAR, then play anything and choose RC-CAR as the audio output.</p>
+      <div class="kv"><span>CAR MUSIC</span><span id="phoneAud">IDLE</span></div>
+      <p class="note">Music is sent from this app to the car over the same Bluetooth link as the controls. No pairing in iPhone Settings is needed for it.</p>
     </div></div>
   </section>
 
@@ -254,7 +368,7 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
 
   <!-- ===================== SYSTEM ===================== -->
   <section id="s-system" hidden>
-    <div class="panel hazard"><h2>EMERGENCY</h2><div><button class="off" id="allOff">ALL OFF</button></div></div>
+    <div class="panel hazard"><h2>EMERGENCY</h2><div><button class="alloff" id="allOff">ALL OFF</button></div></div>
     <div class="panel"><h2>SYSTEMS BOARD</h2><div>
       <div class="board" id="board">
         <div class="lamp" data-k="link"><i></i>LINK</div>
@@ -276,6 +390,9 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
       <p class="note">If the car loses contact for 3 seconds it switches everything off by itself: horn, siren, lights, fan and radar. Keep this page open on screen while driving.</p>
     </div></div>
     <div class="panel"><h2>DISPLAY</h2><div>
+      <div class="lbl">COLOUR THEME</div>
+      <div class="seg" id="skinSeg"><button data-v="nv">NEON GREEN</button><button data-v="hud">CYAN HUD</button><button data-v="ion">VIOLET</button></div>
+      <div class="seg"><button id="tourBtn">WELCOME TOUR</button><button id="introBtn">REPLAY INTRO</button></div>
       <button class="tog" id="wakeTog" aria-pressed="false" style="--c:var(--amber)"><i></i>KEEP SCREEN AWAKE<b>OFF</b></button>
       <button class="tog" id="verboseTog" aria-pressed="false" style="--c:var(--amber)"><i></i>SHOW RAW COMMANDS IN LOG<b>OFF</b></button>
     </div></div>
@@ -284,12 +401,28 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--green);height:36px}
       <div class="seg"><button id="logCopy">COPY LOG</button><button id="logClear">CLEAR LOG</button></div>
     </div></div>
   </section>
+  <!-- ===================== AI ===================== -->
+  <section id="s-ai" hidden>
+    <div class="panel"><h2>NOVA // ASSISTANT</h2><div>
+      <div class="orbrow"><div class="orb" id="orb"></div><div><h3>NOVA</h3><small id="aiState">Ready. Type or speak a command.</small></div></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="askrow" id="askForm" autocomplete="off">
+        <input id="askIn" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Say or type a command" aria-label="Command for NOVA">
+        <button type="button" class="mic" id="micBtn" aria-pressed="false" aria-label="Speak a command">MIC</button>
+        <button type="submit" aria-label="Send">SEND</button>
+      </form>
+      <button class="tog" id="speakTog" aria-pressed="true" style="--c:var(--amber)"><i></i>SPOKEN REPLIES<b>ON</b></button>
+      <button class="tog" id="wakeWordTog" aria-pressed="false" style="--c:var(--amber)"><i></i>LISTEN FOR "NOVA"<b>OFF</b></button>
+      <p class="note" id="aiNote">NOVA understands plain commands such as "radar on", "honk", "night ops", "point left", "next song" or "what is ahead". It works on your phone with no internet. It is not a chatbot.</p>
+    </div></div>
+  </section>
 </main>
 
 <script>
 (function(){
 'use strict';
-const NUS='6e400001-b5a3-f393-e0a9-e50e24dcca9e', RXU='6e400002-b5a3-f393-e0a9-e50e24dcca9e', TXU='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+const NUS='6e400001-b5a3-f393-e0a9-e50e24dcca9e', RXU='6e400002-b5a3-f393-e0a9-e50e24dcca9e', TXU='6e400003-b5a3-f393-e0a9-e50e24dcca9e', AUDU='6e400004-b5a3-f393-e0a9-e50e24dcca9e';
 const HORN_MS=2000;
 const $=id=>document.getElementById(id);
 const now=()=>performance.now();
@@ -303,12 +436,12 @@ const S={link:'off',msg:'NOT CONNECTED',
   range:200,speed:3,phone:false,hornUntil:0,
   blips:[],trail:[],sweep:90,last:-1,
   mirror:false,hold:false,holdT:0,life:2500,alertCm:30,sound:false,autoAct:'off',aim:'off',invert:false,locked:false,verbose:false,
-  mode:'NONE',ignoreUntil:0,lastRx:0,connectedAt:0,rate:0};
+  mode:'NONE',skin:'nv',speak:true,ignoreUntil:0,lastRx:0,connectedAt:0,rate:0};
 let transport=null, hb=null, rxBuf='', lastServoSend=0, lastVolSend=0, demo=null, rcount=0, userClosed=false, busy=false;
 const connected=()=>S.link==='on';
 
 // ------------------------------------------------------------------ settings (remembered on this phone)
-const KEYS=['mirror','life','alertCm','sound','autoAct','invert','verbose'];
+const KEYS=['mirror','life','alertCm','sound','autoAct','invert','verbose','skin','speak'];
 function loadPrefs(){ try{ const o=JSON.parse(localStorage.getItem('rc01')||'{}'); KEYS.forEach(k=>{ if(k in o) S[k]=o[k]; }); }catch(e){} S.life=[1500,2500,5000].includes(S.life)?S.life:2500; S.alertCm=clamp(+S.alertCm||30,10,100); }
 function savePrefs(){ try{ const o={}; KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem('rc01',JSON.stringify(o)); }catch(e){} }
 
@@ -343,6 +476,7 @@ function parse(line){
   const p=line.split(',');
   if(p[0]==='R'&&p.length>=3){ const a=parseInt(p[1],10), d=parseInt(p[2],10); rcount++; if(!isNaN(a)&&!isNaN(d)) onRadar(clamp(a,0,180),d); }
   else if(p[0]==='S'&&p.length>=16){ applyStatus(p); }
+  else if(p[0]==='B'&&p.length>=5){ carReport(parseInt(p[1],10),parseInt(p[2],10),parseInt(p[3],10),parseInt(p[4],10)); }
 }
 function onRadar(a,d){
   if(S.hold) return;
@@ -353,8 +487,7 @@ function onRadar(a,d){
 }
 function applyStatus(p){
   const b=i=>p[i]==='1', n=(i,d)=>{const v=parseInt(p[i],10);return isNaN(v)?d:v;};
-  const wasPhone=S.phone; S.phone=b(15);
-  if(S.phone!==wasPhone) log(S.phone?'MUSIC LINK: phone audio connected':'MUSIC LINK: phone audio lost',S.phone?'ok':'warn');
+  S.phone=b(15);
   if(now()>=S.ignoreUntil){
     S.flash=b(1); S.leds=[b(2),b(3),b(4)]; S.fan=b(5); S.siren=b(6); S.hornCar=b(7);
     const r=b(8); if(S.radar&&!r){S.blips=[];S.trail=[];} S.radar=r;
@@ -366,12 +499,13 @@ function applyStatus(p){
 function resetCar(){
   S.flash=false;S.leds=[false,false,false];S.fan=false;S.siren=false;S.hornCar=false;S.radar=false;
   S.servo=90;S.patF=1;S.patL=1;S.vol=70;S.range=200;S.speed=3;S.phone=false;S.hornUntil=0;
+  carHalt(false);
   S.blips=[];S.trail=[];S.sweep=90;S.last=-1;S.hold=false;S.aim='off';S.mode='NONE';auto.active=false;
 }
 function setLink(l,m){S.link=l;S.msg=m;render();}
 
 function BleTransport(){
-  let dev=null, rx=null, queue=Promise.resolve(); const enc=new TextEncoder(), dec=new TextDecoder(); const me=this;
+  let dev=null, rx=null, aud=null, queue=Promise.resolve(); this.hasAudio=false; const enc=new TextEncoder(), dec=new TextDecoder(); const me=this;
   this.connect=async function(){
     dev=await navigator.bluetooth.requestDevice({filters:[{services:[NUS]},{name:'RC-CAR'}],optionalServices:[NUS]});
     dev.addEventListener('gattserverdisconnected',function(){ if(transport===me) lost(); });
@@ -380,6 +514,12 @@ function BleTransport(){
     rx=await svc.getCharacteristic(RXU); const tx=await svc.getCharacteristic(TXU);
     tx.addEventListener('characteristicvaluechanged',function(e){ onBytes(dec.decode(e.target.value.buffer)); });
     await tx.startNotifications();
+    try{ aud=await svc.getCharacteristic(AUDU); this.hasAudio=true; }catch(e){ aud=null; log('Car firmware has no music channel yet - upload the new firmware','warn'); }
+  };
+  this.sendAudio=function(data){
+    const c=aud; if(!c) return Promise.reject(new Error('no audio channel'));
+    const pr=queue.then(()=>c.writeValueWithoutResponse?c.writeValueWithoutResponse(data):c.writeValue(data));
+    queue=pr.catch(()=>{}); return pr;
   };
   this.send=function(line){
     const data=enc.encode(line+'\n'); const c=rx; if(!c) return;
@@ -391,9 +531,13 @@ function BleTransport(){
 function DemoTransport(){
   const st={flash:0,l:[0,0,0],fan:0,siren:0,horn:0,radar:0,servo:90,pf:1,pl:1,vol:70,range:200,speed:3};
   let ang=0, dir=1, hornT=null, radarT=null; const t0=Date.now();
+  this.hasAudio=true;
+  let mEpoch=0, mRx=0, mCons=0, mLen=0, mPaused=false, mQ=[], mAcc=0, mStarted=false;
+  const musT=setInterval(()=>{ if(!mStarted&&mQ.length>=20) mStarted=true; if(mStarted&&!mPaused&&mQ.length){ mAcc+=1600; while(mQ.length&&mAcc>=mQ[0]){ mAcc-=mQ[0]; mQ.shift(); mCons++; } } if(mRx>0||mCons>0) out('B,'+mEpoch+','+mCons+','+mRx+','+mLen+'\n'); },100);
+  this.sendAudio=function(d){ const L=Math.min(d.length,window.__mtuPayload||9999); mLen=L; mRx++; mQ.push((L-4)*2); window.__demoPk=(window.__demoPk||0)+1; return Promise.resolve(); };
   const fixed=[{a:35,d:120,w:14},{a:105,d:60,w:20},{a:150,d:22,w:10},{a:172,d:170,w:8}];
   const out=s=>setTimeout(()=>onBytes(s),0);
-  const status=()=>out(['S',st.flash,st.l[0],st.l[1],st.l[2],st.fan,st.siren,st.horn,st.radar,st.servo,st.pf,st.pl,st.vol,st.range,st.speed,1].join(',')+'\n');
+  const status=()=>out(['S',st.flash,st.l[0],st.l[1],st.l[2],st.fan,st.siren,st.horn,st.radar,st.servo,st.pf,st.pl,st.vol,st.range,st.speed,(mQ.length?1:0)].join(',')+'\n');
   function reading(a){
     const mover={a:62+38*Math.sin((Date.now()-t0)/3500),d:85+25*Math.sin((Date.now()-t0)/5200),w:12};
     let best=-1; fixed.concat([mover]).forEach(o=>{ if(Math.abs(o.a-a)<=o.w/2&&o.d<=st.range&&(best<0||o.d<best)) best=Math.round(o.d+Math.random()*3-1); });
@@ -415,10 +559,13 @@ function DemoTransport(){
     else if(c==='RADAR'){ st.radar=+a?1:0; if(st.radar){ang=0;dir=1;} }
     else if(c==='RANGE') st.range=clamp(+a,30,400);
     else if(c==='SPEED') st.speed=clamp(+a,1,3);
+    else if(c==='MFLUSH'){ mEpoch=+a; mRx=0; mCons=0; mLen=0; mPaused=false; mQ=[]; mAcc=0; mStarted=false; return; }
+    else if(c==='MPAUSE'){ mPaused=!!+a; return; }
+    else if(c==='MVOL'){ return; }
     else if(c!=='PING'&&c!=='GET') return;
     status();
   };
-  this.close=function(){ clearTimeout(radarT); clearInterval(si); clearTimeout(hornT); };
+  this.close=function(){ clearTimeout(radarT); clearInterval(si); clearInterval(musT); clearTimeout(hornT); };
 }
 
 function startSession(t,label){
@@ -472,6 +619,7 @@ const MODES={
   stealth:{name:'STEALTH',run(){A.siren(false);A.flash(false);[0,1,2].forEach(i=>A.led(i,false));A.speed(2);A.radar(true);}},
   night:{name:'NIGHT OPS',run(){A.siren(false);[0,1,2].forEach(i=>A.led(i,false));A.patF(1);A.flash(true);A.servo(90,true);A.radar(true);}},
   pursuit:{name:'PURSUIT',run(){A.patF(4);A.flash(true);A.patL(4);[0,1,2].forEach(i=>A.led(i,true));A.siren(true);}},
+  party:{name:'PARTY',run(){A.siren(false);A.patF(2);A.flash(true);A.patL(5);[0,1,2].forEach(i=>A.led(i,true));}},
   stand:{name:'STAND DOWN',run(){A.allOff();A.servo(90,true);}}
 };
 function runMode(k){
@@ -557,12 +705,18 @@ const setSeg=(id,val)=>{ Array.prototype.forEach.call($(id).children,b=>b.setAtt
 const seg=(id,fn)=>$(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) fn(b.dataset.v); });
 const blocked=what=>{ if(S.locked){ log(what+' BLOCKED: controls are SAFE (locked)','warn'); return true; } return false; };
 
-$('tabs').addEventListener('click',e=>{
-  const b=e.target.closest('.tab'); if(!b) return;
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b?'true':'false'));
-  ['radar','ops','audio','lights','system'].forEach(n=>{ $('s-'+n).hidden=(n!==b.dataset.t); });
-  if(b.dataset.t==='radar') sizeCanvas();
-});
+const TABS=['radar','ops','audio','lights','system','ai'];
+function showTab(n){
+  if(TABS.indexOf(n)<0) return;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===n?'true':'false'));
+  TABS.forEach(k=>{ $('s-'+k).hidden=(k!==n); });
+  $('fab').hidden=(n==='ai');
+  if(n==='radar') sizeCanvas();
+  if(n==='ai'){ const c=$('chat'); c.scrollTop=c.scrollHeight; }
+  window.scrollTo(0,0);
+}
+$('tabs').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(b) showTab(b.dataset.t); });
+$('fab').addEventListener('click',()=>showTab('ai'));
 $('connBtn').addEventListener('click',()=>{ connected()?disconnect():connect(); });
 $('demoBtn').addEventListener('click',()=>{ connected()?disconnect():startDemo(); });
 $('radarTog').addEventListener('click',()=>A.radar(!S.radar));
@@ -618,7 +772,7 @@ function render(){
   $('servo').value=S.servo; $('servoVal').textContent=S.servo+'°'; $('aimNote').hidden=(S.aim==='off');
   $('vol').value=S.vol; $('volVal').textContent=S.vol+'%';
   $('alertCm').value=S.alertCm; $('alertVal').textContent=S.alertCm+' cm';
-  $('phoneAud').textContent=S.phone?'LINKED':'NOT LINKED'; $('phoneAud').style.color=S.phone?'var(--green)':'var(--amber)';
+  $('phoneAud').textContent=S.phone?'STREAMING':'IDLE'; $('phoneAud').style.color=S.phone?'var(--green)':'var(--dim)';
   $('modeLbl').textContent=S.mode;
   document.querySelectorAll('.mode').forEach(m=>m.classList.toggle('sel',MODES[m.dataset.m].name===S.mode));
   document.body.classList.toggle('locked',S.locked);
@@ -663,7 +817,8 @@ function hornUI(){
 const cv=$('cv'), ctx=cv.getContext('2d'); let dpr=1, W=0, H=0;
 function sizeCanvas(){ const r=cv.getBoundingClientRect(); if(!r.width) return; dpr=Math.min(3,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
 window.addEventListener('resize',sizeCanvas);
-const G=a=>'rgba(77,255,60,'+Math.max(0,Math.min(1,a))+')';
+const SK={hex:'#39ff14',rgb:'57,255,20'};
+const G=a=>'rgba('+SK.rgb+','+Math.max(0,Math.min(1,a))+')';
 const theta=d=>(S.mirror?180-d:d)*Math.PI/180;
 function drawRadar(){
   if(!W) return;
@@ -685,10 +840,10 @@ function drawRadar(){
   if(!S.hold) S.trail.forEach(b=>{ const age=t-b.t; if(age<0||age>600) return; const e=P(R,theta(b.a)); ctx.strokeStyle=G(.34*(1-age/600)); ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke(); });
   // blips
   S.blips.forEach(b=>{ const age=t-b.t; if(age<0||age>S.life||b.d<=0||b.d>S.range) return; const a=1-age/S.life, r=Math.min(1,b.d/S.range)*R, th=theta(b.a);
-    ctx.lineWidth=7; ctx.shadowBlur=10; ctx.shadowColor=b.d<S.alertCm?'#ff4136':'#4dff3c'; ctx.strokeStyle=(b.d<S.alertCm?'rgba(255,65,54,':'rgba(77,255,60,')+(0.25+0.75*a)+')';
+    ctx.lineWidth=7; ctx.shadowBlur=10; ctx.shadowColor=b.d<S.alertCm?'#ff4136':SK.hex; ctx.strokeStyle=(b.d<S.alertCm?'rgba(255,65,54,':'rgba('+SK.rgb+',')+(0.25+0.75*a)+')';
     ctx.beginPath(); ctx.arc(cx,cy,r,-th-0.045,-th+0.045); ctx.stroke(); ctx.shadowBlur=0; });
   // nearest contact marker
-  const cs=contacts(t); if(cs[0]&&S.radar&&cs[0].d<=S.range){ const c=cs[0], r=Math.min(1,c.d/S.range)*R, p=P(r,theta(c.a)), danger=c.d<S.alertCm, col=danger?'#ff4136':'#4dff3c';
+  const cs=contacts(t); if(cs[0]&&S.radar&&cs[0].d<=S.range){ const c=cs[0], r=Math.min(1,c.d/S.range)*R, p=P(r,theta(c.a)), danger=c.d<S.alertCm, col=danger?'#ff4136':SK.hex;
     ctx.strokeStyle=col; ctx.lineWidth=1.5; const s=11; ctx.beginPath();
     ctx.moveTo(p[0]-s,p[1]-s+5); ctx.lineTo(p[0]-s,p[1]-s); ctx.lineTo(p[0]-s+5,p[1]-s);
     ctx.moveTo(p[0]+s,p[1]-s+5); ctx.lineTo(p[0]+s,p[1]-s); ctx.lineTo(p[0]+s-5,p[1]-s);
@@ -696,17 +851,545 @@ function drawRadar(){
     ctx.moveTo(p[0]+s,p[1]+s-5); ctx.lineTo(p[0]+s,p[1]+s); ctx.lineTo(p[0]+s-5,p[1]+s); ctx.stroke();
     ctx.font='11px "Share Tech Mono",monospace'; ctx.textAlign=p[0]>W*0.7?'right':'left'; ctx.fillStyle=col; ctx.fillText('C1 '+c.d+'cm '+brg3(c.a),p[0]+(p[0]>W*0.7?-s-4:s+4),p[1]-s-4); ctx.textAlign='center'; }
   // sweep line
-  if(S.radar){ const e=P(R,theta(S.sweep)); ctx.shadowBlur=12; ctx.shadowColor='#4dff3c';
+  if(S.radar){ const e=P(R,theta(S.sweep)); ctx.shadowBlur=12; ctx.shadowColor=SK.hex;
     ctx.lineWidth=9; ctx.strokeStyle=G(.2); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke();
-    ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#4dff3c'; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke(); ctx.lineCap='butt'; ctx.shadowBlur=0; }
+    ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle=SK.hex; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(e[0],e[1]); ctx.stroke(); ctx.lineCap='butt'; ctx.shadowBlur=0; }
   else { ctx.font='14px "Share Tech Mono",monospace'; ctx.fillStyle=G(.5); ctx.fillText('SCAN OFF',cx,cy-R*.4); }
   if(S.hold){ ctx.font='13px "Share Tech Mono",monospace'; ctx.fillStyle='#ffb300'; ctx.textAlign='left'; ctx.fillText('DISPLAY HOLD',10,16); ctx.textAlign='center'; }
-  ctx.fillStyle='#4dff3c'; ctx.beginPath(); ctx.arc(cx,cy,4,0,2*Math.PI); ctx.fill();
+  ctx.fillStyle=SK.hex; ctx.beginPath(); ctx.arc(cx,cy,4,0,2*Math.PI); ctx.fill();
 }
 function frame(){ drawRadar(); hornUI(); renderLive(); requestAnimationFrame(frame); }
 
+
+// ------------------------------------------------------------------ music codec (IMA ADPCM, 4 bits per sample)
+const IMA_STEP=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
+const IMA_IDX=[-1,-1,-1,-1,2,4,6,8,-1,-1,-1,-1,2,4,6,8];
+// One self-contained packet: 4 header bytes (start value, step index) + n/2 bytes of 4-bit samples. n must be even.
+function adpcmEncode(pcm,pos,n,st){
+  const out=new Uint8Array(4+(n>>1));
+  out[0]=st.p&255; out[1]=(st.p>>8)&255; out[2]=st.i; out[3]=0;
+  let pred=st.p, idx=st.i;
+  for(let k=0;k<n;k++){
+    const x=(pos+k<pcm.length)?pcm[pos+k]:0;
+    const step=IMA_STEP[idx]; let diff=x-pred, code=0;
+    if(diff<0){ code=8; diff=-diff; }
+    let t=step, vp=step>>3;
+    if(diff>=t){ code|=4; diff-=t; vp+=t; } t>>=1;
+    if(diff>=t){ code|=2; diff-=t; vp+=t; } t>>=1;
+    if(diff>=t){ code|=1; vp+=t; }
+    pred+=(code&8)?-vp:vp; if(pred>32767) pred=32767; else if(pred<-32768) pred=-32768;
+    idx+=IMA_IDX[code]; if(idx<0) idx=0; else if(idx>88) idx=88;
+    const bi=4+(k>>1); if(k&1) out[bi]|=(code<<4); else out[bi]=code;
+  }
+  st.p=pred; st.i=idx; return out;
+}
+window.__adpcmEncode=adpcmEncode;
+
+// ------------------------------------------------------------------ playlist (music stored inside the app)
+const MRATE=16000;
+const PL={db:null,list:[],cur:-1,shuffle:false,repeat:0,url:null,memOnly:false,out:'car'};
+try{ if(localStorage.getItem('rc01out')==='phone') PL.out='phone'; }catch(e){}
+const pa=$('plAudio');
+const fmt=t=>{ if(!isFinite(t)||t<0) t=0; t=Math.floor(t); return Math.floor(t/60)+':'+p2(t%60); };
+function plOpen(){ return new Promise(res=>{ try{ const r=indexedDB.open('rc01-music',1);
+  r.onupgradeneeded=()=>{ r.result.createObjectStore('t',{keyPath:'id',autoIncrement:true}); };
+  r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); r.onblocked=()=>res(null); }catch(e){ res(null); } }); }
+function plStore(mode){ return PL.db.transaction('t',mode).objectStore('t'); }
+function plReq(r){ return new Promise((ok,no)=>{ r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }); }
+async function plLoad(){
+  PL.db=await plOpen();
+  if(!PL.db){ PL.memOnly=true; $('plNote').textContent='This browser cannot keep songs between visits. Songs added now stay only until you close the app.'; return; }
+  try{ const all=await plReq(plStore('readonly').getAll()); PL.list=all.sort((a,b)=>a.id-b.id); }catch(e){ PL.memOnly=true; }
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  plRender();
+}
+async function plAdd(files){
+  let n=0, bad=0;
+  for(const f of files){
+    if(f.type&&!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|flac|ogg|opus)$/i.test(f.name)){ bad++; continue; }
+    const rec={name:f.name.replace(/\.[^.]+$/,''),blob:f};
+    try{ if(PL.db){ rec.id=await plReq(plStore('readwrite').add(rec)); } else { rec.id=Date.now()+n; } }
+    catch(e){ rec.id=Date.now()+n; PL.memOnly=true; log('Could not save "'+rec.name+'" for later, kept for this visit only','warn'); }
+    PL.list.push(rec); n++;
+  }
+  if(n) log('PLAYLIST  added '+n+' track'+(n>1?'s':''),'ok');
+  if(bad) log('PLAYLIST  skipped '+bad+' file'+(bad>1?'s':'')+' that are not music','warn');
+  plRender();
+}
+async function plRemove(i){
+  const rec=PL.list[i]; if(!rec) return;
+  try{ if(PL.db) await plReq(plStore('readwrite').delete(rec.id)); }catch(e){}
+  const wasCur=(i===PL.cur);
+  PL.list.splice(i,1);
+  if(wasCur){ stopAll(); PL.cur=-1; } else if(i<PL.cur){ PL.cur--; }
+  plRender();
+}
+
+// ---- play on the PHONE (old way: the phone's own speaker / Bluetooth speaker)
+function phoneStop(){ try{ pa.pause(); }catch(e){} pa.removeAttribute('src'); try{ pa.load(); }catch(e){} if(PL.url){ URL.revokeObjectURL(PL.url); PL.url=null; } }
+function phonePlay(i){
+  const rec=PL.list[i]; if(!rec) return;
+  if(PL.url){ URL.revokeObjectURL(PL.url); PL.url=null; }
+  PL.url=URL.createObjectURL(rec.blob); pa.src=PL.url; PL.cur=i;
+  const pr=pa.play(); if(pr&&pr.catch) pr.catch(()=>{ log('PLAYLIST  tap PLAY to start the music','warn'); });
+  plRender();
+}
+
+// ---- play on the CAR (songs are compressed here and streamed to the ESP32 speaker)
+const CAR={P:156,gen:0,epoch:0,pcm:null,pos:0,enc:{p:0,i:0},sent:0,cons:0,active:false,paused:false,busy:false,prep:false,timer:null,tgt:90,doneAt:0,dctx:null,fail:0};
+function carOK(){ return connected()&&transport&&transport.hasAudio; }
+function carHalt(tell){
+  CAR.gen++; CAR.active=false; CAR.paused=false; CAR.prep=false; CAR.pcm=null; CAR.sent=0; CAR.cons=0; CAR.doneAt=0;
+  if(CAR.timer){ clearInterval(CAR.timer); CAR.timer=null; }
+  if(tell&&connected()){ CAR.epoch++; send('MFLUSH,'+CAR.epoch); }
+}
+function stopAll(){ phoneStop(); carHalt(true); plRender(); }
+function decodeToPcm(blob){
+  return blob.arrayBuffer().then(ab=>new Promise((ok,no)=>{
+    const C=window.AudioContext||window.webkitAudioContext; if(!CAR.dctx) CAR.dctx=new C();
+    CAR.dctx.decodeAudioData(ab,ok,no);
+  })).then(buf=>{
+    const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    const oc=new OAC(1,Math.max(1,Math.ceil(buf.duration*MRATE)),MRATE);
+    const src=oc.createBufferSource(); src.buffer=buf;
+    const f1=oc.createBiquadFilter(), f2=oc.createBiquadFilter();
+    f1.type='lowpass'; f1.frequency.value=7000; f1.Q.value=0.707; f2.type='lowpass'; f2.frequency.value=7000; f2.Q.value=0.707;
+    src.connect(f1); f1.connect(f2); f2.connect(oc.destination); src.start(0);
+    return oc.startRendering();
+  }).then(r=>{
+    const f=r.getChannelData(0); let pk=0; for(let i=0;i<f.length;i++){ const a=f[i]<0?-f[i]:f[i]; if(a>pk) pk=a; }
+    const g=pk>0?Math.min(1.6,0.95/pk):1; const pcm=new Int16Array(f.length);
+    for(let i=0;i<f.length;i++){ const v=Math.round(f[i]*g*32767); pcm[i]=v>32767?32767:(v<-32768?-32768:v); }
+    return pcm;
+  });
+}
+function carStatText(t){ $('plStat').textContent=t; }
+async function carPlay(i,startSample){
+  const rec=PL.list[i]; if(!rec) return;
+  if(!carOK()){ carStatText(connected()?'The car firmware has no music channel. Upload the new firmware, then connect again.':'Connect to the car first (CONNECT), or switch to PLAY ON PHONE.'); log('PLAYLIST  car not ready for music','warn'); return; }
+  phoneStop(); carHalt(true);
+  const gen=CAR.gen; PL.cur=i; CAR.prep=true; carStatText('Preparing "'+rec.name+'" ...'); plRender();
+  let pcm;
+  try{ pcm=await decodeToPcm(rec.blob); }
+  catch(e){ if(gen!==CAR.gen) return; CAR.prep=false; log('PLAYLIST  cannot read "'+rec.name+'" (format not supported), skipping','err'); carStatText('Cannot read this file.'); plRender(); if(++CAR.fail<5) plNext(true); return; }
+  if(gen!==CAR.gen||!carOK()) return;
+  CAR.fail=0;
+  CAR.pcm=pcm; CAR.pos=((startSample||0)>>1)<<1; CAR.enc={p:pcm[CAR.pos]||0,i:0}; CAR.sent=0; CAR.cons=0; CAR.doneAt=0;
+  CAR.prep=false; CAR.active=true; CAR.paused=false;
+  CAR.epoch++; send('MVOL,'+$('musVol').value); send('MFLUSH,'+CAR.epoch);
+  CAR.timer=setInterval(carPump,30);
+  try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:rec.name,artist:'RC-01 COMMAND'}); } }catch(e){}
+  carStatText('Playing on the car speaker.'); plRender();
+}
+async function carPump(){
+  if(CAR.busy||!CAR.active||CAR.paused||!CAR.pcm) return;
+  if(!carOK()){ carHalt(false); plRender(); return; }
+  const gen=CAR.gen; CAR.busy=true;
+  try{
+    while(CAR.pos<CAR.pcm.length&&(CAR.sent-CAR.cons)<CAR.tgt){
+      const n=CAR.P*2, pkt=adpcmEncode(CAR.pcm,CAR.pos,n,CAR.enc);
+      await transport.sendAudio(pkt);
+      if(gen!==CAR.gen) return;
+      CAR.pos+=n; CAR.sent++;
+      if(CAR.paused) break;
+    }
+    if(gen===CAR.gen&&CAR.pos>=CAR.pcm.length&&CAR.cons>=CAR.sent){
+      if(!CAR.doneAt) CAR.doneAt=now()+400;
+      else if(now()>=CAR.doneAt){ CAR.active=false; clearInterval(CAR.timer); CAR.timer=null; plAfterEnd(); }
+    }
+  }catch(e){ if(gen===CAR.gen){ log('PLAYLIST  music link error, stopped','err'); carHalt(false); carStatText('Music stopped: link error.'); plRender(); } }
+  finally{ if(gen===CAR.gen) CAR.busy=false; else CAR.busy=false; }
+}
+function carReport(epoch,cons,rx,len){
+  if(!CAR.active||epoch!==CAR.epoch||isNaN(cons)) return;
+  if(cons>CAR.sent+2) return;
+  CAR.cons=Math.min(cons,CAR.sent);
+  if(CAR.sent>=3&&len>=12&&len<4+CAR.P){ CAR.P=len-4; log('PLAYLIST  link takes smaller packets, now '+(len-4)+' bytes','warn'); }
+}
+function carPosSec(){ if(!CAR.pcm) return 0; return Math.max(0,(CAR.pos-(CAR.sent-CAR.cons)*2*CAR.P)/MRATE); }
+function carDurSec(){ return CAR.pcm?CAR.pcm.length/MRATE:0; }
+function carSeekFrac(f){
+  if(!CAR.pcm||!CAR.active) return;
+  CAR.gen++; CAR.busy=false; CAR.epoch++; send('MFLUSH,'+CAR.epoch);
+  CAR.pos=(Math.floor(f*CAR.pcm.length)>>1)<<1; CAR.enc={p:CAR.pcm[CAR.pos]||0,i:0}; CAR.sent=0; CAR.cons=0; CAR.doneAt=0; CAR.paused=false;
+}
+
+// ---- shared playlist controls
+function playIndex(i){ if(PL.out==='car') carPlay(i); else phonePlay(i); }
+function plAfterEnd(){ if(PL.repeat===2&&PL.cur>=0) playIndex(PL.cur); else plNext(true); }
+function isPlaying(){ return PL.out==='car'?(CAR.active&&!CAR.paused):(PL.cur>=0&&!pa.paused); }
+function plNextIndex(auto){
+  const n=PL.list.length; if(!n) return -1;
+  if(PL.shuffle&&n>1){ let k; do{ k=Math.floor(Math.random()*n); }while(k===PL.cur); return k; }
+  const k=PL.cur+1;
+  if(k>=n) return (PL.repeat===1||!auto)?0:-1;
+  return k;
+}
+function plNext(auto){ const k=plNextIndex(auto); if(k<0){ stopAll(); return; } playIndex(k); }
+function plPos(){ return PL.out==='car'?carPosSec():pa.currentTime; }
+function plPrev(){
+  if(!PL.list.length) return;
+  if(PL.cur>=0&&plPos()>3){ if(PL.out==='car') carSeekFrac(0); else pa.currentTime=0; return; }
+  playIndex(PL.cur>0?PL.cur-1:PL.list.length-1);
+}
+function plToggle(){
+  if(PL.out==='car'){
+    if(CAR.prep) return;
+    if(CAR.active){ CAR.paused=!CAR.paused; send('MPAUSE,'+(CAR.paused?1:0)); carStatText(CAR.paused?'Paused.':'Playing on the car speaker.'); plRender(); return; }
+    if(PL.cur>=0) carPlay(PL.cur); else if(PL.list.length) carPlay(0);
+    return;
+  }
+  if(PL.cur<0){ if(PL.list.length) phonePlay(0); return; }
+  if(pa.paused){ const pr=pa.play(); if(pr&&pr.catch) pr.catch(()=>{}); } else pa.pause();
+}
+function plRender(){
+  const box=$('plList'), playing=isPlaying();
+  if(!PL.list.length){ box.innerHTML='<div class="empty">No music yet. Tap ADD MUSIC and pick songs you have downloaded to the phone (Files app).</div>'; }
+  else{
+    box.textContent='';
+    PL.list.forEach((r,i)=>{
+      const row=document.createElement('div'); row.className='trk'+(i===PL.cur?' cur':'');
+      const n=document.createElement('button'); n.className='n'; n.textContent=(i===PL.cur&&playing)?'>':String(i+1); n.setAttribute('aria-label','Play '+r.name); n.onclick=()=>playIndex(i);
+      const nm=document.createElement('button'); nm.className='nm'; nm.textContent=r.name; nm.onclick=()=>playIndex(i);
+      const x=document.createElement('button'); x.className='x'; x.textContent='\u00d7'; x.setAttribute('aria-label','Remove '+r.name); x.onclick=()=>plRemove(i);
+      row.append(n,nm,x); box.appendChild(row);
+    });
+  }
+  $('plTitle').textContent=PL.cur>=0&&PL.list[PL.cur]?PL.list[PL.cur].name:'NO TRACK SELECTED';
+  $('plPlay').textContent=CAR.prep&&PL.out==='car'?'WAIT':(playing?'PAUSE':'PLAY');
+  const sh=$('plShuf'), rp=$('plRep');
+  sh.setAttribute('aria-pressed',String(PL.shuffle)); sh.textContent='SHUFFLE '+(PL.shuffle?'ON':'OFF');
+  rp.setAttribute('aria-pressed',String(PL.repeat>0)); rp.textContent='REPEAT '+['OFF','ALL','ONE'][PL.repeat];
+  $('plOutCar').setAttribute('aria-pressed',String(PL.out==='car')); $('plOutPhone').setAttribute('aria-pressed',String(PL.out==='phone'));
+}
+function setOut(o){
+  if(PL.out===o) return; stopAll(); PL.out=o;
+  try{ localStorage.setItem('rc01out',o); }catch(e){}
+  carStatText(o==='car'?'Connect to the car, then press PLAY. Songs are sent from this app to the car speaker.':'Playing on this phone. For sound from the car, switch to PLAY ON CAR.');
+  plRender();
+}
+$('plOutCar').onclick=()=>setOut('car'); $('plOutPhone').onclick=()=>setOut('phone');
+$('plFile').addEventListener('change',e=>{ const f=Array.from(e.target.files||[]); e.target.value=''; if(f.length) plAdd(f); });
+$('plPlay').onclick=plToggle; $('plNext').onclick=()=>plNext(false); $('plPrev').onclick=plPrev;
+$('plShuf').onclick=()=>{ PL.shuffle=!PL.shuffle; plRender(); };
+$('plRep').onclick=()=>{ PL.repeat=(PL.repeat+1)%3; plRender(); };
+let plSeeking=false;
+function plDur(){ return PL.out==='car'?carDurSec():pa.duration; }
+$('plSeek').addEventListener('input',()=>{ plSeeking=true; const d=plDur(); if(isFinite(d)) $('plCur').textContent=fmt($('plSeek').value/1000*d); });
+$('plSeek').addEventListener('change',()=>{ const f=$('plSeek').value/1000; if(PL.out==='car') carSeekFrac(f); else if(isFinite(pa.duration)) pa.currentTime=f*pa.duration; plSeeking=false; });
+function plTick(){
+  if(plSeeking) return;
+  const d=plDur(), t=plPos();
+  $('plCur').textContent=fmt(t); $('plDur').textContent=fmt(d);
+  $('plSeek').value=(isFinite(d)&&d>0)?Math.round(Math.min(1,t/d)*1000):0;
+}
+setInterval(()=>{ if(PL.out==='car'&&(CAR.active||CAR.prep)){ plTick(); } },250);
+pa.addEventListener('timeupdate',()=>{ if(PL.out==='phone') plTick(); });
+pa.addEventListener('loadedmetadata',()=>{ if(PL.out==='phone') $('plDur').textContent=fmt(pa.duration); });
+pa.addEventListener('play',plRender); pa.addEventListener('pause',plRender);
+pa.addEventListener('ended',()=>{ if(PL.repeat===2){ pa.currentTime=0; pa.play(); } else plNext(true); });
+pa.addEventListener('error',()=>{ if(!pa.getAttribute('src')) return; if(PL.cur>=0&&PL.list[PL.cur]){ log('PLAYLIST  cannot play "'+PL.list[PL.cur].name+'" (format not supported), skipping','err'); const bad=PL.cur; plNext(true); if(PL.cur===bad) plRender(); } });
+let musVolT=0;
+$('musVol').addEventListener('input',()=>{ const v=$('musVol').value; $('musVolVal').textContent=v+'%'; const t=now(); if(t-musVolT>120){ musVolT=t; send('MVOL,'+v); } });
+$('musVol').addEventListener('change',()=>{ send('MVOL,'+$('musVol').value); });
+try{ if('mediaSession' in navigator){
+  navigator.mediaSession.setActionHandler('play',plToggle); navigator.mediaSession.setActionHandler('pause',plToggle);
+  navigator.mediaSession.setActionHandler('nexttrack',()=>plNext(false)); navigator.mediaSession.setActionHandler('previoustrack',plPrev); } }catch(e){}
+plRender();
+
+
+// ------------------------------------------------------------------ built-in test song (a short synthesised tune, no file needed)
+function makeTestWav(){
+  const R=22050, beat=0.30, seq=[0,4,7,12,7,4, 2,5,9,14,9,5, 4,7,11,16,11,7, 0,4,7,12,16,19,16,12], base=220;
+  const total=Math.ceil((seq.length*beat+1.2)*R), pcm=new Int16Array(total);
+  for(let n=0;n<seq.length;n++){
+    const f=base*Math.pow(2,seq[n]/12), t0=Math.floor(n*beat*R), len=Math.floor(beat*1.6*R);
+    for(let i=0;i<len&&t0+i<total;i++){
+      const t=i/R, env=Math.min(1,i/(0.01*R))*Math.exp(-t*5.5);
+      const v=0.55*Math.sin(2*Math.PI*f*t)+0.25*Math.sin(2*Math.PI*f*2*t)+0.12*Math.sin(2*Math.PI*f*3*t);
+      const bass=(n%6===0&&i<R*0.5)?0.3*Math.sin(2*Math.PI*(f/2)*t)*Math.exp(-t*3):0;
+      pcm[t0+i]=Math.max(-32768,Math.min(32767,pcm[t0+i]+Math.round((v*env+bass)*9000)));
+    }
+  }
+  const b=new ArrayBuffer(44+total*2), d=new DataView(b), w=(o,x)=>{for(let i=0;i<x.length;i++) d.setUint8(o+i,x.charCodeAt(i));};
+  w(0,'RIFF'); d.setUint32(4,36+total*2,true); w(8,'WAVE'); w(12,'fmt '); d.setUint32(16,16,true); d.setUint16(20,1,true); d.setUint16(22,1,true);
+  d.setUint32(24,R,true); d.setUint32(28,R*2,true); d.setUint16(32,2,true); d.setUint16(34,16,true); w(36,'data'); d.setUint32(40,total*2,true);
+  for(let i=0;i<total;i++) d.setInt16(44+i*2,pcm[i],true);
+  return new Blob([b],{type:'audio/wav'});
+}
+function addTestSong(){ const f=new File([makeTestWav()],'RC-01 Test Song.wav',{type:'audio/wav'}); return plAdd([f]); }
+$('plTest').addEventListener('click',addTestSong);
+(async function seedTest(){
+  await plLoad();
+  let seeded=false; try{ seeded=localStorage.getItem('rc01seed')==='1'; }catch(e){}
+  if(!seeded&&PL.list.length===0){ await addTestSong(); }
+  try{ localStorage.setItem('rc01seed','1'); }catch(e){}
+})();
+
+// ------------------------------------------------------------------ colour theme
+function applySkin(k){
+  if(['hud','nv','ion'].indexOf(k)<0) k='nv';
+  S.skin=k; document.documentElement.setAttribute('data-skin',k);
+  const cs=getComputedStyle(document.documentElement), g=cs.getPropertyValue('--green').trim();
+  const m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(g);
+  if(m){ SK.hex=g; SK.rgb=parseInt(m[1],16)+','+parseInt(m[2],16)+','+parseInt(m[3],16); }
+  $('themeColor').setAttribute('content',cs.getPropertyValue('--bg').trim()||'#02070d');
+  setSeg('skinSeg',k);
+}
+seg('skinSeg',v=>{ applySkin(v); savePrefs(); log('THEME: '+({hud:'CYAN HUD',nv:'NEON GREEN',ion:'VIOLET'})[v],''); });
+
+// ------------------------------------------------------------------ welcome intro and tour
+const BOOT_LINES=['CORE SYSTEMS','RADAR ENGINE','AUDIO CODEC','BLUETOOTH LE LINK','ASSISTANT NOVA','ALL SYSTEMS'];
+let bootTimer=null, bootDone=false;
+function runBoot(){
+  const el=$('boot'), box=$('bootLines'); el.hidden=false; el.classList.remove('out'); box.textContent=''; $('bootBar').style.width='0'; $('bootGo').innerHTML='&nbsp;'; bootDone=false;
+  let i=0; clearInterval(bootTimer);
+  bootTimer=setInterval(()=>{
+    if(i<BOOT_LINES.length){ const row=document.createElement('div'); row.innerHTML='<span></span><b></b>'; row.children[0].textContent=BOOT_LINES[i]; row.children[1].textContent=(i===BOOT_LINES.length-1)?'NOMINAL':'OK'; box.appendChild(row); i++; $('bootBar').style.width=Math.round(i/BOOT_LINES.length*100)+'%'; }
+    else{ clearInterval(bootTimer); bootDone=true; $('bootGo').textContent='TAP TO ENTER'; }
+  },320);
+}
+function endBoot(){
+  if(!bootDone){ clearInterval(bootTimer); bootDone=true; }
+  ensureAudio(); $('boot').classList.add('out'); setTimeout(()=>{ $('boot').hidden=true; },520);
+  let seen=false; try{ seen=localStorage.getItem('rc01tour')==='1'; }catch(e){}
+  if(!seen) showTour(); else novaHello();
+}
+$('boot').addEventListener('click',endBoot);
+$('boot').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); endBoot(); } });
+$('introBtn').addEventListener('click',()=>{ runBoot(); });
+
+const TOUR=[
+  {h:'CONNECT THE CAR',p:'Open this page in the Bluefy browser, switch the car on and tap CONNECT. Pick RC-CAR in the list. No car with you? Tap DEMO to try everything on a simulated car.'},
+  {h:'RADAR AND LIGHTS',p:'The RADAR tab shows what the sensor sees. Tap a contact to aim the flashlight at it. The OPS tab has one-tap mission modes, and LIGHTS has the flashlight, servo and LED patterns.'},
+  {h:'MUSIC ON THE CAR',p:'In the AUDIO tab add songs from your phone and press PLAY. The app sends them to the car speaker. The horn and siren play on top of the music.'},
+  {h:'MEET NOVA',p:'Open the AI tab or tap the AI button. Type or say things like "radar on", "honk", "night ops", "point left", "next song" or "what is ahead".'}
+];
+let tourI=0;
+function drawTour(){
+  const t=TOUR[tourI]; $('tourSt').textContent='STEP '+(tourI+1)+' OF '+TOUR.length; $('tourH').textContent=t.h; $('tourP').textContent=t.p;
+  $('tourDots').innerHTML=TOUR.map((_,i)=>'<i class="'+(i<=tourI?'on':'')+'"></i>').join('');
+  $('tourBack').style.visibility=tourI?'visible':'hidden'; $('tourNext').textContent=(tourI===TOUR.length-1)?'START':'NEXT';
+}
+function showTour(){ tourI=0; $('tour').hidden=false; drawTour(); $('tourNext').focus(); }
+function closeTour(){ $('tour').hidden=true; try{ localStorage.setItem('rc01tour','1'); }catch(e){} novaHello(); }
+$('tourNext').addEventListener('click',()=>{ if(tourI<TOUR.length-1){ tourI++; drawTour(); } else closeTour(); });
+$('tourBack').addEventListener('click',()=>{ if(tourI>0){ tourI--; drawTour(); } });
+$('tourSkip').addEventListener('click',closeTour);
+$('tourBtn').addEventListener('click',showTour);
+
+// ------------------------------------------------------------------ NOVA assistant (understands commands on the phone, no internet)
+const chat=$('chat'); let helloDone=false;
+function addMsg(who,text){
+  const d=document.createElement('div'); d.className='msg '+(who==='me'?'me':'ai'); d.textContent=text; chat.appendChild(d);
+  while(chat.children.length>60) chat.removeChild(chat.firstChild);
+  chat.scrollTop=chat.scrollHeight;
+}
+function orb(st){ const o=$('orb'); o.classList.toggle('listen',st==='listen'); o.classList.toggle('speak',st==='speak'); $('aiState').textContent=({idle:'Ready. Type or speak a command.',listen:'Listening ...',speak:'Speaking ...'})[st]||''; }
+function pickVoice(){ try{ const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)); return v.find(x=>/(Samantha|Daniel|Karen|Moira|Google UK|Google US)/i.test(x.name))||v[0]||null; }catch(e){ return null; } }
+function say(text){
+  addMsg('ai',text);
+  if(S.speak&&window.speechSynthesis){
+    try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text.replace(/[\/]/g,' ')); u.rate=1.02; u.pitch=0.92; const v=pickVoice(); if(v) u.voice=v;
+      u.onstart=()=>orb('speak'); u.onend=()=>orb(listening?'listen':'idle'); u.onerror=()=>orb('idle'); speechSynthesis.speak(u); }catch(e){}
+  }
+}
+function novaHello(){
+  if(helloDone) return; helloDone=true;
+  const h=new Date().getHours(), g=h<12?'Good morning':(h<18?'Good afternoon':'Good evening');
+  addMsg('ai',g+', operator. NOVA online. Say "help" to see what I can do.');
+}
+const CHIPS=['Status','Radar on','Flashlight on','Honk','Siren on','Night ops','What is ahead','Play music','Next song','All off','Help'];
+$('chips').innerHTML=''; CHIPS.forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.textContent=c; b.onclick=()=>handleAsk(c); $('chips').appendChild(b); });
+
+const NUMW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100};
+function numberIn(t){ let m=t.match(/(\d{1,3})/); if(m) return +m[1]; for(const w in NUMW){ if(new RegExp('\\b'+w+'\\b').test(t)) return NUMW[w]; } return null; }
+const isOff=t=>/\b(off|stop|disable|kill|deactivate|cancel|disarm|end)\b/.test(t);
+function needCar(){ if(connected()) return false; say('The car is not connected. Tap CONNECT, or DEMO to try a simulated car.'); return true; }
+function bearingWord(a){ const b=dispBrg(a); return b<60?'to the right':(b>120?'to the left':'straight ahead'); }
+function nearestText(){
+  if(!connected()) return 'The car is not connected.';
+  if(!S.radar) return 'Radar is off. Say "radar on" and I will watch for contacts.';
+  const cs=contacts(now()); if(!cs.length) return 'Nothing detected within '+S.range+' centimetres. Clear.';
+  const c=cs[0]; return 'Nearest contact is '+c.d+' centimetres away, bearing '+brg3(c.a).replace('°','')+' degrees, '+bearingWord(c.a)+'.'+(cs.length>1?' '+(cs.length-1)+' more contact'+(cs.length>2?'s':'')+' behind it.':'');
+}
+function statusText(){
+  if(!connected()) return 'The car is not connected. Tap CONNECT or DEMO.';
+  const th=threat(contacts(now())), parts=[];
+  parts.push('Link is up'+(S.mode!=='NONE'?', mode '+S.mode.toLowerCase():''));
+  parts.push('threat level '+th.txt.toLowerCase());
+  parts.push('radar '+(S.radar?'scanning at '+S.range+' centimetres':'off'));
+  const lights=[S.flash?'flashlight':null,S.leds.some(Boolean)?'LEDs':null].filter(Boolean); parts.push(lights.length?lights.join(' and ')+' on':'lights off');
+  if(S.fan) parts.push('fan on'); if(S.siren) parts.push('siren sounding');
+  parts.push(PL.cur>=0&&isPlaying()?'music playing':'music idle');
+  return parts.join(', ')+'.';
+}
+const PAT={steady:1,solid:1,'slow blink':2,blink:2,slow:2,strobe:3,fast:3,police:4,sos:5,chase:5,rainbow:5};
+function findPat(t){ let best=null; Object.keys(PAT).sort((a,b)=>b.length-a.length).forEach(k=>{ if(!best&&t.indexOf(k)>=0) best=PAT[k]; }); return best; }
+function findSong(t){
+  const q=t.replace(/^(play|put on|start)\s+(the\s+)?(song|track|music)?\s*/,'').trim(); if(!q) return -1;
+  const words=q.split(/\s+/).filter(w=>w.length>1&&!/^(the|a|by|my|some)$/.test(w));
+  let bi=-1,bs=0; PL.list.forEach((r,i)=>{ const n=r.name.toLowerCase(); let sc=0; words.forEach(w=>{ if(n.indexOf(w)>=0) sc++; }); if(sc>bs){ bs=sc; bi=i; } }); return bi;
+}
+const JOKES=['Why did the RC car cross the road? To get to the other side faster than the radar could report it.','I would tell you a joke about ultrasonic sensors, but you would only hear it echo.','My favourite colour is whatever the flashlight is pointing at.'];
+function handleAsk(raw){
+  const text=(raw||'').trim(); if(!text) return;
+  addMsg('me',text);
+  const t=text.toLowerCase().replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();
+  try{ nova(t); }catch(e){ say('Sorry, that command failed. Please try again.'); }
+}
+function nova(t){
+  // help and chat
+  if(/^(help|what can you do|commands|options)/.test(t)||/\bwhat can you\b/.test(t)){
+    return say('I can control the car. Try: radar on, honk, siren on, flashlight strobe, LEDs on, fan on, point left, night ops, party mode, play music, next song, volume 60, what is ahead, status, all off. I can also open a tab, for example "show radar".');
+  }
+  if(/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/.test(t)) return say('Hello, operator. What are we doing?');
+  if(/\b(thank|thanks|cheers)\b/.test(t)) return say('Any time, operator.');
+  if(/\b(who are you|your name|what are you)\b/.test(t)) return say('I am NOVA, the assistant built into RC-01 Command. I turn your words into commands for the car.');
+  if(/\b(joke|funny)\b/.test(t)) return say(JOKES[Math.floor(Math.random()*JOKES.length)]);
+  if(/\b(what|tell).*\btime\b|\bthe time\b/.test(t)) return say('It is '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.');
+  if(/\b(date|today|day is it)\b/.test(t)) return say('Today is '+new Date().toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})+'.');
+
+  // navigation and display
+  let m=t.match(/\b(?:show|open|go to|switch to|take me to)\s+(?:the\s+)?(radar|ops|operations|audio|music|sound|lights|lighting|system|settings|assistant|ai|log)\b/);
+  if(m){ const k={radar:'radar',ops:'ops',operations:'ops',audio:'audio',music:'audio',sound:'audio',lights:'lights',lighting:'lights',system:'system',settings:'system',log:'system',assistant:'ai',ai:'ai'}[m[1]]; showTab(k); return say('Showing '+k+'.'); }
+  if(/\b(cyan|blue|hud)\b.*\b(theme|mode|colou?r)\b|\btheme\b.*\bcyan\b/.test(t)){ applySkin('hud'); savePrefs(); return say('Cyan HUD theme on.'); }
+  if(/\bgreen\b.*\b(theme|mode|colou?r)\b|night vision/.test(t)){ applySkin('nv'); savePrefs(); return say('Neon green theme on.'); }
+  if(/\b(violet|purple)\b/.test(t)){ applySkin('ion'); savePrefs(); return say('Violet theme on.'); }
+  if(/\b(welcome tour|tutorial|intro)\b/.test(t)){ showTour(); return; }
+  if(/\bsilent|mute yourself|stop talking|be quiet\b/.test(t)){ S.speak=false; setTog($('speakTog'),false); savePrefs(); try{ speechSynthesis.cancel(); }catch(e){} return say('Spoken replies off.'); }
+  if(/\b(speak|talk) to me\b|\bvoice on\b/.test(t)){ S.speak=true; setTog($('speakTog'),true); savePrefs(); return say('Spoken replies on.'); }
+
+  // connection
+  if(/\b(demo|simulat)/.test(t)){ if(connected()) return say('Already connected.'); startDemo(); return say('Demo mode started with a simulated car.'); }
+  if(/\b(disconnect|hang up)\b/.test(t)){ if(!connected()) return say('Nothing is connected.'); disconnect(); return say('Link closed.'); }
+  if(/\b(connect|link up|pair)\b/.test(t)){ if(connected()) return say('Already connected.'); say('Opening the Bluetooth list. Choose RC-CAR.'); connect(); return; }
+
+  // reports
+  if(/\b(status|report|how are (we|things|you)|systems|sitrep)\b/.test(t)) return say(statusText());
+  if(/\b(ahead|nearby|around|detect|obstacle|contact|anything|in front|nearest|closest|danger|threat)\b/.test(t)&&!/\b(alert|aim|point)\b/.test(t)) return say(nearestText());
+
+  // emergency / all off
+  if(/\b(all off|everything off|shut (it )?(all )?down|emergency|panic|kill (it )?all|abort)\b/.test(t)||/^stop( everything)?$/.test(t)){ if(needCar()) return; A.allOff(); return say('All systems off.'); }
+
+  // lock
+  if(/\b(lock|safe mode|safe)\b.*\bcontrols?\b|\block (the )?controls?\b/.test(t)){ if(needCar()) return; S.locked=true; render(); return say('Controls locked. Horn, siren and modes are blocked.'); }
+  if(/\b(unlock|arm)\b/.test(t)){ if(needCar()) return; S.locked=false; render(); return say('Controls armed.'); }
+
+  // mission modes
+  const modeMap=[[/\bpatrol\b/,'patrol'],[/\bstealth\b|\bsneak\b|\bquiet mode\b/,'stealth'],[/\bnight( ops| mode| vision)?\b/,'night'],[/\bpursuit\b|\bchase mode\b|\bpolice mode\b/,'pursuit'],[/\bparty\b|\bdisco\b/,'party'],[/\bstand down\b/,'stand']];
+  for(const [re,k] of modeMap){ if(re.test(t)){ if(needCar()) return; if(S.locked&&k!=='stand') return say('Controls are locked. Say "arm controls" first.'); runMode(k); return say(MODES[k].name.toLowerCase()+' mode active.'); } }
+
+  // horn / siren
+  if(/\b(horn|honk|beep|hoot)\b/.test(t)){ if(needCar()) return; if(S.locked) return say('Controls are locked.'); if(S.siren) return say('The siren is on. Switch it off first.'); A.horn(); return say('Horn.'); }
+  if(/\b(siren|police sound)\b/.test(t)){ if(needCar()) return; if(S.locked&&!isOff(t)) return say('Controls are locked.'); const on=!isOff(t); A.siren(on); return say(on?'Siren on.':'Siren off.'); }
+
+  // radar
+  if(/\b(range|distance limit)\b/.test(t)&&numberIn(t)!==null){ if(needCar()) return; const n=numberIn(t), r=n<=150?100:(n<=250?200:300); A.range(r); return say('Radar range '+r+' centimetres.'); }
+  if(/\b(radar|scan|scanner|sweep)\b/.test(t)){
+    if(needCar()) return;
+    if(/\b(fast|quick|faster)\b/.test(t)){ A.speed(3); return say('Fast sweep.'); }
+    if(/\bmedium\b/.test(t)){ A.speed(2); return say('Medium sweep.'); }
+    if(/\b(slow|slower)\b/.test(t)){ A.speed(1); return say('Slow sweep.'); }
+    if(/\b(freeze|hold|pause)\b/.test(t)){ S.hold=true; S.holdT=now(); render(); return say('Radar display frozen.'); }
+    if(/\b(resume|unfreeze|live)\b/.test(t)){ S.hold=false; render(); return say('Radar display live.'); }
+    const on=!isOff(t); A.radar(on); return say(on?'Radar scan on.':'Radar scan off.');
+  }
+
+  // aiming
+  if(/\b(point|aim|face|angle|servo)\b/.test(t)||(/\b(turn|rotate|look)\b/.test(t)&&/\b(left|right|centre|center|forward|ahead)\b/.test(t))){
+    if(needCar()) return; manualAim();
+    if(/\bnearest|closest|contact\b/.test(t)){ S.aim='track'; render(); return say('Flashlight now tracks the nearest contact.'); }
+    if(/\bsearch|sweep\b/.test(t)){ S.aim='sweep'; render(); return say('Searchlight sweep on.'); }
+    let a=null; if(/\bleft\b/.test(t)) a=180; else if(/\bright\b/.test(t)) a=0; else if(/\b(centre|center|forward|ahead|straight|front)\b/.test(t)) a=90; else { const n=numberIn(t); if(n!==null) a=n; }
+    if(a===null) return say('Which way? Say left, right, centre, or an angle from 0 to 180.');
+    A.servo(clamp(a,0,180),true); return say('Flashlight aimed at '+clamp(a,0,180)+' degrees.');
+  }
+
+  // LEDs
+  if(/\bleds?\b|\blights? bar\b/.test(t)){
+    if(needCar()) return; const p=findPat(t); const on=!isOff(t); let n=t.match(/\b(?:led )?([123])\b/); const idx=n?+n[1]-1:-1;
+    if(p!==null){ A.patL(p); }
+    if(idx>=0&&!/\ball\b/.test(t)) A.led(idx,on); else [0,1,2].forEach(i=>A.led(i,on));
+    return say(p!==null?'LEDs on, pattern '+p+'.':(idx>=0&&!/\ball\b/.test(t)?'LED '+(idx+1):'LEDs')+(on?' on.':' off.'));
+  }
+  // flashlight
+  if(/\b(flash ?light|torch|spot ?light|headlights?|light|lights|lamp|illuminate)\b/.test(t)){
+    if(needCar()) return; const p=findPat(t), on=!isOff(t);
+    if(p!==null){ A.patF(p); A.flash(true); return say('Flashlight on, pattern '+p+'.'); }
+    A.flash(on); return say(on?'Flashlight on.':'Flashlight off.');
+  }
+  if(/\b(strobe|sos)\b/.test(t)){ if(needCar()) return; A.patF(findPat(t)); A.flash(true); return say('Flashlight '+(/sos/.test(t)?'S O S':'strobe')+'.'); }
+  // fan
+  if(/\b(fan|cool|cooling|ventilat)/.test(t)){ if(needCar()) return; const on=!isOff(t); A.fan(on); return say(on?'Cooling fan on.':'Cooling fan off.'); }
+
+  // music
+  if(/\b(next|skip)\b/.test(t)&&!/\b(range|radar)\b/.test(t)){ if(!PL.list.length) return say('The playlist is empty. Add songs in the AUDIO tab.'); plNext(false); return say('Next track.'); }
+  if(/\b(previous|last song|go back|back)\b/.test(t)&&/\b(song|track|music|previous)\b/.test(t)){ if(!PL.list.length) return say('The playlist is empty.'); plPrev(); return say('Previous track.'); }
+  if(/\bshuffle\b/.test(t)){ PL.shuffle=!isOff(t); plRender(); return say('Shuffle '+(PL.shuffle?'on.':'off.')); }
+  if(/\brepeat|loop\b/.test(t)){ PL.repeat=isOff(t)?0:(/\bone|this\b/.test(t)?2:1); plRender(); return say('Repeat '+['off','all','one'][PL.repeat]+'.'); }
+  if(/\b(volume|louder|quieter|softer|turn it (up|down)|turn up|turn down)\b/.test(t)){
+    const music=/\b(music|song|playlist|track)\b/.test(t)||(!/\b(horn|siren)\b/.test(t)&&true);
+    const cur=+$('musVol').value, hv=S.vol; let n=numberIn(t);
+    if(n===null){ const up=/\b(louder|up|increase|raise)\b/.test(t); n=clamp((music?cur:hv)+(up?15:-15),0,100); }
+    n=clamp(n,0,100);
+    if(music){ $('musVol').value=n; $('musVol').dispatchEvent(new Event('input')); $('musVol').dispatchEvent(new Event('change')); return say('Music volume '+n+' percent.'); }
+    if(needCar()) return; A.vol(n,true); return say('Horn and siren volume '+n+' percent.');
+  }
+  if(/\b(pause|stop|resume|continue)\b.*\b(music|song|track|playlist)\b|^(pause|resume)$/.test(t)){
+    if(!PL.list.length) return say('The playlist is empty. Add songs in the AUDIO tab.');
+    const want=/\b(resume|continue)\b/.test(t); const playing=isPlaying();
+    if(/\bstop\b/.test(t)){ stopAll(); return say('Music stopped.'); }
+    if(want&&playing) return say('Music is already playing.'); if(!want&&!playing&&PL.cur>=0) return say('Music is already paused.');
+    plToggle(); return say(want?'Resuming.':'Paused.');
+  }
+  if(/\b(play|put on|start)\b/.test(t)&&/\b(music|song|track|playlist|something|tune)\b|^play\b/.test(t)){
+    if(!PL.list.length) return say('The playlist is empty. Say "add test song" or use the AUDIO tab.');
+    const gen=/^(play|start)( the)?( some)?( music| playlist| something| a song)?$/.test(t)||/\b(some|any) (music|song)\b/.test(t);
+    if(gen&&PL.cur>=0&&!isPlaying()&&PL.out==='car'&&CAR.active){ plToggle(); return say('Resuming.'); }
+    const i=gen?-1:findSong(t); if(!gen&&i<0) return say('I could not find that song in the playlist.');
+    if(PL.out==='car'&&needCar()) return;
+    playIndex(i>=0?i:(PL.cur>=0?PL.cur:0)); return say('Playing '+PL.list[i>=0?i:(PL.cur>=0?PL.cur:0)].name+'.');
+  }
+  if(/\b(what'?s|what is) (playing|this song)\b|\bnow playing\b/.test(t)){ return say(PL.cur>=0&&PL.list[PL.cur]?(isPlaying()?'Playing ':'Paused on ')+PL.list[PL.cur].name+'.':'Nothing is playing.'); }
+  if(/\badd\b.*\btest\b/.test(t)){ addTestSong(); return say('Test song added to the playlist.'); }
+
+  say('I did not catch that. Say "help" to hear what I can do.');
+}
+
+// ---- typing
+$('askForm').addEventListener('submit',e=>{ e.preventDefault(); const v=$('askIn').value; $('askIn').value=''; handleAsk(v); });
+setTog($('speakTog'),true);
+$('speakTog').addEventListener('click',()=>{ S.speak=!S.speak; setTog($('speakTog'),S.speak); savePrefs(); if(!S.speak){ try{ speechSynthesis.cancel(); }catch(e){} orb('idle'); } });
+
+// ---- voice input (works where the browser has speech recognition)
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null, listening=false, wantWake=false, wakeMode=false;
+if(!SRec){ $('micBtn').disabled=true; $('wakeWordTog').disabled=true; $('aiNote').textContent='This browser has no built-in voice recognition, so the MIC is off. Tap the text box and press the microphone key on the iPhone keyboard to dictate, then press SEND. NOVA still speaks its answers.'; }
+function stopListen(){ wantWake=false; listening=false; try{ if(rec) rec.abort(); }catch(e){} rec=null; $('micBtn').setAttribute('aria-pressed','false'); setTog($('wakeWordTog'),false); orb('idle'); }
+function startListen(wake){
+  if(!SRec) return; try{ if(rec) rec.abort(); }catch(e){}
+  wakeMode=!!wake; wantWake=!!wake; rec=new SRec(); rec.lang='en-US'; rec.interimResults=true; rec.continuous=wakeMode; rec.maxAlternatives=1;
+  rec.onstart=()=>{ listening=true; $('micBtn').setAttribute('aria-pressed',wake?'false':'true'); orb('listen'); };
+  rec.onresult=e=>{
+    let fin='', interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) fin+=r[0].transcript; else interim+=r[0].transcript; }
+    if(interim&&!wakeMode) $('askIn').value=interim;
+    if(fin){
+      let heard=fin.trim();
+      if(wakeMode){ const m=heard.toLowerCase().match(/^(?:hey |ok |okay )?(?:nova|noah|nover|novo)[, ]*(.*)$/); if(!m) return; heard=m[1]; if(!heard){ say('Yes, operator?'); return; } }
+      $('askIn').value=''; handleAsk(heard);
+    }
+  };
+  rec.onerror=ev=>{ if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){ wantWake=false; say('Microphone permission was denied. Allow it in the browser settings, or use the keyboard microphone.'); } else if(ev.error==='no-speech'){ /* ignore */ } };
+  rec.onend=()=>{ listening=false; if(wantWake){ setTimeout(()=>{ if(wantWake) try{ rec.start(); }catch(e){} },300); } else { $('micBtn').setAttribute('aria-pressed','false'); orb('idle'); } };
+  try{ rec.start(); }catch(e){}
+}
+$('micBtn').addEventListener('click',()=>{ ensureAudio(); if(listening&&!wantWake){ stopListen(); } else { startListen(false); } });
+$('wakeWordTog').addEventListener('click',()=>{ ensureAudio(); if(wantWake){ stopListen(); } else { setTog($('wakeWordTog'),true); startListen(true); say('Listening for the word NOVA.'); } });
+
 // ------------------------------------------------------------------ start
 loadPrefs();
+applySkin(S.skin); setTog($('speakTog'),S.speak); $('fab').hidden=false; runBoot();
 window.addEventListener('pagehide',()=>{ if(transport&&transport.close) transport.close(); });
 log('CONSOLE READY','ok');
 render(); sizeCanvas(); requestAnimationFrame(frame);
