@@ -333,8 +333,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
       <button class="pl-add" id="plTest" type="button" style="border-style:solid;height:44px">+ ADD TEST SONG (BUILT IN)</button>
       <div id="plList"><div class="empty">No music yet. Tap ADD MUSIC and pick songs you have downloaded to the phone (Files app).</div></div>
       <audio id="plAudio" preload="metadata" playsinline></audio>
-      <div class="lbl">CAR SOUND QUALITY (drops by itself if the link is slow)</div>
-      <div class="seg" id="carQ"><button data-v="22050" aria-pressed="true">HD 22K</button><button data-v="16000">HIGH 16K</button><button data-v="12000">MED 12K</button><button data-v="8000">SAFE 8K</button></div>
+      <div class="lbl">CAR SOUND QUALITY (44K = best, 8K = smoothest; drops by itself if the link is slow)</div>
+      <div class="seg" id="carQ"><button data-v="44100">44K</button><button data-v="32000">32K</button><button data-v="22050" aria-pressed="true">22K</button><button data-v="16000">16K</button><button data-v="12000">12K</button><button data-v="8000">8K</button></div>
       <div class="range"><span class="lbl">CAR MUSIC</span><input type="range" id="musVol" min="0" max="100" step="5" value="70" aria-label="Car music volume"><span class="val" id="musVolVal">70%</span></div>
       <p class="note" id="plStat">Connect to the car, then press PLAY. Songs are sent from this app to the car speaker.</p>
       <p class="note" id="plNote">Songs stay inside this app on this phone. For the car they are sent as 16 kHz mono sound (clear on a small speaker, not hi-fi). Keep this app open and the screen on while music plays.</p>
@@ -342,7 +342,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     <div class="panel"><h2>HORN / SIREN VOLUME</h2><div><div class="range"><input type="range" id="vol" min="0" max="100" step="5" aria-label="Volume"><span class="val" id="volVal">70%</span></div></div></div>
     <div class="panel"><h2>MUSIC LINK</h2><div>
       <div class="kv"><span>CAR MUSIC</span><span id="phoneAud">IDLE</span></div>
-      <p class="note">Music is sent from this app to the car over the same Bluetooth link as the controls. No pairing in iPhone Settings is needed for it.</p>
+      <p class="note">Playlist music is sent from this app over the app link, no pairing needed. Separately, you can also pair the car as a normal Bluetooth speaker in iPhone Settings &gt; Bluetooth and play any music app (YouTube Music, Spotify). That speaker link does not use this app. The horn and siren play over both.</p>
     </div></div>
   </section>
 
@@ -1015,7 +1015,7 @@ function carReport(epoch,cons,rx,len,under){
     const t=now();
     if(t-CAR.underT>6000){ CAR.underT=t; CAR.underBase=under; }
     else if(under-CAR.underBase>=4&&CAR.rate>8000&&CAR.pcm&&PL.cur>=0){
-      const next=CAR.rate>16000?16000:(CAR.rate>12000?12000:8000), secs=carPosSec(), cur=PL.cur;
+      const ladder=[44100,32000,22050,16000,12000,8000], next=ladder[Math.min(ladder.length-1,ladder.indexOf(CAR.rate)+1)], secs=carPosSec(), cur=PL.cur;
       log('PLAYLIST  link too slow for '+(CAR.rate/1000)+'k, switching to '+(next/1000)+'k','warn');
       setQuality(next); carPlayAt(cur,secs);
     }
@@ -1422,4 +1422,3 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sizeCanvas);
 </script>
 </body>
 </html>
-
