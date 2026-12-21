@@ -333,6 +333,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
       <button class="pl-add" id="plTest" type="button" style="border-style:solid;height:44px">+ ADD TEST SONG (BUILT IN)</button>
       <div id="plList"><div class="empty">No music yet. Tap ADD MUSIC and pick songs you have downloaded to the phone (Files app).</div></div>
       <audio id="plAudio" preload="metadata" playsinline></audio>
+      <div class="lbl">CAR SOUND QUALITY (use SAFE if it is choppy)</div>
+      <div class="seg" id="carQ"><button data-v="16000" aria-pressed="true">HIGH 16K</button><button data-v="12000">MEDIUM 12K</button><button data-v="8000">SAFE 8K</button></div>
       <div class="range"><span class="lbl">CAR MUSIC</span><input type="range" id="musVol" min="0" max="100" step="5" value="70" aria-label="Car music volume"><span class="val" id="musVolVal">70%</span></div>
       <p class="note" id="plStat">Connect to the car, then press PLAY. Songs are sent from this app to the car speaker.</p>
       <p class="note" id="plNote">Songs stay inside this app on this phone. For the car they are sent as 16 kHz mono sound (clear on a small speaker, not hi-fi). Keep this app open and the screen on while music plays.</p>
@@ -476,7 +478,7 @@ function parse(line){
   const p=line.split(',');
   if(p[0]==='R'&&p.length>=3){ const a=parseInt(p[1],10), d=parseInt(p[2],10); rcount++; if(!isNaN(a)&&!isNaN(d)) onRadar(clamp(a,0,180),d); }
   else if(p[0]==='S'&&p.length>=16){ applyStatus(p); }
-  else if(p[0]==='B'&&p.length>=5){ carReport(parseInt(p[1],10),parseInt(p[2],10),parseInt(p[3],10),parseInt(p[4],10)); }
+  else if(p[0]==='B'&&p.length>=5){ carReport(parseInt(p[1],10),parseInt(p[2],10),parseInt(p[3],10),parseInt(p[4],10),parseInt(p[5],10)); }
 }
 function onRadar(a,d){
   if(S.hold) return;
@@ -532,8 +534,8 @@ function DemoTransport(){
   const st={flash:0,l:[0,0,0],fan:0,siren:0,horn:0,radar:0,servo:90,pf:1,pl:1,vol:70,range:200,speed:3};
   let ang=0, dir=1, hornT=null, radarT=null; const t0=Date.now();
   this.hasAudio=true;
-  let mEpoch=0, mRx=0, mCons=0, mLen=0, mPaused=false, mQ=[], mAcc=0, mStarted=false;
-  const musT=setInterval(()=>{ if(!mStarted&&mQ.length>=20) mStarted=true; if(mStarted&&!mPaused&&mQ.length){ mAcc+=1600; while(mQ.length&&mAcc>=mQ[0]){ mAcc-=mQ[0]; mQ.shift(); mCons++; } } if(mRx>0||mCons>0) out('B,'+mEpoch+','+mCons+','+mRx+','+mLen+'\n'); },100);
+  let mEpoch=0, mRx=0, mCons=0, mLen=0, mPaused=false, mQ=[], mAcc=0, mStarted=false, mRate=16000;
+  const musT=setInterval(()=>{ if(!mStarted&&mQ.length>=20) mStarted=true; if(mStarted&&!mPaused&&mQ.length){ mAcc+=mRate/10; while(mQ.length&&mAcc>=mQ[0]){ mAcc-=mQ[0]; mQ.shift(); mCons++; } } if(mRx>0||mCons>0) out('B,'+mEpoch+','+mCons+','+mRx+','+mLen+','+(window.__under||0)+'\n'); },100);
   this.sendAudio=function(d){ const L=Math.min(d.length,window.__mtuPayload||9999); mLen=L; mRx++; mQ.push((L-4)*2); window.__demoPk=(window.__demoPk||0)+1; return Promise.resolve(); };
   const fixed=[{a:35,d:120,w:14},{a:105,d:60,w:20},{a:150,d:22,w:10},{a:172,d:170,w:8}];
   const out=s=>setTimeout(()=>onBytes(s),0);
@@ -562,6 +564,7 @@ function DemoTransport(){
     else if(c==='MFLUSH'){ mEpoch=+a; mRx=0; mCons=0; mLen=0; mPaused=false; mQ=[]; mAcc=0; mStarted=false; return; }
     else if(c==='MPAUSE'){ mPaused=!!+a; return; }
     else if(c==='MVOL'){ return; }
+    else if(c==='MRATE'){ mRate=+a||16000; return; }
     else if(c!=='PING'&&c!=='GET') return;
     status();
   };
@@ -936,7 +939,7 @@ function phonePlay(i){
 }
 
 // ---- play on the CAR (songs are compressed here and streamed to the ESP32 speaker)
-const CAR={P:156,gen:0,epoch:0,pcm:null,pos:0,enc:{p:0,i:0},sent:0,cons:0,active:false,paused:false,busy:false,prep:false,timer:null,tgt:90,doneAt:0,dctx:null,fail:0};
+const CAR={rate:16000,under:0,underBase:0,underT:0,bytes:0,bytesT:0,kbps:0,P:156,gen:0,epoch:0,pcm:null,pos:0,enc:{p:0,i:0},sent:0,cons:0,active:false,paused:false,busy:false,prep:false,timer:null,tgt:180,doneAt:0,dctx:null,fail:0};
 function carOK(){ return connected()&&transport&&transport.hasAudio; }
 function carHalt(tell){
   CAR.gen++; CAR.active=false; CAR.paused=false; CAR.prep=false; CAR.pcm=null; CAR.sent=0; CAR.cons=0; CAR.doneAt=0;
@@ -944,16 +947,16 @@ function carHalt(tell){
   if(tell&&connected()){ CAR.epoch++; send('MFLUSH,'+CAR.epoch); }
 }
 function stopAll(){ phoneStop(); carHalt(true); plRender(); }
-function decodeToPcm(blob){
+function decodeToPcm(blob,RATE){
   return blob.arrayBuffer().then(ab=>new Promise((ok,no)=>{
     const C=window.AudioContext||window.webkitAudioContext; if(!CAR.dctx) CAR.dctx=new C();
     CAR.dctx.decodeAudioData(ab,ok,no);
   })).then(buf=>{
     const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-    const oc=new OAC(1,Math.max(1,Math.ceil(buf.duration*MRATE)),MRATE);
+    const oc=new OAC(1,Math.max(1,Math.ceil(buf.duration*RATE)),RATE);
     const src=oc.createBufferSource(); src.buffer=buf;
     const f1=oc.createBiquadFilter(), f2=oc.createBiquadFilter();
-    f1.type='lowpass'; f1.frequency.value=7000; f1.Q.value=0.707; f2.type='lowpass'; f2.frequency.value=7000; f2.Q.value=0.707;
+    const cut=Math.min(7000,RATE*0.44); f1.type='lowpass'; f1.frequency.value=cut; f1.Q.value=0.707; f2.type='lowpass'; f2.frequency.value=cut; f2.Q.value=0.707;
     src.connect(f1); f1.connect(f2); f2.connect(oc.destination); src.start(0);
     return oc.startRendering();
   }).then(r=>{
@@ -968,15 +971,16 @@ async function carPlay(i,startSample){
   const rec=PL.list[i]; if(!rec) return;
   if(!carOK()){ carStatText(connected()?'The car firmware has no music channel. Upload the new firmware, then connect again.':'Connect to the car first (CONNECT), or switch to PLAY ON PHONE.'); log('PLAYLIST  car not ready for music','warn'); return; }
   phoneStop(); carHalt(true);
+  CAR.rate=+(document.querySelector('#carQ [aria-pressed=true]')||{dataset:{v:16000}}).dataset.v||16000; CAR.under=0; CAR.underBase=0; CAR.underT=now(); CAR.bytes=0; CAR.bytesT=now();
   const gen=CAR.gen; PL.cur=i; CAR.prep=true; carStatText('Preparing "'+rec.name+'" ...'); plRender();
   let pcm;
-  try{ pcm=await decodeToPcm(rec.blob); }
+  try{ pcm=await decodeToPcm(rec.blob,CAR.rate); }
   catch(e){ if(gen!==CAR.gen) return; CAR.prep=false; log('PLAYLIST  cannot read "'+rec.name+'" (format not supported), skipping','err'); carStatText('Cannot read this file.'); plRender(); if(++CAR.fail<5) plNext(true); return; }
   if(gen!==CAR.gen||!carOK()) return;
   CAR.fail=0;
   CAR.pcm=pcm; CAR.pos=((startSample||0)>>1)<<1; CAR.enc={p:pcm[CAR.pos]||0,i:0}; CAR.sent=0; CAR.cons=0; CAR.doneAt=0;
   CAR.prep=false; CAR.active=true; CAR.paused=false;
-  CAR.epoch++; send('MVOL,'+$('musVol').value); send('MFLUSH,'+CAR.epoch);
+  CAR.epoch++; send('MVOL,'+$('musVol').value); send('MRATE,'+CAR.rate); send('MFLUSH,'+CAR.epoch);
   CAR.timer=setInterval(carPump,30);
   try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:rec.name,artist:'RC-01 COMMAND'}); } }catch(e){}
   carStatText('Playing on the car speaker.'); plRender();
@@ -990,7 +994,7 @@ async function carPump(){
       const n=CAR.P*2, pkt=adpcmEncode(CAR.pcm,CAR.pos,n,CAR.enc);
       await transport.sendAudio(pkt);
       if(gen!==CAR.gen) return;
-      CAR.pos+=n; CAR.sent++;
+      CAR.pos+=n; CAR.sent++; CAR.bytes+=pkt.length;
       if(CAR.paused) break;
     }
     if(gen===CAR.gen&&CAR.pos>=CAR.pcm.length&&CAR.cons>=CAR.sent){
@@ -1000,14 +1004,28 @@ async function carPump(){
   }catch(e){ if(gen===CAR.gen){ log('PLAYLIST  music link error, stopped','err'); carHalt(false); carStatText('Music stopped: link error.'); plRender(); } }
   finally{ if(gen===CAR.gen) CAR.busy=false; else CAR.busy=false; }
 }
-function carReport(epoch,cons,rx,len){
+function carReport(epoch,cons,rx,len,under){
   if(!CAR.active||epoch!==CAR.epoch||isNaN(cons)) return;
   if(cons>CAR.sent+2) return;
   CAR.cons=Math.min(cons,CAR.sent);
   if(CAR.sent>=3&&len>=12&&len<4+CAR.P){ CAR.P=len-4; log('PLAYLIST  link takes smaller packets, now '+(len-4)+' bytes','warn'); }
+  if(!isNaN(under)){
+    CAR.under=under;
+    // many gaps in a few seconds: the link is too slow for this quality, so drop one step and carry on from here
+    const t=now();
+    if(t-CAR.underT>6000){ CAR.underT=t; CAR.underBase=under; }
+    else if(under-CAR.underBase>=4&&CAR.rate>8000&&CAR.pcm&&PL.cur>=0){
+      const next=CAR.rate>12000?12000:8000, secs=carPosSec(), cur=PL.cur;
+      log('PLAYLIST  link too slow for '+(CAR.rate/1000)+'k, switching to '+(next/1000)+'k','warn');
+      setQuality(next); carPlayAt(cur,secs);
+    }
+  }
 }
-function carPosSec(){ if(!CAR.pcm) return 0; return Math.max(0,(CAR.pos-(CAR.sent-CAR.cons)*2*CAR.P)/MRATE); }
-function carDurSec(){ return CAR.pcm?CAR.pcm.length/MRATE:0; }
+function setQuality(r){ Array.prototype.forEach.call($('carQ').children,b=>b.setAttribute('aria-pressed',String(+b.dataset.v===r))); }
+function carPlayAt(i,secs){ carPlay(i,0).then(()=>{ if(CAR.pcm&&secs>1){ carSeekFrac(Math.min(0.98,secs/(CAR.pcm.length/CAR.rate))); } }); }
+$('carQ').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; setQuality(+b.dataset.v); if(CAR.active&&PL.cur>=0){ carPlayAt(PL.cur,carPosSec()); } });
+function carPosSec(){ if(!CAR.pcm) return 0; return Math.max(0,(CAR.pos-(CAR.sent-CAR.cons)*2*CAR.P)/CAR.rate); }
+function carDurSec(){ return CAR.pcm?CAR.pcm.length/CAR.rate:0; }
 function carSeekFrac(f){
   if(!CAR.pcm||!CAR.active) return;
   CAR.gen++; CAR.busy=false; CAR.epoch++; send('MFLUSH,'+CAR.epoch);
@@ -1083,7 +1101,13 @@ function plTick(){
   $('plCur').textContent=fmt(t); $('plDur').textContent=fmt(d);
   $('plSeek').value=(isFinite(d)&&d>0)?Math.round(Math.min(1,t/d)*1000):0;
 }
-setInterval(()=>{ if(PL.out==='car'&&(CAR.active||CAR.prep)){ plTick(); } },250);
+setInterval(()=>{
+  if(PL.out==='car'&&(CAR.active||CAR.prep)){ plTick(); }
+  if(PL.out==='car'&&CAR.active){
+    const t=now(); if(t-CAR.bytesT>=1000){ CAR.kbps=CAR.bytes/((t-CAR.bytesT)/1000)/1000; CAR.bytes=0; CAR.bytesT=t; }
+    carStatText((CAR.paused?'Paused':'Playing on the car')+'  |  '+(CAR.rate/1000)+'k  |  buffer '+Math.max(0,CAR.sent-CAR.cons)+' packets  |  gaps '+CAR.under+'  |  '+CAR.kbps.toFixed(1)+' kB/s');
+  }
+},250);
 pa.addEventListener('timeupdate',()=>{ if(PL.out==='phone') plTick(); });
 pa.addEventListener('loadedmetadata',()=>{ if(PL.out==='phone') $('plDur').textContent=fmt(pa.duration); });
 pa.addEventListener('play',plRender); pa.addEventListener('pause',plRender);
