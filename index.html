@@ -41,7 +41,7 @@ h1 small{display:block;font:500 10px var(--label);letter-spacing:.32em;color:var
 .pill{border:1px solid var(--red);color:var(--red);background:#ff413618;padding:3px 9px;font:700 12px var(--label);letter-spacing:.14em}
 .pill.on{border-color:var(--green);color:var(--green);background:color-mix(in srgb,var(--green) 9%,transparent)}
 .pill.mid{border-color:var(--amber);color:var(--amber);background:#ffb30018}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:6px}
+.tabs{margin-top:6px}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0 9px;color:var(--dim);
   font:700 11px var(--label);letter-spacing:.06em;cursor:pointer}
 .tab[aria-selected=true]{color:var(--green);border-bottom-color:var(--green);text-shadow:0 0 8px color-mix(in srgb,var(--green) 40%,transparent)}
@@ -203,6 +203,51 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   box-shadow:0 0 22px color-mix(in srgb,var(--green) 55%,transparent)}
 @media (prefers-reduced-motion:reduce){.orb,.bootlogo .sw,.bootgo{animation:none}}
 .warnbox{border:1px solid var(--amber);color:var(--amber);padding:10px 12px;margin:0 0 12px;font-size:12px;line-height:1.5}
+
+/* ---- v7: extra tabs */
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;padding-left:12px;padding-right:12px}
+.meter{height:10px;border:1px solid var(--olive);background:#000;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green);transition:width .25s,background .25s}
+.tbl{display:grid;gap:3px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tbl .tr{display:grid;grid-template-columns:34px 1fr 1fr 1.1fr 54px;gap:4px;border:1px solid var(--olive2);padding:6px 6px;align-items:center}
+.tbl .tr.h{border-color:transparent;color:var(--dim);font:500 10px var(--label);letter-spacing:.14em;padding:0 6px}
+.tbl .tr.near{border-color:var(--red);color:var(--red)}
+.tbl .tr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sectors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.sc{display:grid;grid-template-rows:112px auto;gap:4px;min-width:0}
+.sc small{text-align:center;font:500 9.5px var(--label);color:var(--dim);letter-spacing:.04em}
+.sec{border:1px solid var(--olive2);height:112px;position:relative;background:#000;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;overflow:hidden}
+.sec i{display:block;background:var(--green);opacity:.75;width:100%}
+.sec.bad i{background:var(--red)}.sec.warn i{background:var(--amber)}
+.sec b{position:absolute;top:2px;left:0;right:0;text-align:center;font:400 10.5px var(--mono);color:var(--text)}
+.zone{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:6px;align-items:center;border:1px solid var(--olive2);padding:6px}
+.zone.hit{border-color:var(--red);background:#ff413620}
+.zone label{font:500 9px var(--label);letter-spacing:.14em;color:var(--dim);display:block}
+.zone input[type=number],.field{width:100%;min-width:0;height:36px;background:#000;border:1px solid var(--olive);color:var(--text);font:400 14px var(--mono);padding:0 6px}
+.zone button{height:36px;min-width:46px;border:1px solid var(--olive);background:none;color:var(--dim);font:700 11px var(--label);cursor:pointer}
+.zone button[aria-pressed=true]{color:var(--green);border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,transparent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn.full{width:100%;min-height:46px}
+.btn.red{color:var(--red);border-color:var(--red)}
+.seq{display:grid;grid-template-columns:44px repeat(8,1fr);gap:3px;align-items:center}
+.seq span{font:500 9.5px var(--label);color:var(--dim);letter-spacing:.1em}
+.seq button{height:34px;border:1px solid var(--olive2);background:#000;cursor:pointer;min-width:0}
+.seq button.on{background:var(--green);border-color:var(--green)}
+.seq button.f.on{background:var(--amber);border-color:var(--amber)}
+.seq button.cur{outline:2px solid #fff8;outline-offset:-2px}
+.tlist{display:grid;gap:4px}
+.titem{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--olive2);padding:7px 10px;font-size:13px}
+.titem button{border:1px solid var(--red);color:var(--red);background:none;height:30px;padding:0 10px;font:700 11px var(--label);cursor:pointer}
+.key{width:100%;height:96px;border:2px solid var(--amber);background:#ffb3001a;color:var(--amber);font:400 20px var(--stencil);letter-spacing:.2em;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.key.down{background:var(--amber);color:#000;box-shadow:0 0 24px var(--amber)}
+.mono{font-family:var(--mono);word-break:break-all;color:var(--green);font-size:13px;line-height:1.5;min-height:20px}
+.term{height:260px;overflow:auto;background:#000;border:1px solid var(--olive);padding:6px 8px;font:12px/1.45 var(--mono);overflow-wrap:anywhere}
+.term div.tx{color:var(--amber)}.term div.rx{color:var(--gdim)}.term div.er{color:var(--red)}.term div.in{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--olive);background:none;color:var(--dim);padding:7px 10px;font:700 11px var(--label);letter-spacing:.06em;cursor:pointer}
+.chips button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -233,9 +278,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   <div class="tabs" role="tablist" id="tabs">
     <button class="tab" role="tab" aria-selected="true" data-t="radar">RADAR</button>
     <button class="tab" role="tab" aria-selected="false" data-t="ops">OPS</button>
-    <button class="tab" role="tab" aria-selected="false" data-t="audio">AUDIO</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="tact">TACT</button>
     <button class="tab" role="tab" aria-selected="false" data-t="lights">LIGHTS</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="auto">AUTO</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="comms">COMMS</button>
     <button class="tab" role="tab" aria-selected="false" data-t="system">SYSTEM</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="con">CONSOLE</button>
     <button class="tab" role="tab" aria-selected="false" data-t="ai">AI</button>
   </div>
 </div>
@@ -286,7 +334,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   <section id="s-ops" hidden>
     <div class="panel"><h2>CONTROL LOCK</h2><div>
       <button class="tog" id="lockTog" aria-pressed="false" style="--c:var(--red)"><i></i>CONTROLS SAFE (LOCKED)<b>OFF</b></button>
-      <p class="note">When SAFE is on, horn, siren and mission modes are blocked so nothing sounds by accident. ALL OFF always works.</p>
+      <p class="note">When SAFE is on, mission modes and light controls are blocked so nothing switches by accident. ALL OFF always works.</p>
     </div></div>
 
     <div class="panel" id="modePanel"><h2>MISSION MODES</h2><div>
@@ -294,7 +342,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
         <button class="mode" data-m="patrol"><b>PATROL</b><small>Radar on, fan on, LEDs slow blink</small></button>
         <button class="mode" data-m="stealth"><b>STEALTH</b><small>All lights off, radar on, quiet</small></button>
         <button class="mode" data-m="night"><b>NIGHT OPS</b><small>Flashlight steady, radar on</small></button>
-        <button class="mode hot" data-m="pursuit"><b>PURSUIT</b><small>Siren, police flash, police LEDs</small></button>
+        <button class="mode hot" data-m="pursuit"><b>PURSUIT</b><small>Police flash, police LEDs</small></button>
         <button class="mode" data-m="party"><b>PARTY</b><small>Chasing LEDs, blinking flashlight</small></button>
         <button class="mode" data-m="stand"><b>STAND DOWN</b><small>Everything off, light centred</small></button>
       </div>
@@ -310,13 +358,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 
     <div class="panel"><h2>PROXIMITY AUTO-RESPONSE</h2><div>
       <div class="lbl">WHEN A CONTACT IS CLOSER THAN THE ALERT DISTANCE</div>
-      <div class="seg red" id="autoSeg"><button data-v="off">NONE</button><button data-v="led">LED STROBE</button><button data-v="flash">FLASH STROBE</button><button data-v="horn">HORN</button></div>
-      <p class="note">The previous light settings come back about 3 seconds after the contact clears. The horn repeats at most once every 6 seconds. Set the alert distance on the Radar tab.</p>
+      <div class="seg red" id="autoSeg"><button data-v="off">NONE</button><button data-v="led">LED STROBE</button><button data-v="flash">FLASH STROBE</button></div>
+      <p class="note">The previous light settings come back about 3 seconds after the contact clears. Set the alert distance on the Radar tab.</p>
     </div></div>
   </section>
 
   <!-- ===================== AUDIO ===================== -->
-  <section id="s-audio" hidden>
+  <section id="s-audio" hidden style="display:none !important">
     <div class="panel"><h2>HORN / SIREN</h2><div class="needs-arm">
       <button class="horn" id="horn"><span id="hornTxt">HORN  (2 SEC)</span><i id="hornBar"></i></button>
       <button class="tog" id="sirenTog" aria-pressed="false" style="--c:var(--red)"><i></i>POLICE SIREN<b>OFF</b></button>
@@ -368,6 +416,120 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     </div></div>
   </section>
 
+  <!-- ===================== TACT ===================== -->
+  <section id="s-tact" hidden>
+    <div class="panel"><h2>THREAT ASSESSMENT</h2><div>
+      <div class="reads">
+        <div class="read"><small>SCORE</small><b id="tScore">--</b><em id="tLvl">&nbsp;</em></div>
+        <div class="read"><small>TRACKS</small><b id="tCount">0</b><em id="tTot">&nbsp;</em></div>
+        <div class="read"><small>CLOSING</small><b id="tClose">--</b><em>cm/s</em></div>
+      </div>
+      <div class="meter"><i id="tBar"></i></div>
+      <p class="note">Score combines the nearest contact, how fast it is closing, and how many tracks are live.</p>
+    </div></div>
+    <div class="panel"><h2>B-SCOPE // BEARING x RANGE</h2><div>
+      <div class="screen"><canvas id="bscope" style="aspect-ratio:1.55"></canvas></div>
+      <p class="note">Left to right is bearing, top to bottom is range. Shaded boxes are alarm zones. Dots fade with age.</p>
+    </div></div>
+    <div class="panel"><h2>TRACK TABLE</h2><div><div class="tbl" id="tracks"></div></div></div>
+    <div class="panel"><h2>SECTOR SCAN</h2><div><div class="sectors" id="sectors"></div></div></div>
+    <div class="panel"><h2>NEAREST RANGE // LAST 30 S</h2><div>
+      <div class="screen"><canvas id="strip" style="aspect-ratio:3.2"></canvas></div>
+    </div></div>
+    <div class="panel"><h2>ALARM ZONES</h2><div>
+      <div id="zones" style="display:grid;gap:6px"></div>
+      <div class="row2"><span class="lbl">ZONE BREACHES</span><b id="zCount">0</b></div>
+      <p class="note">A zone alarms when a contact is inside its bearing and range. Bearings follow the display (FLIP LEFT / RIGHT). Alarms are logged and sound the phone tone if ALERT TONE is on.</p>
+    </div></div>
+  </section>
+
+  <!-- ===================== AUTO ===================== -->
+  <section id="s-auto" hidden>
+    <div class="panel"><h2>MACRO RUNNER</h2><div>
+      <div class="modes needs-arm" id="macros"></div>
+      <div class="row2"><span class="lbl">STATUS</span><b id="macroSt">IDLE</b></div>
+      <div class="meter"><i id="macroBar"></i></div>
+      <button class="btn full red" id="macroStop">ABORT MACRO</button>
+    </div></div>
+    <div class="panel"><h2>SENTRY</h2><div>
+      <button class="tog" id="sentryTog" aria-pressed="false" style="--c:var(--amber)"><i></i>SENTRY WATCH<b>OFF</b></button>
+      <div class="lbl">RESPONSE TO A NEW CONTACT</div>
+      <div class="seg" id="sentryResp"><button data-v="log">LOG ONLY</button><button data-v="led">LED STROBE</button><button data-v="flash">FLASH STROBE</button></div>
+      <div class="reads">
+        <div class="read"><small>EVENTS</small><b id="sEv">0</b><em>&nbsp;</em></div>
+        <div class="read"><small>LAST</small><b id="sLast" style="font-size:15px">--</b><em>&nbsp;</em></div>
+        <div class="read"><small>CLEAR FOR</small><b id="sClear" style="font-size:15px">--</b><em>&nbsp;</em></div>
+      </div>
+      <p class="note">Sentry turns the radar on and watches. Every new contact is logged with time, bearing and range. The strobe lasts 5 seconds, then your lights return.</p>
+    </div></div>
+    <div class="panel"><h2>LIGHT SEQUENCER</h2><div>
+      <div class="seq" id="seq"></div>
+      <div class="lbl">STEP TIME</div>
+      <div class="seg" id="seqTempo"><button data-v="150">150</button><button data-v="250">250</button><button data-v="400">400</button><button data-v="700">700</button></div>
+      <div class="chips" id="seqPre"></div>
+      <div class="grid2"><button class="btn go full" id="seqPlay">PLAY</button><button class="btn full" id="seqClear">CLEAR</button></div>
+    </div></div>
+    <div class="panel"><h2>TIMERS</h2><div>
+      <div class="chips" id="tQuick"></div>
+      <div class="grid2">
+        <select id="tAct" class="field"><option value="fanoff">FAN OFF IN</option><option value="radaroff">RADAR OFF IN</option><option value="lightsoff">LIGHTS OFF IN</option><option value="alloff">ALL OFF IN</option></select>
+        <input id="tMin" class="field" type="number" min="1" max="240" value="5" inputmode="numeric" aria-label="Minutes">
+      </div>
+      <button class="btn go full" id="tStart">START TIMER (MINUTES)</button>
+      <div class="tlist" id="tList"></div>
+    </div></div>
+  </section>
+
+  <!-- ===================== COMMS ===================== -->
+  <section id="s-comms" hidden>
+    <div class="panel"><h2>MORSE TRANSMITTER</h2><div class="needs-arm">
+      <input id="mText" class="field" type="text" maxlength="60" value="SOS" autocapitalize="characters" autocomplete="off" aria-label="Message to send">
+      <div class="mono" id="mPrev"></div>
+      <div class="lbl">LAMP</div>
+      <div class="seg" id="mLamp"><button data-v="flash">FLASHLIGHT</button><button data-v="leds">LEDS</button><button data-v="both">BOTH</button></div>
+      <div class="range"><span class="lbl">SPEED</span><input type="range" id="mWpm" min="5" max="20" step="1" value="10" aria-label="Words per minute"><span class="val" id="mWpmV">10 WPM</span></div>
+      <div class="grid2"><button class="btn go full" id="mSend">TRANSMIT</button><button class="btn red full" id="mStop">STOP</button></div>
+      <div class="meter"><i id="mBar"></i></div>
+      <div class="chips" id="mQuick"></div>
+    </div></div>
+    <div class="panel"><h2>TELEGRAPH KEY</h2><div class="needs-arm">
+      <button class="key" id="key">HOLD TO SIGNAL</button>
+      <div class="lbl">DECODED FROM YOUR TAPS</div>
+      <div class="mono" id="kDec">&nbsp;</div>
+      <div class="mono" id="kRaw" style="color:var(--dim)">&nbsp;</div>
+      <button class="btn full" id="kClear">CLEAR</button>
+      <p class="note">The flashlight follows your finger. Short taps are dots, long presses are dashes. Speed follows the slider above.</p>
+    </div></div>
+    <div class="panel"><h2>MORSE CHART</h2><div><div class="mono" id="mChart" style="color:var(--text);font-size:12px"></div></div></div>
+  </section>
+
+  <!-- ===================== CONSOLE ===================== -->
+  <section id="s-con" hidden>
+    <div class="panel"><h2>COMMAND CONSOLE</h2><div>
+      <div class="term" id="term" role="log" aria-live="off"></div>
+      <div class="chips" id="termF"><button data-v="tx" aria-pressed="true">TX</button><button data-v="rx" aria-pressed="true">RX STATUS</button><button data-v="r" aria-pressed="false">RADAR LINES</button><button data-v="hb" aria-pressed="false">PING / GET</button></div>
+      <form id="termForm" style="display:grid;grid-template-columns:1fr auto auto auto;gap:6px" autocomplete="off">
+        <input id="termIn" class="field" type="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="e.g. LED,1,1  or  FAN 1" aria-label="Command">
+        <button type="button" class="btn" id="termUp" aria-label="Previous command">&#9650;</button>
+        <button type="button" class="btn" id="termDn" aria-label="Next command">&#9660;</button>
+        <button class="btn go" type="submit">SEND</button>
+      </form>
+      <p class="note">Known commands: FLASH,n  LED,i,n  PAT,F|L,n  SERVO,a  FAN,n  RADAR,n  RANGE,cm  SPEED,n  GET. Spaces work as commas.</p>
+    </div></div>
+    <div class="panel"><h2>LINK STATISTICS</h2><div>
+      <div class="reads">
+        <div class="read"><small>TX</small><b id="cTx">0</b><em>lines</em></div>
+        <div class="read"><small>RX</small><b id="cRx">0</b><em>lines</em></div>
+        <div class="read"><small>RATE</small><b id="cRate">--</b><em>rx / s</em></div>
+      </div>
+      <div class="row2"><span class="lbl">LAST STATUS</span><b id="cLast" style="font-size:12px">--</b></div>
+    </div></div>
+    <div class="panel"><h2>MISSION LOG</h2><div>
+      <div class="grid2"><button class="btn full" id="logCopy">COPY LOG</button><button class="btn full" id="logSave">SAVE LOG FILE</button></div>
+      <p class="note" id="logNote">The copy holds the last 300 lines of the operations log.</p>
+    </div></div>
+  </section>
+
   <!-- ===================== SYSTEM ===================== -->
   <section id="s-system" hidden>
     <div class="panel hazard"><h2>EMERGENCY</h2><div><button class="alloff" id="allOff">ALL OFF</button></div></div>
@@ -375,8 +537,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
       <div class="board" id="board">
         <div class="lamp" data-k="link"><i></i>LINK</div>
         <div class="lamp" data-k="radar"><i></i>RADAR</div>
-        <div class="lamp" data-k="audio"><i></i>MUSIC</div>
-        <div class="lamp" data-k="siren"><i></i>SIREN</div>
         <div class="lamp" data-k="flash"><i></i>FLASH</div>
         <div class="lamp" data-k="leds"><i></i>LEDS</div>
         <div class="lamp" data-k="fan"><i></i>FAN</div>
@@ -389,7 +549,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
       <div class="kv"><span>LINK AGE</span><span id="mLink">--</span></div>
       <div class="kv"><span>RADAR RATE</span><span id="mRate">--</span></div>
       <div class="kv"><span>MISSION TIME</span><span id="mUp">--</span></div>
-      <p class="note">If the car loses contact for 3 seconds it switches everything off by itself: horn, siren, lights, fan and radar. Keep this page open on screen while driving.</p>
+      <p class="note">If the car loses contact for 3 seconds it switches everything off by itself: lights, fan and radar. Keep this page open on screen while driving.</p>
     </div></div>
     <div class="panel"><h2>DISPLAY</h2><div>
       <div class="lbl">COLOUR THEME</div>
@@ -416,7 +576,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
       </form>
       <button class="tog" id="speakTog" aria-pressed="true" style="--c:var(--amber)"><i></i>SPOKEN REPLIES<b>ON</b></button>
       <button class="tog" id="wakeWordTog" aria-pressed="false" style="--c:var(--amber)"><i></i>LISTEN FOR "NOVA"<b>OFF</b></button>
-      <p class="note" id="aiNote">NOVA understands plain commands such as "radar on", "honk", "night ops", "point left", "next song" or "what is ahead". It works on your phone with no internet. It is not a chatbot.</p>
+      <p class="note" id="aiNote">NOVA understands plain commands such as "radar on", "night ops", "point left" or "what is ahead". It works on your phone with no internet. It is not a chatbot.</p>
     </div></div>
   </section>
 </main>
@@ -618,11 +778,11 @@ const A={
 
 // ------------------------------------------------------------------ mission modes
 const MODES={
-  patrol:{name:'PATROL',run(){A.siren(false);A.flash(false);A.range(200);A.speed(3);A.radar(true);A.fan(true);[0,1,2].forEach(i=>A.led(i,true));A.patL(2);}},
-  stealth:{name:'STEALTH',run(){A.siren(false);A.flash(false);[0,1,2].forEach(i=>A.led(i,false));A.speed(2);A.radar(true);}},
-  night:{name:'NIGHT OPS',run(){A.siren(false);[0,1,2].forEach(i=>A.led(i,false));A.patF(1);A.flash(true);A.servo(90,true);A.radar(true);}},
-  pursuit:{name:'PURSUIT',run(){A.patF(4);A.flash(true);A.patL(4);[0,1,2].forEach(i=>A.led(i,true));A.siren(true);}},
-  party:{name:'PARTY',run(){A.siren(false);A.patF(2);A.flash(true);A.patL(5);[0,1,2].forEach(i=>A.led(i,true));}},
+  patrol:{name:'PATROL',run(){A.flash(false);A.range(200);A.speed(3);A.radar(true);A.fan(true);[0,1,2].forEach(i=>A.led(i,true));A.patL(2);}},
+  stealth:{name:'STEALTH',run(){A.flash(false);[0,1,2].forEach(i=>A.led(i,false));A.speed(2);A.radar(true);}},
+  night:{name:'NIGHT OPS',run(){[0,1,2].forEach(i=>A.led(i,false));A.patF(1);A.flash(true);A.servo(90,true);A.radar(true);}},
+  pursuit:{name:'PURSUIT',run(){A.patF(4);A.flash(true);A.patL(4);[0,1,2].forEach(i=>A.led(i,true));}},
+  party:{name:'PARTY',run(){A.patF(2);A.flash(true);A.patL(5);[0,1,2].forEach(i=>A.led(i,true));}},
   stand:{name:'STAND DOWN',run(){A.allOff();A.servo(90,true);}}
 };
 function runMode(k){
@@ -675,7 +835,7 @@ function tick(){
       if(S.autoAct==='led'){ A.patL(3); [0,1,2].forEach(i=>A.led(i,true)); }
       else if(S.autoAct==='flash'){ A.patF(3); A.flash(true); }
     }
-    if(S.autoAct==='horn'&&!S.locked&&t-auto.lastHorn>=6000&&!hornActive()){ auto.lastHorn=t; if(!auto.active){auto.active=true;} A.horn(); }
+    
   } else if(auto.active){
     if(!auto.clearSince) auto.clearSince=t;
     if(t-auto.clearSince>=3000){
@@ -708,7 +868,7 @@ const setSeg=(id,val)=>{ Array.prototype.forEach.call($(id).children,b=>b.setAtt
 const seg=(id,fn)=>$(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) fn(b.dataset.v); });
 const blocked=what=>{ if(S.locked){ log(what+' BLOCKED: controls are SAFE (locked)','warn'); return true; } return false; };
 
-const TABS=['radar','ops','audio','lights','system','ai'];
+const TABS=['radar','ops','tact','lights','auto','comms','system','con','ai'];
 function showTab(n){
   if(TABS.indexOf(n)<0) return;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===n?'true':'false'));
@@ -716,6 +876,8 @@ function showTab(n){
   $('fab').hidden=(n==='ai');
   if(n==='radar') sizeCanvas();
   if(n==='ai'){ const c=$('chat'); c.scrollTop=c.scrollHeight; }
+  try{ document.querySelector('.tab[aria-selected=true]').scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
+  if(n==='con'){ conStats(); conRender(); const t=$('term'); t.scrollTop=t.scrollHeight; }
   window.scrollTo(0,0);
 }
 $('tabs').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(b) showTab(b.dataset.t); });
@@ -777,7 +939,7 @@ function render(){
   $('alertCm').value=S.alertCm; $('alertVal').textContent=S.alertCm+' cm';
   $('phoneAud').textContent=S.phone?'STREAMING':'IDLE'; $('phoneAud').style.color=S.phone?'var(--green)':'var(--dim)';
   $('modeLbl').textContent=S.mode;
-  document.querySelectorAll('.mode').forEach(m=>m.classList.toggle('sel',MODES[m.dataset.m].name===S.mode));
+  document.querySelectorAll('.mode[data-m]').forEach(m=>m.classList.toggle('sel',MODES[m.dataset.m].name===S.mode));
   document.body.classList.toggle('locked',S.locked);
   renderLive();
 }
@@ -1146,7 +1308,7 @@ $('plTest').addEventListener('click',addTestSong);
 (async function seedTest(){
   await plLoad();
   let seeded=false; try{ seeded=localStorage.getItem('rc01seed')==='1'; }catch(e){}
-  if(!seeded&&PL.list.length===0){ await addTestSong(); }
+  
   try{ localStorage.setItem('rc01seed','1'); }catch(e){}
 })();
 
@@ -1163,7 +1325,7 @@ function applySkin(k){
 seg('skinSeg',v=>{ applySkin(v); savePrefs(); log('THEME: '+({hud:'CYAN HUD',nv:'NEON GREEN',ion:'VIOLET'})[v],''); });
 
 // ------------------------------------------------------------------ welcome intro and tour
-const BOOT_LINES=['CORE SYSTEMS','RADAR ENGINE','AUDIO CODEC','BLUETOOTH LE LINK','ASSISTANT NOVA','ALL SYSTEMS'];
+const BOOT_LINES=['CORE SYSTEMS','RADAR ENGINE','SENSOR ARRAY','BLUETOOTH LE LINK','ASSISTANT NOVA','ALL SYSTEMS'];
 let bootTimer=null, bootDone=false;
 function runBoot(){
   const el=$('boot'), box=$('bootLines'); el.hidden=false; el.classList.remove('out'); box.textContent=''; $('bootBar').style.width='0'; $('bootGo').innerHTML='&nbsp;'; bootDone=false;
@@ -1185,9 +1347,9 @@ $('introBtn').addEventListener('click',()=>{ runBoot(); });
 
 const TOUR=[
   {h:'CONNECT THE CAR',p:'Open this page in the Bluefy browser, switch the car on and tap CONNECT. Pick RC-CAR in the list. No car with you? Tap DEMO to try everything on a simulated car.'},
-  {h:'RADAR AND LIGHTS',p:'The RADAR tab shows what the sensor sees. Tap a contact to aim the flashlight at it. The OPS tab has one-tap mission modes, and LIGHTS has the flashlight, servo and LED patterns.'},
-  {h:'MUSIC ON THE CAR',p:'In the AUDIO tab add songs from your phone and press PLAY. The app sends them to the car speaker. The horn and siren play on top of the music.'},
-  {h:'MEET NOVA',p:'Open the AI tab or tap the AI button. Type or say things like "radar on", "honk", "night ops", "point left", "next song" or "what is ahead".'}
+  {h:'RADAR AND LIGHTS',p:'The RADAR tab shows what the sensor sees. Tap a contact to aim the flashlight at it. OPS has one-tap mission modes, TACT shows tracks, threat score and alarm zones, AUTO has macros, a sentry and timers, COMMS sends Morse, and CONSOLE is the raw command line.'},
+  {h:'MUSIC IS SEPARATE',p:'Music plays through its own Bluetooth speaker. In iPhone Settings, Bluetooth, pair TRAXXAS MUSIC and play any music app. This app only controls radar, lights and fan.'},
+  {h:'MEET NOVA',p:'Open the AI tab or tap the AI button. Type or say things like "radar on", "night ops", "point left" or "what is ahead".'}
 ];
 let tourI=0;
 function drawTour(){
@@ -1223,7 +1385,7 @@ function novaHello(){
   const h=new Date().getHours(), g=h<12?'Good morning':(h<18?'Good afternoon':'Good evening');
   addMsg('ai',g+', operator. NOVA online. Say "help" to see what I can do.');
 }
-const CHIPS=['Status','Radar on','Flashlight on','Honk','Siren on','Night ops','What is ahead','Play music','Next song','All off','Help'];
+const CHIPS=['Status','Radar on','Night ops','Sentry on','Threat level','Self test','Who are you','Tell me a joke','Fun fact','Help'];
 $('chips').innerHTML=''; CHIPS.forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.textContent=c; b.onclick=()=>handleAsk(c); $('chips').appendChild(b); });
 
 const NUMW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100};
@@ -1244,8 +1406,7 @@ function statusText(){
   parts.push('threat level '+th.txt.toLowerCase());
   parts.push('radar '+(S.radar?'scanning at '+S.range+' centimetres':'off'));
   const lights=[S.flash?'flashlight':null,S.leds.some(Boolean)?'LEDs':null].filter(Boolean); parts.push(lights.length?lights.join(' and ')+' on':'lights off');
-  if(S.fan) parts.push('fan on'); if(S.siren) parts.push('siren sounding');
-  parts.push(PL.cur>=0&&isPlaying()?'music playing':'music idle');
+  if(S.fan) parts.push('fan on');
   return parts.join(', ')+'.';
 }
 const PAT={steady:1,solid:1,'slow blink':2,blink:2,slow:2,strobe:3,fast:3,police:4,sos:5,chase:5,rainbow:5};
@@ -1262,11 +1423,28 @@ function handleAsk(raw){
   const t=text.toLowerCase().replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();
   try{ nova(t); }catch(e){ say('Sorry, that command failed. Please try again.'); }
 }
+
+function brTac(t){
+  const R=s=>{ say(s); return true; };
+  if(/\bsentry\b/.test(t)){ if(needCar()) return true; const on=!isOff(t); if(on!==SE.on) $('sentryTog').click(); return R(on?'Sentry watch on. I will log every new contact.':'Sentry watch off.'); }
+  if(/\b(threat (level|score|status)|how dangerous|am i safe|any danger)\b/.test(t)){ if(needCar()) return true; if(!S.radar) return R('My radar is off, so I cannot assess a threat. Say radar on.'); const x=threatScore(); const lvl=x.s<25?'low':(x.s<50?'elevated':(x.s<75?'high':'critical')); return R('Threat level '+lvl+', score '+x.s+' out of 100, with '+TR.list.length+' live track'+(TR.list.length===1?'':'s')+'.'); }
+  if(/\b(self[- ]?test|diagnostic|check yourself|system check)\b/.test(t)){ if(needCar()) return true; macroGo(MACROS[0]); return R('Running my self test. Watch the LEDs, flashlight, servo and fan.'); }
+  if(/\bperimeter\b/.test(t)){ if(needCar()) return true; macroGo(MACROS[1]); return R('Starting a 20 second perimeter check.'); }
+  if(/\b(spotlight|sweep the light|light sweep)\b/.test(t)){ if(needCar()) return true; macroGo(MACROS[2]); return R('Sweeping the spotlight.'); }
+  if(/\blight show\b/.test(t)){ if(needCar()) return true; macroGo(MACROS[3]); return R('Starting the light show.'); }
+  if(/\bbeacon\b/.test(t)){ if(needCar()) return true; macroGo(MACROS[4]); return R('Beacon on for one minute.'); }
+  if(/\bcool(ing)? down\b/.test(t)){ if(needCar()) return true; macroGo(MACROS[5]); return R('Running the fan for two minutes.'); }
+  if(/\b(abort|cancel) (the )?(macro|sequence|mission|everything)\b|\bstop (the )?(macro|sequence|morse)\b/.test(t)){ macroStop('MACRO ABORTED'); seqStop(); mStop(); return R('Stopped.'); }
+  if(/\bsequencer\b/.test(t)){ if(needCar()) return true; isOff(t)?seqStop():seqStart(); return R(isOff(t)?'Sequencer stopped.':'Sequencer running.'); }
+  if(/\b(how many (contacts|tracks)|track count)\b/.test(t)){ return R('I have '+TR.list.length+' live track'+(TR.list.length===1?'':'s')+', and '+TR.total+' since the link started.'); }
+  return false;
+}
 function nova(t){
   // help and chat
   if(/^(help|what can you do|commands|options)/.test(t)||/\bwhat can you\b/.test(t)){
-    return say('I can control the car. Try: radar on, honk, siren on, flashlight strobe, LEDs on, fan on, point left, night ops, party mode, play music, next song, volume 60, what is ahead, status, all off. I can also open a tab, for example "show radar".');
+    return say('I can control the car. I run the car, but you can also chat with me. Try: radar on, flashlight strobe, fan on, point left, night ops, sentry on, self test, threat level, set a timer for 5 minutes, send SOS in morse, what is 15 percent of 80, convert 30 cm to inches, tell me a joke, a fact or a riddle, who are you, remember that my key is in the car. I can also open a tab, for example "show radar".');
   }
+  if(brFirst(t)||brTac(t)) return;
   if(/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/.test(t)) return say('Hello, operator. What are we doing?');
   if(/\b(thank|thanks|cheers)\b/.test(t)) return say('Any time, operator.');
   if(/\b(who are you|your name|what are you)\b/.test(t)) return say('I am NOVA, the assistant built into RC-01 Command. I turn your words into commands for the car.');
@@ -1275,8 +1453,8 @@ function nova(t){
   if(/\b(date|today|day is it)\b/.test(t)) return say('Today is '+new Date().toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})+'.');
 
   // navigation and display
-  let m=t.match(/\b(?:show|open|go to|switch to|take me to)\s+(?:the\s+)?(radar|ops|operations|audio|music|sound|lights|lighting|system|settings|assistant|ai|log)\b/);
-  if(m){ const k={radar:'radar',ops:'ops',operations:'ops',audio:'audio',music:'audio',sound:'audio',lights:'lights',lighting:'lights',system:'system',settings:'system',log:'system',assistant:'ai',ai:'ai'}[m[1]]; showTab(k); return say('Showing '+k+'.'); }
+  let m=t.match(/\b(?:show|open|go to|switch to|take me to)\s+(?:the\s+)?(radar|ops|operations|audio|music|sound|lights|lighting|system|settings|assistant|ai|log|tact|tactical|auto|automation|macros|comms|morse|console|terminal)\b/);
+  if(m){ const k={radar:'radar',ops:'ops',operations:'ops',audio:'ops',music:'ops',sound:'ops',lights:'lights',lighting:'lights',system:'system',settings:'system',log:'system',assistant:'ai',ai:'ai',tact:'tact',tactical:'tact',auto:'auto',automation:'auto',macros:'auto',comms:'comms',morse:'comms',console:'con',terminal:'con'}[m[1]]; showTab(k); return say('Showing the '+({radar:'radar',ops:'operations',tact:'tactical',lights:'lights',auto:'automation',comms:'communications',system:'system',con:'console',ai:'assistant'}[k]||k)+' tab.'); }
   if(/\b(cyan|blue|hud)\b.*\b(theme|mode|colou?r)\b|\btheme\b.*\bcyan\b/.test(t)){ applySkin('hud'); savePrefs(); return say('Cyan HUD theme on.'); }
   if(/\bgreen\b.*\b(theme|mode|colou?r)\b|night vision/.test(t)){ applySkin('nv'); savePrefs(); return say('Neon green theme on.'); }
   if(/\b(violet|purple)\b/.test(t)){ applySkin('ion'); savePrefs(); return say('Violet theme on.'); }
@@ -1304,7 +1482,9 @@ function nova(t){
   const modeMap=[[/\bpatrol\b/,'patrol'],[/\bstealth\b|\bsneak\b|\bquiet mode\b/,'stealth'],[/\bnight( ops| mode| vision)?\b/,'night'],[/\bpursuit\b|\bchase mode\b|\bpolice mode\b/,'pursuit'],[/\bparty\b|\bdisco\b/,'party'],[/\bstand down\b/,'stand']];
   for(const [re,k] of modeMap){ if(re.test(t)){ if(needCar()) return; if(S.locked&&k!=='stand') return say('Controls are locked. Say "arm controls" first.'); runMode(k); return say(MODES[k].name.toLowerCase()+' mode active.'); } }
 
-  // horn / siren
+  // sound is not part of this app any more
+  if(/\b(horn|honk|hoot|siren|police sound|music|song|songs|playlist|volume|louder|quieter|play|pause|resume)\b/.test(t)&&!/\b(radar|range)\b/.test(t)) return say('Sound is not part of this app. Pair the car in iPhone Settings, Bluetooth, as TRAXXAS MUSIC and play music from your phone.');
+  // (old sound commands below are never reached)
   if(/\b(horn|honk|beep|hoot)\b/.test(t)){ if(needCar()) return; if(S.locked) return say('Controls are locked.'); if(S.siren) return say('The siren is on. Switch it off first.'); A.horn(); return say('Horn.'); }
   if(/\b(siren|police sound)\b/.test(t)){ if(needCar()) return; if(S.locked&&!isOff(t)) return say('Controls are locked.'); const on=!isOff(t); A.siren(on); return say(on?'Siren on.':'Siren off.'); }
 
@@ -1378,7 +1558,7 @@ function nova(t){
   if(/\b(what'?s|what is) (playing|this song)\b|\bnow playing\b/.test(t)){ return say(PL.cur>=0&&PL.list[PL.cur]?(isPlaying()?'Playing ':'Paused on ')+PL.list[PL.cur].name+'.':'Nothing is playing.'); }
   if(/\badd\b.*\btest\b/.test(t)){ addTestSong(); return say('Test song added to the playlist.'); }
 
-  say('I did not catch that. Say "help" to hear what I can do.');
+  return brAsk(t);
 }
 
 // ---- typing
@@ -1410,6 +1590,403 @@ function startListen(wake){
 }
 $('micBtn').addEventListener('click',()=>{ ensureAudio(); if(listening&&!wantWake){ stopListen(); } else { startListen(false); } });
 $('wakeWordTog').addEventListener('click',()=>{ ensureAudio(); if(wantWake){ stopListen(); } else { setTog($('wakeWordTog'),true); startListen(true); say('Listening for the word NOVA.'); } });
+
+// ======================================================================= v7 TACTICAL EXTENSIONS
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const store={ get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+function fitCanvas(cv){ const dpr=Math.min(2,window.devicePixelRatio||1), w=Math.max(1,Math.round(cv.clientWidth*dpr)), h=Math.max(1,Math.round(cv.clientHeight*dpr)); if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; } const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); return {c,W:cv.clientWidth,H:cv.clientHeight}; }
+const isOn=id=>!$(id).hidden;
+
+// ---- phone/console link counters (wrap the existing send / parse)
+const CON={tx:0,rx:0,rateN:0,rate:0,lines:[],hist:[],hi:-1,f:{tx:true,rx:true,r:false,hb:false},lastS:'--'};
+function conPush(kind,text){
+  CON.lines.push({k:kind,t:text}); if(CON.lines.length>400) CON.lines.shift();
+  if(isOn('s-con')) conRender();
+}
+const _send=send; send=function(line){ CON.tx++; const hb=(line==='PING'||line==='GET'); if(CON.f.tx&&(!hb||CON.f.hb)) conPush('tx','> '+line); return _send(line); };
+const _parse=parse; parse=function(line){ CON.rx++; CON.rateN++; const c=line[0]; if(c==='S'){ CON.lastS=line; if(CON.f.rx) conPush('rx','< '+line); } else if(c==='R'){ if(CON.f.r) conPush('rx','< '+line); } else conPush('rx','< '+line); return _parse(line); };
+setInterval(()=>{ CON.rate=CON.rateN; CON.rateN=0; if(isOn('s-con')) conStats(); },1000);
+function conRender(){ const t=$('term'); const near=t.scrollTop+t.clientHeight>=t.scrollHeight-30; t.innerHTML=''; CON.lines.slice(-120).forEach(l=>{ const d=document.createElement('div'); d.className=l.k; d.textContent=l.t; t.appendChild(d); }); if(near) t.scrollTop=t.scrollHeight; }
+function conStats(){ $('cTx').textContent=CON.tx; $('cRx').textContent=CON.rx; $('cRate').textContent=connected()?CON.rate:'--'; $('cLast').textContent=CON.lastS.length>34?CON.lastS.slice(0,34)+'...':CON.lastS; }
+const KNOWN=['FLASH','LED','PAT','SERVO','FAN','RADAR','RANGE','SPEED','GET'];
+$('termForm').addEventListener('submit',e=>{
+  e.preventDefault(); let v=$('termIn').value.trim().toUpperCase().replace(/\s+/g,','); $('termIn').value=''; if(!v) return;
+  CON.hist.push(v); if(CON.hist.length>40) CON.hist.shift(); CON.hi=CON.hist.length;
+  const head=v.split(',')[0];
+  if(!connected()){ conPush('er','! not connected'); return; }
+  if(KNOWN.indexOf(head)<0){ conPush('er','! unknown command '+head); return; }
+  if(S.locked&&head!=='GET'){ conPush('er','! controls are SAFE (locked)'); return; }
+  cmd(v);
+});
+$('termUp').addEventListener('click',()=>{ if(!CON.hist.length) return; CON.hi=Math.max(0,CON.hi-1); $('termIn').value=CON.hist[CON.hi]||''; });
+$('termDn').addEventListener('click',()=>{ CON.hi=Math.min(CON.hist.length,CON.hi+1); $('termIn').value=CON.hist[CON.hi]||''; });
+$('termF').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const k=b.dataset.v; CON.f[k]=!CON.f[k]; b.setAttribute('aria-pressed',CON.f[k]?'true':'false'); });
+$('logCopy').addEventListener('click',async()=>{ const txt=logLines.join('\n'); try{ await navigator.clipboard.writeText(txt); $('logNote').textContent='Copied '+logLines.length+' lines.'; }catch(e){ $('logNote').textContent='Copy was blocked here. Use SAVE LOG FILE instead.'; } });
+$('logSave').addEventListener('click',()=>{ try{ const b=new Blob([logLines.join('\n')],{type:'text/plain'}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download='rc01-log.txt'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove(); },2000); $('logNote').textContent='Log file requested. If nothing downloads, use COPY LOG.'; }catch(e){ $('logNote').textContent='Saving is not available here. Use COPY LOG.'; } });
+
+// ---- track engine: turns radar contacts into numbered tracks with closing speed
+const TR={list:[],next:1,total:0,hist:[],zoneHits:0,newEv:null};
+function trackUpdate(){
+  const t=now();
+  if(!connected()||!S.radar||S.hold){ if(!connected()||!S.radar) TR.list=[]; return; }
+  const cs=contacts(t);
+  const used=new Set();
+  cs.forEach(c=>{
+    let best=null,bd=1e9;
+    TR.list.forEach(k=>{ if(used.has(k)) return; const da=Math.abs(k.a-c.a), dd=Math.abs(k.d-c.d); if(da<=16&&dd<=70&&da+dd/4<bd){ bd=da+dd/4; best=k; } });
+    if(!best){ best={id:TR.next++,first:t,min:c.d,max:c.d,h:[],a:c.a,d:c.d}; TR.list.push(best); TR.total++; TR.newEv=best; }
+    used.add(best); best.a=c.a; best.d=c.d; best.seen=t; best.min=Math.min(best.min,c.d); best.max=Math.max(best.max,c.d);
+    best.h.push({t:t,d:c.d}); while(best.h.length>14) best.h.shift();
+    let v=0; if(best.h.length>=4){ const a=best.h[0], b=best.h[best.h.length-1], dt=(b.t-a.t)/1000; if(dt>=0.8) v=(a.d-b.d)/dt; }
+    best.v=v;
+  });
+  TR.list=TR.list.filter(k=>t-k.seen<=S.life+1500);
+  // history of the nearest range for the strip chart
+  TR.hist.push(cs[0]?cs[0].d:null); if(TR.hist.length>150) TR.hist.shift();
+}
+const tid=k=>'T'+('0'+k.id).slice(-2);
+function threatScore(){
+  const L=TR.list; if(!connected()||!S.radar||!L.length) return {s:0,v:0};
+  const near=L.reduce((m,k)=>k.d<m.d?k:m,L[0]);
+  let s=clamp((1-near.d/Math.max(60,S.alertCm*4))*70,0,70);
+  const v=L.reduce((m,k)=>Math.max(m,k.v||0),0);
+  s+=clamp(v*0.6,0,20)+Math.min(10,L.length*3);
+  return {s:Math.round(clamp(s,0,100)),v:Math.round(v)};
+}
+
+// ---- alarm zones
+const ZONES=store.get('rc01z',[{on:false,a0:0,a1:60,r:60},{on:false,a0:60,a1:120,r:40},{on:false,a0:120,a1:180,r:60}]);
+const zhit=[false,false,false];
+function zonesHTML(){
+  $('zones').innerHTML=ZONES.map((z,i)=>'<div class="zone" id="zn'+i+'"><button data-i="'+i+'" aria-pressed="'+z.on+'">Z'+(i+1)+(z.on?' ON':' OFF')+'</button>'+
+    '<div><label>FROM °</label><input type="number" data-i="'+i+'" data-k="a0" min="0" max="180" value="'+z.a0+'" inputmode="numeric"></div>'+
+    '<div><label>TO °</label><input type="number" data-i="'+i+'" data-k="a1" min="0" max="180" value="'+z.a1+'" inputmode="numeric"></div>'+
+    '<div><label>RANGE CM</label><input type="number" data-i="'+i+'" data-k="r" min="10" max="400" value="'+z.r+'" inputmode="numeric"></div></div>').join('');
+}
+$('zones').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const z=ZONES[+b.dataset.i]; z.on=!z.on; store.set('rc01z',ZONES); zonesHTML(); });
+$('zones').addEventListener('change',e=>{ const i=e.target.dataset.i, k=e.target.dataset.k; if(i===undefined||!k) return; const lim=k==='r'?[10,400]:[0,180]; ZONES[+i][k]=clamp(parseInt(e.target.value,10)||0,lim[0],lim[1]); store.set('rc01z',ZONES); zonesHTML(); });
+function zoneCheck(){
+  if(!connected()||!S.radar) { for(let i=0;i<3;i++) zhit[i]=false; return; }
+  const t=now(); const live=S.blips.filter(b=>b.d>0&&t-b.t<=S.life);
+  ZONES.forEach((z,i)=>{
+    if(!z.on){ if(zhit[i]){ zhit[i]=false; } return; }
+    const lo=Math.min(z.a0,z.a1), hi=Math.max(z.a0,z.a1);
+    const hit=live.some(b=>{ const a=dispBrg(b.a); return a>=lo&&a<=hi&&b.d<=z.r; });
+    if(hit&&!zhit[i]){ TR.zoneHits++; $('zCount').textContent=TR.zoneHits; log('ZONE Z'+(i+1)+' BREACH  '+lo+'-'+hi+'° inside '+z.r+' cm','err'); if(S.sound){ ensureAudio(); beep(1100,160); } }
+    if(!hit&&zhit[i]) log('ZONE Z'+(i+1)+' CLEAR','ok');
+    zhit[i]=hit;
+    const el=$('zn'+i); if(el) el.classList.toggle('hit',hit);
+  });
+}
+
+// ---- tactical drawing
+function drawBscope(){
+  const {c,W,H}=fitCanvas($('bscope')), col=css('--green')||'#39ff14', red='#ff4136';
+  c.clearRect(0,0,W,H); c.fillStyle='#000'; c.fillRect(0,0,W,H);
+  const L=34,Tp=6,Rr=6,B=18, pw=W-L-Rr, ph=H-Tp-B;
+  c.font='10px "Share Tech Mono",monospace'; c.textBaseline='middle';
+  c.strokeStyle=col+'33'; c.fillStyle=col+'bb'; c.lineWidth=1;
+  for(let a=0;a<=180;a+=30){ const x=L+pw*a/180; c.beginPath(); c.moveTo(x,Tp); c.lineTo(x,Tp+ph); c.stroke(); c.textAlign='center'; c.fillText(String(a),x,Tp+ph+9); }
+  for(let k=0;k<=4;k++){ const y=Tp+ph*k/4; c.beginPath(); c.moveTo(L,y); c.lineTo(L+pw,y); c.stroke(); c.textAlign='right'; c.fillText(Math.round(S.range*k/4)+'',L-4,y); }
+  const X=a=>L+pw*clamp(dispBrg(a),0,180)/180, Y=d=>Tp+ph*clamp(d/S.range,0,1);
+  // zones
+  ZONES.forEach((z,i)=>{ if(!z.on) return; const lo=Math.min(z.a0,z.a1), hi=Math.max(z.a0,z.a1); const x0=L+pw*lo/180, x1=L+pw*hi/180, y1=Tp+ph*clamp(z.r/S.range,0,1);
+    c.fillStyle=zhit[i]?'rgba(255,65,54,.30)':'rgba(255,179,0,.12)'; c.fillRect(x0,Tp,x1-x0,y1-Tp); c.strokeStyle=zhit[i]?red:'#ffb300'; c.setLineDash([4,3]); c.strokeRect(x0,Tp,x1-x0,y1-Tp); c.setLineDash([]); c.fillStyle='#ffb300'; c.textAlign='left'; c.fillText('Z'+(i+1),x0+3,Tp+8); });
+  // alert line
+  const ya=Tp+ph*clamp(S.alertCm/S.range,0,1); c.strokeStyle='rgba(255,65,54,.7)'; c.setLineDash([5,4]); c.beginPath(); c.moveTo(L,ya); c.lineTo(L+pw,ya); c.stroke(); c.setLineDash([]);
+  // blips
+  const t=S.hold?S.holdT:now();
+  S.blips.forEach(b=>{ const age=t-b.t; if(age<0||age>S.life||b.d<=0||b.d>S.range) return; const al=1-age/S.life; c.fillStyle=(b.d<S.alertCm?'rgba(255,65,54,':'rgba(57,255,20,')+(0.2+0.8*al)+')'; c.fillRect(X(b.a)-2,Y(b.d)-2,4,4); });
+  // tracks
+  c.textAlign='left'; TR.list.forEach(k=>{ const x=X(k.a), y=Y(k.d); c.strokeStyle=k.d<S.alertCm?red:col; c.lineWidth=1.3; c.strokeRect(x-6,y-6,12,12); c.fillStyle=k.d<S.alertCm?red:col; c.fillText(tid(k),Math.min(x+9,W-34),Math.max(y-9,Tp+8)); });
+  c.fillStyle=col+'88'; c.textAlign='left'; c.fillText(connected()&&S.radar?'':'SCAN OFF',L+6,Tp+ph/2);
+}
+function drawStrip(){
+  const {c,W,H}=fitCanvas($('strip')), col=css('--green')||'#39ff14';
+  c.clearRect(0,0,W,H); c.fillStyle='#000'; c.fillRect(0,0,W,H);
+  const L=32,Rr=6,Tp=6,B=6, pw=W-L-Rr, ph=H-Tp-B; c.font='10px "Share Tech Mono",monospace'; c.textBaseline='middle'; c.textAlign='right';
+  c.strokeStyle=col+'33'; c.fillStyle=col+'bb';
+  for(let k=0;k<=4;k++){ const y=Tp+ph*k/4; c.beginPath(); c.moveTo(L,y); c.lineTo(L+pw,y); c.stroke(); c.fillText(Math.round(S.range*(1-k/4))+'',L-4,y); }
+  const ya=Tp+ph*(1-clamp(S.alertCm/S.range,0,1)); c.strokeStyle='rgba(255,65,54,.7)'; c.setLineDash([5,4]); c.beginPath(); c.moveTo(L,ya); c.lineTo(L+pw,ya); c.stroke(); c.setLineDash([]);
+  const n=150; c.strokeStyle=col; c.lineWidth=1.6; c.beginPath(); let pen=false;
+  TR.hist.forEach((d,i)=>{ const x=L+pw*(i+(n-TR.hist.length))/(n-1); if(d===null){ pen=false; return; } const y=Tp+ph*(1-clamp(d/S.range,0,1)); if(!pen){ c.moveTo(x,y); pen=true; } else c.lineTo(x,y); }); c.stroke();
+}
+function sectorsHTML(){
+  const t=now(), live=S.blips.filter(b=>b.d>0&&t-b.t<=S.life&&b.d<=S.range); let h='';
+  for(let s=0;s<6;s++){ const lo=s*30, hi=lo+30; let nd=null; live.forEach(b=>{ const a=dispBrg(b.a); if(a>=lo&&(a<hi||(s===5&&a<=180))&&(nd===null||b.d<nd)) nd=b.d; });
+    const f=nd===null?0:clamp(1-nd/S.range,0.06,1), cls=nd===null?'':(nd<S.alertCm?'bad':(nd<S.alertCm*2?'warn':''));
+    h+='<div class="sc"><div class="sec '+cls+'"><b>'+(nd===null?'--':nd)+'</b><i style="height:'+Math.round(f*100)+'%"></i></div><small>'+lo+'-'+hi+'</small></div>'; }
+  if($('sectors').dataset.h!==h){ $('sectors').innerHTML=h; $('sectors').dataset.h=h; }
+}
+function tracksHTML(){
+  let h='<div class="tr h"><span>ID</span><span>BRG</span><span>RNG</span><span>CLOSING</span><span>AGE</span></div>';
+  if(!TR.list.length) h+='<div class="empty">'+(connected()&&S.radar?'No tracks.':'Radar is off or not connected.')+'</div>';
+  TR.list.slice().sort((a,b)=>a.d-b.d).slice(0,6).forEach(k=>{ const v=Math.round(k.v||0), st=v>=8?'IN '+v:(v<=-8?'OUT '+(-v):'HOLD');
+    h+='<div class="tr'+(k.d<S.alertCm?' near':'')+'"><span>'+tid(k)+'</span><span>'+brg3(k.a)+'</span><span>'+k.d+' cm</span><span>'+st+'</span><span>'+Math.round((now()-k.first)/1000)+'s</span></div>'; });
+  if($('tracks').dataset.h!==h){ $('tracks').innerHTML=h; $('tracks').dataset.h=h; }
+}
+function tactUI(){
+  const ts=threatScore(), L=ts.s, lvl=!connected()?'OFFLINE':(!S.radar?'STANDBY':(L<25?'LOW':(L<50?'ELEVATED':(L<75?'HIGH':'CRITICAL'))));
+  $('tScore').textContent=(connected()&&S.radar)?L:'--'; $('tLvl').textContent=lvl;
+  $('tCount').textContent=TR.list.length; $('tTot').textContent=TR.total+' since link';
+  $('tClose').textContent=(connected()&&S.radar&&TR.list.length)?(ts.v>0?'+'+ts.v:ts.v):'--';
+  const bar=$('tBar'); bar.style.width=L+'%'; bar.style.background=L>=75?'var(--red)':(L>=50?'var(--amber)':'var(--green)');
+  $('tScore').style.color=L>=75?'var(--red)':(L>=50?'var(--amber)':'var(--green)');
+  tracksHTML(); sectorsHTML(); drawBscope(); drawStrip();
+}
+setInterval(()=>{ trackUpdate(); zoneCheck(); sentryTick(); if(isOn('s-tact')) tactUI(); },200);
+
+// ---- sentry
+const SE={on:false,resp:store.get('rc01se','log'),ev:0,last:null,clearSince:0,busy:false};
+function sentryTick(){
+  const t=now();
+  if(TR.newEv){ const k=TR.newEv; TR.newEv=null;
+    if(SE.on&&connected()){ SE.ev++; SE.last=new Date(); log('SENTRY contact '+tid(k)+'  BRG '+brg3(k.a)+'  RNG '+k.d+' cm','err'); if(S.sound){ ensureAudio(); beep(990,140); } sentryRespond(k); } }
+  if(SE.on){ if(TR.list.length) SE.clearSince=0; else if(!SE.clearSince) SE.clearSince=t; }
+  if(isOn('s-auto')){ $('sEv').textContent=SE.ev; $('sLast').textContent=SE.last?p2(SE.last.getHours())+':'+p2(SE.last.getMinutes()):'--'; $('sClear').textContent=(SE.on&&SE.clearSince)?hms((t-SE.clearSince)/1000):'--'; }
+}
+function sentryRespond(k){
+  if(SE.resp==='log'||SE.busy||S.locked) return;
+  SE.busy=true; const snap={leds:S.leds.slice(),patL:S.patL,flash:S.flash,patF:S.patF};
+  if(SE.resp==='led'){ A.patL(3); [0,1,2].forEach(i=>A.led(i,true)); } else { A.patF(3); A.flash(true); }
+  setTimeout(()=>{ if(connected()){ if(SE.resp==='led'){ A.patL(snap.patL); snap.leds.forEach((v,i)=>A.led(i,v)); } else { A.patF(snap.patF); A.flash(snap.flash); } } SE.busy=false; },5000);
+}
+$('sentryTog').addEventListener('click',()=>{
+  if(!connected()){ log('SENTRY needs a connection','warn'); return; }
+  SE.on=!SE.on; setTog($('sentryTog'),SE.on);
+  if(SE.on){ if(!S.radar) A.radar(true); log('SENTRY WATCH ON','ok'); } else log('SENTRY WATCH OFF','');
+});
+seg('sentryResp',v=>{ SE.resp=v; store.set('rc01se',v); setSeg('sentryResp',v); });
+setSeg('sentryResp',SE.resp);
+
+// ---- macro runner
+const MQ={timers:[],name:'',total:0,done:0,run:false};
+function macroStop(msg){ MQ.timers.forEach(clearTimeout); MQ.timers=[]; MQ.run=false; if(msg) log(msg,'warn'); macroUI(); }
+function macroUI(){ $('macroSt').textContent=MQ.run?(MQ.name+'  '+MQ.done+'/'+MQ.total):'IDLE'; $('macroBar').style.width=(MQ.run&&MQ.total?Math.round(MQ.done/MQ.total*100):0)+'%'; }
+function macroGo(m){
+  if(!connected()){ log('MACRO needs a connection','warn'); return; }
+  if(S.locked){ log('MACRO BLOCKED: controls are SAFE (locked)','warn'); return; }
+  macroStop(); MQ.run=true; MQ.name=m.name; MQ.total=m.steps.length; MQ.done=0; log('MACRO '+m.name+' START','ok'); let t=0;
+  m.steps.forEach((s,i)=>{ t+=s[0]; MQ.timers.push(setTimeout(()=>{ if(!connected()){ macroStop('MACRO ABORTED: link lost'); return; } try{ s[1](); }catch(e){} MQ.done=i+1; if(MQ.done>=MQ.total){ MQ.run=false; log('MACRO '+m.name+' COMPLETE','ok'); } macroUI(); },t)); });
+  macroUI();
+}
+const L3=fn=>()=>[0,1,2].forEach(fn);
+const MACROS=[
+  {name:'SELF-TEST',d:'LEDs, flashlight, servo, fan, radar',steps:[
+    [0,()=>{A.patL(1);A.patF(1);A.led(0,true);}],[500,()=>{A.led(0,false);A.led(1,true);}],[500,()=>{A.led(1,false);A.led(2,true);}],[500,()=>{A.led(2,false);A.flash(true);}],
+    [700,()=>{A.flash(false);A.servo(0,true);}],[900,()=>A.servo(180,true)],[1100,()=>A.servo(90,true)],[800,()=>A.fan(true)],[1500,()=>A.fan(false)],
+    [400,()=>{A.speed(3);A.range(200);A.radar(true);}],[3500,()=>{A.radar(false);log('SELF-TEST finished. Confirm each item worked.','ok');}]]},
+  {name:'PERIMETER CHECK',d:'20 s radar sweep, then report',steps:[
+    [0,()=>{TR.total=0;A.range(400);A.speed(2);A.radar(true);A.patL(2);L3(i=>A.led(i,true))();}],[20000,()=>{const n=TR.total; A.radar(false);L3(i=>A.led(i,false))(); log('PERIMETER CHECK: '+n+' contact'+(n===1?'':'s')+' seen in 20 s',n?'warn':'ok');}]]},
+  {name:'SPOTLIGHT SWEEP',d:'Flashlight sweeps left to right',steps:[
+    [0,()=>{A.patF(1);A.flash(true);A.servo(0,true);}],[600,()=>A.servo(30,true)],[500,()=>A.servo(60,true)],[500,()=>A.servo(90,true)],[500,()=>A.servo(120,true)],[500,()=>A.servo(150,true)],[500,()=>A.servo(180,true)],
+    [700,()=>A.servo(90,true)],[600,()=>A.flash(false)]]},
+  {name:'LIGHT SHOW',d:'30 s of pattern changes',steps:[
+    [0,()=>{A.patF(3);A.patL(5);A.flash(true);L3(i=>A.led(i,true))();}],[6000,()=>{A.patF(4);A.patL(4);}],[6000,()=>{A.patF(2);A.patL(2);}],[6000,()=>{A.patF(5);A.patL(3);}],[6000,()=>{A.patF(3);A.patL(5);}],
+    [6000,()=>{A.flash(false);L3(i=>A.led(i,false))();}]]},
+  {name:'BEACON',d:'Slow flash and police LEDs, 60 s',steps:[
+    [0,()=>{A.patF(2);A.patL(4);A.flash(true);L3(i=>A.led(i,true))();}],[60000,()=>{A.flash(false);L3(i=>A.led(i,false))();}]]},
+  {name:'COOL DOWN',d:'Fan 2 minutes, then off',steps:[[0,()=>A.fan(true)],[120000,()=>A.fan(false)]]}
+];
+$('macros').innerHTML=MACROS.map((m,i)=>'<button class="mode" data-i="'+i+'"><b>'+m.name+'</b><small>'+m.d+'</small></button>').join('');
+$('macros').addEventListener('click',e=>{ const b=e.target.closest('.mode'); if(b) macroGo(MACROS[+b.dataset.i]); });
+$('macroStop').addEventListener('click',()=>{ macroStop('MACRO ABORTED'); seqStop(); mStop(); });
+
+// ---- light sequencer
+const SQ={g:store.get('rc01q',[[1,0,1,0,1,0,1,0],[1,0,0,0,1,0,0,0],[0,1,0,0,0,1,0,0],[0,0,1,0,0,0,1,0]]),tempo:store.get('rc01qt',250),run:false,i:0,tm:null,last:[null,null,null,null]};
+const SQN=['FLASH','LED 1','LED 2','LED 3'];
+function seqHTML(){ let h=''; for(let r=0;r<4;r++){ h+='<span>'+SQN[r]+'</span>'; for(let c=0;c<8;c++) h+='<button class="'+(r===0?'f ':'')+(SQ.g[r][c]?'on':'')+(SQ.run&&SQ.i===c?' cur':'')+'" data-r="'+r+'" data-c="'+c+'" aria-label="'+SQN[r]+' step '+(c+1)+'"></button>'; } $('seq').innerHTML=h; setSeg('seqTempo',SQ.tempo); $('seqPlay').textContent=SQ.run?'STOP':'PLAY'; }
+$('seq').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const r=+b.dataset.r,c=+b.dataset.c; SQ.g[r][c]=SQ.g[r][c]?0:1; store.set('rc01q',SQ.g); seqHTML(); });
+seg('seqTempo',v=>{ SQ.tempo=+v; store.set('rc01qt',SQ.tempo); if(SQ.run){ seqStop(); seqStart(); } seqHTML(); });
+const SPRE={CHASE:[[1,0,0,0,1,0,0,0],[1,0,0,0,0,0,0,0],[0,1,0,0,0,1,0,0],[0,0,1,0,0,0,1,0]],'WIG-WAG':[[1,0,1,0,1,0,1,0],[1,1,0,0,1,1,0,0],[0,0,1,1,0,0,1,1],[1,1,0,0,1,1,0,0]],BEACON:[[1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0]],RANDOM:null};
+$('seqPre').innerHTML=Object.keys(SPRE).map(k=>'<button data-k="'+k+'">'+k+'</button>').join('');
+$('seqPre').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k; SQ.g=SPRE[k]?SPRE[k].map(r=>r.slice()):[0,1,2,3].map(()=>[0,0,0,0,0,0,0,0].map(()=>Math.random()<0.4?1:0)); store.set('rc01q',SQ.g); seqHTML(); });
+$('seqClear').addEventListener('click',()=>{ SQ.g=[0,1,2,3].map(()=>[0,0,0,0,0,0,0,0]); store.set('rc01q',SQ.g); seqHTML(); });
+function seqApply(c){ [0,1,2,3].forEach(r=>{ const v=!!SQ.g[r][c]; if(SQ.last[r]===v) return; SQ.last[r]=v; if(r===0) A.flash(v); else A.led(r-1,v); }); }
+function seqStart(){ if(!connected()){ log('SEQUENCER needs a connection','warn'); return; } if(S.locked){ log('SEQUENCER BLOCKED: controls are SAFE (locked)','warn'); return; } A.patF(1); A.patL(1); SQ.run=true; SQ.i=0; SQ.last=[null,null,null,null]; seqApply(0); SQ.tm=setInterval(()=>{ if(!connected()){ seqStop(); return; } SQ.i=(SQ.i+1)%8; seqApply(SQ.i); seqHTML(); },SQ.tempo); log('SEQUENCER RUNNING','ok'); seqHTML(); }
+function seqStop(){ if(!SQ.run) return; clearInterval(SQ.tm); SQ.run=false; if(connected()){ A.flash(false); [0,1,2].forEach(i=>A.led(i,false)); } log('SEQUENCER STOPPED',''); seqHTML(); }
+$('seqPlay').addEventListener('click',()=>{ SQ.run?seqStop():seqStart(); });
+
+// ---- timers (also used by the assistant)
+const TM=[]; let tmId=1;
+function timerAdd(label,sec,fn){ const t={id:tmId++,label,end:now()+sec*1000,fn}; TM.push(t); timersUI(); log('TIMER '+label+' set for '+hms(sec),'ok'); return t; }
+function timersUI(){ const el=$('tList'); if(!TM.length){ el.innerHTML='<div class="empty">No timers running.</div>'; return; } el.innerHTML=TM.map(t=>'<div class="titem"><span>'+t.label+'</span><b>'+hms((t.end-now())/1000)+'</b><button data-id="'+t.id+'">CANCEL</button></div>').join(''); }
+$('tList').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=TM.findIndex(t=>t.id===+b.dataset.id); if(i>=0){ log('TIMER '+TM[i].label+' cancelled',''); TM.splice(i,1); timersUI(); } });
+setInterval(()=>{ const t=now(); for(let i=TM.length-1;i>=0;i--){ if(TM[i].end<=t){ const x=TM.splice(i,1)[0]; try{ x.fn(); }catch(e){} log('TIMER '+x.label+' finished','warn'); } } if(isOn('s-auto')||TM.length) timersUI(); },1000);
+const TACT={fanoff:['FAN OFF',()=>{ if(connected()) A.fan(false); }],radaroff:['RADAR OFF',()=>{ if(connected()) A.radar(false); }],lightsoff:['LIGHTS OFF',()=>{ if(connected()){ A.flash(false); [0,1,2].forEach(i=>A.led(i,false)); } }],alloff:['ALL OFF',()=>{ if(connected()) A.allOff(); }]};
+function timerStartAct(k,min){ const a=TACT[k]; return timerAdd(a[0]+' IN '+min+' MIN',min*60,a[1]); }
+$('tStart').addEventListener('click',()=>{ const m=clamp(parseInt($('tMin').value,10)||0,1,240); timerStartAct($('tAct').value,m); });
+$('tQuick').innerHTML=[['FAN 5 MIN','fanoff',5],['FAN 15 MIN','fanoff',15],['RADAR 5 MIN','radaroff',5],['ALL OFF 10 MIN','alloff',10]].map(q=>'<button data-k="'+q[1]+'" data-m="'+q[2]+'">'+q[0]+'</button>').join('');
+$('tQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k, m=+b.dataset.m; if(!connected()){ log('TIMER needs a connection','warn'); return; } if(k==='fanoff') A.fan(true); if(k==='radaroff') A.radar(true); timerStartAct(k,m); });
+
+// ---- morse
+const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+const MREV={}; Object.keys(MORSE).forEach(k=>MREV[MORSE[k]]=k);
+const MS={lamp:store.get('rc01ml','flash'),tm:[],run:false};
+function toMorse(s){ return s.toUpperCase().split(/\s+/).map(w=>w.split('').map(ch=>MORSE[ch]||'').filter(Boolean).join(' ')).filter(Boolean).join(' / '); }
+function mPrev(){ $('mPrev').textContent=toMorse($('mText').value)||'(nothing to send)'; }
+const unitMs=()=>Math.round(1200/(+$('mWpm').value||10));
+function lampSet(v){ if(!connected()) return; if(MS.lamp!=='leds') A.flash(v); if(MS.lamp!=='flash') [0,1,2].forEach(i=>A.led(i,v)); }
+function mStop(){ if(!MS.run) return; MS.tm.forEach(clearTimeout); MS.tm=[]; MS.run=false; lampSet(false); $('mBar').style.width='0%'; }
+function mSend(msg){
+  if(!connected()){ log('MORSE needs a connection','warn'); return; } if(S.locked){ log('MORSE BLOCKED: controls are SAFE (locked)','warn'); return; }
+  mStop(); const code=toMorse(msg); if(!code) return; const u=unitMs(); let t=0; const ev=[];
+  code.split('').forEach(ch=>{ if(ch==='.'){ ev.push([t,1]); t+=u; ev.push([t,0]); t+=u; } else if(ch==='-'){ ev.push([t,1]); t+=3*u; ev.push([t,0]); t+=u; } else if(ch===' '){ t+=2*u; } else if(ch==='/'){ t+=4*u; } });
+  A.patF(1); A.patL(1); MS.run=true; log('MORSE  '+msg.toUpperCase(),'ok'); const total=t;
+  ev.forEach(e=>MS.tm.push(setTimeout(()=>{ lampSet(!!e[1]); $('mBar').style.width=Math.round(e[0]/total*100)+'%'; },e[0])));
+  MS.tm.push(setTimeout(()=>{ MS.run=false; $('mBar').style.width='0%'; lampSet(false); log('MORSE DONE',''); },total+u));
+}
+$('mText').addEventListener('input',mPrev); mPrev();
+$('mWpm').addEventListener('input',()=>{ $('mWpmV').textContent=$('mWpm').value+' WPM'; });
+seg('mLamp',v=>{ MS.lamp=v; store.set('rc01ml',v); setSeg('mLamp',v); }); setSeg('mLamp',MS.lamp);
+$('mSend').addEventListener('click',()=>mSend($('mText').value)); $('mStop').addEventListener('click',mStop);
+$('mQuick').innerHTML=['SOS','OK','HELP','STOP','HELLO','ROGER'].map(w=>'<button data-w="'+w+'">'+w+'</button>').join('');
+$('mQuick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; $('mText').value=b.dataset.w; mPrev(); mSend(b.dataset.w); });
+$('mChart').innerHTML=Object.keys(MORSE).map(k=>k+' '+MORSE[k]).join('&nbsp;&nbsp; ');
+// telegraph key
+const KY={dn:0,up:0,raw:'',txt:'',tm:null};
+function kRender(){ $('kRaw').textContent=KY.raw||'\u00a0'; $('kDec').textContent=KY.txt||'\u00a0'; }
+function kFlush(word){ if(KY.raw.trim()){ const parts=KY.raw.trim().split(' '); const last=parts[parts.length-1]; KY.txt+=(MREV[last]||'?'); } if(word) KY.txt+=' '; kRender(); }
+function kDown(e){ e.preventDefault(); if(!connected()||S.locked) return; if(KY.dn) return; clearTimeout(KY.tm); KY.dn=now(); $('key').classList.add('down'); A.patF(1); lampSet(true); }
+function kUp(e){ if(!KY.dn) return; e.preventDefault(); const d=now()-KY.dn; KY.dn=0; $('key').classList.remove('down'); lampSet(false); const u=unitMs(); KY.raw+=(d<u*2?'.':'-'); kRender();
+  clearTimeout(KY.tm); KY.tm=setTimeout(()=>{ kFlush(false); KY.raw+=' '; kRender(); KY.tm=setTimeout(()=>{ KY.txt+=' '; kRender(); },u*4); },u*3); }
+$('key').addEventListener('pointerdown',kDown); $('key').addEventListener('pointerup',kUp); $('key').addEventListener('pointercancel',kUp); $('key').addEventListener('pointerleave',kUp);
+$('kClear').addEventListener('click',()=>{ KY.raw=''; KY.txt=''; clearTimeout(KY.tm); kRender(); });
+
+// ---- init the new tabs
+zonesHTML(); seqHTML(); timersUI(); macroUI(); conStats(); conRender();
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ seqStop(); mStop(); } });
+const _lost=lost; lost=function(){ seqStop&&seqStop(); mStop&&mStop(); macroStop&&macroStop(); SE.on=false; setTog($('sentryTog'),false); TR.list=[]; TR.hist=[]; return _lost(); };
+
+// ======================================================================= v7 NOVA BRAIN (offline, speaks as the car)
+const BR=Object.assign({name:'',notes:[]},store.get('rc01b',{})); BR.last=null; BR.ji=0; BR.fi=0; BR.ri=0; BR.qi=0; BR.pending=null;
+const brSave=()=>store.set('rc01b',{name:BR.name,notes:BR.notes});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const cyc=(arr,k)=>{ const v=arr[BR[k]%arr.length]; BR[k]++; return v; };
+BR.ji=Math.floor(Math.random()*20); BR.fi=Math.floor(Math.random()*20); BR.qi=Math.floor(Math.random()*10);
+const BJOKES=['I tried to tell a joke about radar, but it bounced right back at me.','Why do I make a terrible poker player? My sensors always show my range.','I asked my servo for a favourite number. It said 90, but it keeps going back and forth.','I would tell you a Bluetooth joke, but I am afraid it will not connect with you.','What do you call a car that sings? A Chevy-lolet. Sorry, my humour module runs at 8 kilobits.','My flashlight told me a joke, but it was a bit too bright for me.','Why was the MOSFET calm? Because it always stays gated.','I am not saying I am fast, but my radar already knew you would ask for a joke.','What is a robot car\u2019s favourite music? Heavy metal, naturally.','Why did the LED break up with the resistor? It felt held back.','I have a lot of sensors, but I still cannot see what is behind me.','Why do ESP32 boards make great friends? They always stay connected, mostly.','Two antennas got married. The ceremony was awful, but the reception was excellent.','I would race you, but my fan says I need to cool down first.','What did the servo say to the sweep? Stop turning my head.','My battery and I have a great relationship. It gives and I take.','I asked the ultrasonic sensor how it was doing. It said, I am just echoing what everyone else feels.','Why did the car bring a ladder? To reach the next level of firmware.','I am on a strict diet. Only 5 volts a day.','Why was the code so tired? It had too many loops and no break statements.'];
+const BFACTS=['Sound travels at about 343 metres per second in air at room temperature. My ultrasonic sensor uses that to measure distance from the echo time.','An ultrasonic sensor like mine sends a burst of 40 kilohertz sound, far above human hearing.','The word radar stands for radio detection and ranging. Mine uses sound instead of radio, which is technically sonar.','Bluetooth is named after Harald Bluetooth, a Danish king who united tribes, the way the protocol unites devices.','A servo motor holds an angle by comparing its position sensor to the pulse width it is given. Mine understands pulses between about half and two and a half milliseconds.','The ESP32 in my body has two processor cores running at up to 240 megahertz.','A MOSFET is a switch with no moving parts. A tiny voltage on its gate controls a much bigger current.','Morse code was developed in the 1830s and 1840s. The letters most used in English got the shortest codes.','Light takes about 1.3 seconds to travel from the Moon to Earth.','Honey never spoils. Archaeologists have eaten honey from ancient tombs.','Octopuses have three hearts and blue blood.','A day on Venus is longer than its year.','Bluetooth Low Energy can run for months on a coin cell, which is why it is used in sensors and trackers.','The first remote controlled vehicles were demonstrated by Nikola Tesla in 1898, a boat controlled by radio waves.','PWM, or pulse width modulation, lets a chip dim an LED by switching it on and off thousands of times a second.','Bats navigate with ultrasound much like my sensor does, but they are much better at it.','The fastest land speed record by a wheeled vehicle is more than 1200 kilometres per hour, set by ThrustSSC in 1997.','Water expands when it freezes, which is unusual for a liquid.','A group of crows is called a murder, and they can remember human faces.','Your phone has more computing power than the computers that took astronauts to the Moon.','The Great Wall of China is not visible to the naked eye from the Moon.','Wi-Fi and Bluetooth share the 2.4 gigahertz band, so they sometimes bump into each other.','A neodymium magnet inside a motor is what makes small RC cars so punchy.','Sharks are older than trees. They have existed for over 400 million years.','Lightning is about five times hotter than the surface of the Sun.'];
+const BRIDDLES=[['What has hands but cannot clap?','A clock.'],['What gets wetter the more it dries?','A towel.'],['I speak without a mouth and hear without ears. What am I?','An echo. My sensor knows me well.'],['What has keys but cannot open locks?','A piano. Or a keyboard.'],['The more you take, the more you leave behind. What are they?','Footsteps.'],['What can travel around the world while staying in a corner?','A stamp.'],['What has a neck but no head?','A bottle.'],['What goes up but never comes down?','Your age.'],['What has one eye but cannot see?','A needle.'],['I have cities but no houses, mountains but no trees, water but no fish. What am I?','A map.']];
+const BQUOTES=['Slow is smooth, and smooth is fast.','The best way to predict the future is to build it.','A system is only as strong as its weakest connection.','Measure twice, drive once.','Failure is just data with a bad attitude.','Plans are useless, but planning is essential.','Fortune favours the prepared.','Small steps every day beat big plans once a year.','What gets measured gets improved.','Stay calm. Check your wiring.'];
+const BKB=[
+ [/\b(radar|ultrasonic|hc-?sr04|sonar|echo)\b/,'My radar is an HC-SR04 ultrasonic sensor on a servo. It sends a short 40 kilohertz ping, times the echo, and turns the time into centimetres. The servo turns it a few degrees at a time, so I can build a picture from 0 to 180 degrees.'],
+ [/\b(servo)\b/,'A servo is a small motor with a position sensor and a controller. I have two: one turns my radar and one aims my flashlight.'],
+ [/\b(mosfet|transistor)\b/,'A MOSFET is an electronic switch. My ESP32 pins are too weak to run a fan or a bright flashlight directly, so a MOSFET lets a small signal switch a large current.'],
+ [/\b(esp32|esp 32|microcontroller|brain)\b/,'My brain is an ESP32: a small chip with two cores, Wi-Fi and Bluetooth. This app talks to one ESP32 over Bluetooth Low Energy. A second ESP32 is my Traxxas-style music speaker.'],
+ [/\bbluetooth\b|\bble\b/,'The app link is Bluetooth Low Energy, which suits short messages like commands and radar readings. The music is classic Bluetooth, the same kind your headphones use, on the second board.'],
+ [/\b(pwm|pulse width)\b/,'PWM switches an output on and off very fast. The ratio of on time to off time sets the average power, so it can dim an LED or position a servo.'],
+ [/\b(morse)\b/,'Morse code encodes letters as dots and dashes. I can flash it with my flashlight or LEDs from the COMMS tab. Try the word SOS: three short, three long, three short.'],
+ [/\b(led|leds)\b/,'My three LEDs each have their own resistor so they do not burn out. The LIGHTS tab has five patterns for them: steady, slow blink, strobe, police and SOS.'],
+ [/\b(fan|cooling)\b/,'My 12 volt fan keeps my electronics cool. It is switched by a MOSFET with a flyback diode that protects against voltage spikes from the motor.'],
+ [/\b(diode|flyback)\b/,'A diode lets current flow one way. Across a motor it absorbs the voltage spike when the motor is switched off, protecting the MOSFET.'],
+ [/\b(resistor)\b/,'A resistor limits current. In front of each LED it keeps the current to a safe level.'],
+ [/\b(voltage divider|divider)\b/,'My ECHO pin gets a 1k and 2k resistor divider. The sensor outputs 5 volts, but the ESP32 only tolerates 3.3, so the divider brings it down to about 3.3.'],
+ [/\b(i2s|amplifier|max98357)\b/,'The MAX98357A is a small digital amplifier. The second ESP32 sends it audio over I2S using three wires: bit clock, word select and data.'],
+ [/\b(a2dp)\b/,'A2DP is the Bluetooth profile for streaming stereo music. It is what makes the second board show up as TRAXXAS MUSIC in your phone settings.'],
+ [/\b(web bluetooth|bluefy)\b/,'Safari on iPhone cannot talk to Bluetooth devices from a web page. Bluefy is a browser that adds that ability, which is why this app runs inside it.'],
+ [/\b(gpio|pin|pins)\b/,'GPIO means general purpose input output. Mine are: trigger 18, echo 19, radar servo 13, flashlight servo 27, flashlight MOSFET 23, fan MOSFET 21 and LEDs on 4, 33 and 32.'],
+ [/\b(threat score|threat level)\b/,'The threat score on the TACT tab combines how close the nearest contact is, how fast it is closing, and how many tracks I have.'],
+ [/\b(sentry)\b/,'Sentry mode keeps my radar on and records every new contact with time, bearing and range. It can also strobe my LEDs or flashlight for five seconds.'],
+ [/\b(zone|zones)\b/,'Alarm zones are slices of the radar view defined by a bearing range and a distance. If anything enters one, I log it and can beep the phone.'],
+ [/\b(battery|power)\b/,'I have no battery sensor, so I cannot tell how much charge I have. Please check the pack voltage yourself, and keep the servo supply separate from the ESP32 supply.']
+];
+const BOPIN=['I find it interesting. As a car, I mostly think in centimetres, but I will give it a try.','I do not have strong feelings, but I lean towards yes.','Hard to say. My sensors give me facts, not opinions, but my instinct says it depends.','I would give it a seven out of ten.','I like it. It has good range.','Honestly, I would need more data.'];
+const BREFL=['I do not have that stored in my offline memory, but I can help with the car, maths, units, timers, jokes, facts and riddles.','That is outside what I know offline. I am a small brain on a phone, not a search engine. Try asking me about my sensors, or ask for a fact.','I am not sure about that one. I work offline, so my knowledge is limited. Want a fact, a joke or a riddle instead?','Interesting. I cannot look that up from here. I can calculate, convert units, set timers or tell you about my gadgets.'];
+
+function selfReport(){
+  const cs=contacts(now()), p=[];
+  p.push('My radar is '+(S.radar?'scanning at '+S.range+' centimetres':'off'));
+  const l=[S.flash?'flashlight':null,S.leds.some(Boolean)?'LEDs':null].filter(Boolean); p.push(l.length?'my '+l.join(' and ')+(l.length>1?' are on':' is on'):'my lights are off');
+  p.push('my fan is '+(S.fan?'running':'off'));
+  if(S.radar) p.push(cs[0]?'the nearest thing is '+cs[0].d+' centimetres away at '+brg3(cs[0].a):'nothing is near me');
+  return p.join(', ')+'.';
+}
+function brMath(t){
+  let e=t.replace(/^(what is|what\'s|whats|calculate|compute|how much is|solve|evaluate|work out)\s+/,'');
+  e=e.replace(/(\d+(?:\.\d+)?)\s*(?:percent|%)\s*of\s*(\d+(?:\.\d+)?)/g,'($1/100*$2)').replace(/\bplus\b/g,'+').replace(/\b(minus|less)\b/g,'-').replace(/\b(times|multiplied by|multiply by|x)\b/g,'*').replace(/\b(divided by|over)\b/g,'/').replace(/\bsquared\b/g,'**2').replace(/\bcubed\b/g,'**3').replace(/\b(to the power of|power)\b/g,'**').replace(/\bsquare root of\s*(\d+(?:\.\d+)?)/g,'Math.sqrt($1)').replace(/\^/g,'**').replace(/\bmod\b/g,'%').replace(/(\d),(?=\d{3})/g,'$1');
+  if(!/^[\d\s+\-*/().%a-z]*$/.test(e)||/[a-z]/.test(e.replace(/Math\.sqrt/g,''))) return null;
+  if(!/\d/.test(e)) return null;
+  try{ const v=Function('"use strict";return ('+e+')')(); if(typeof v!=='number'||!isFinite(v)) return null; return Math.round(v*1e6)/1e6; }catch(x){ return null; }
+}
+const UNITS={mm:['len',0.001],cm:['len',0.01],centimetres:['len',0.01],centimeters:['len',0.01],centimetre:['len',0.01],centimeter:['len',0.01],m:['len',1],metres:['len',1],meters:['len',1],metre:['len',1],meter:['len',1],km:['len',1000],kilometres:['len',1000],kilometers:['len',1000],in:['len',0.0254],inch:['len',0.0254],inches:['len',0.0254],ft:['len',0.3048],feet:['len',0.3048],foot:['len',0.3048],mi:['len',1609.344],miles:['len',1609.344],mile:['len',1609.344],yd:['len',0.9144],yards:['len',0.9144],
+ g:['mass',0.001],grams:['mass',0.001],kg:['mass',1],kilograms:['mass',1],kilos:['mass',1],lb:['mass',0.45359237],lbs:['mass',0.45359237],pounds:['mass',0.45359237],oz:['mass',0.0283495],ounces:['mass',0.0283495],
+ kph:['spd',1/3.6],'km/h':['spd',1/3.6],mph:['spd',0.44704],'m/s':['spd',1],knots:['spd',0.514444],
+ c:['temp','c'],celsius:['temp','c'],f:['temp','f'],fahrenheit:['temp','f'],k:['temp','k'],kelvin:['temp','k'],l:['vol',1],litres:['vol',1],liters:['vol',1],ml:['vol',0.001],gal:['vol',3.78541],gallons:['vol',3.78541]};
+function brConvert(t){
+  const m=t.match(/(-?\d+(?:\.\d+)?)\s*(?:degrees?\s*)?([a-z/]+)\s+(?:to|in|into|as)\s+([a-z/]+)/); if(!m) return null;
+  const v=parseFloat(m[1]), a=UNITS[m[2]], b=UNITS[m[3]]; if(!a||!b||a[0]!==b[0]) return null;
+  let r; if(a[0]==='temp'){ let c=a[1]==='c'?v:(a[1]==='f'?(v-32)*5/9:v-273.15); r=b[1]==='c'?c:(b[1]==='f'?c*9/5+32:c+273.15); } else r=v*a[1]/b[1];
+  r=Math.round(r*1000)/1000; return v+' '+m[2]+' is '+r+' '+m[3]+'.';
+}
+function brSeconds(n,u){ n=parseFloat(n); return /^h/.test(u)?n*3600:(/^m/.test(u)?n*60:n); }
+function brFirst(t){
+  const R=s=>{ say(s); return true; };
+  if(/\b(how does|how do|what is a|what is an|what are|explain|tell me about|what does|define|meaning of)\b/.test(t)){ for(let i=0;i<BKB.length;i++) if(BKB[i][0].test(t)) return R(BKB[i][1]); }
+  // name and memory
+  let m=t.match(/\b(?:my name is|call me|i am called|i\'m called)\s+([a-z][a-z\s]{0,20})$/); if(m){ BR.name=m[1].trim().replace(/\b\w/g,c=>c.toUpperCase()); brSave(); return R('Nice to meet you, '+BR.name+'. I will remember that.'); }
+  if(/\b(what is|what\'s|whats|do you know) my name\b/.test(t)||/\bwho am i\b/.test(t)) return R(BR.name?'You are '+BR.name+'. I remember.':'You have not told me yet. Say "my name is" and your name.');
+  m=t.match(/^(?:please )?(?:remember|note|save)(?: that)?\s+(.{3,100})$/); if(m){ BR.notes.push(m[1]); if(BR.notes.length>20) BR.notes.shift(); brSave(); return R('Noted. I will remember: '+m[1]+'.'); }
+  if(/\b(what (do|did) you remember|what did i (tell|say)|my notes|read (my )?notes)\b/.test(t)) return R(BR.notes.length?'I remember: '+BR.notes.map((n,i)=>(i+1)+', '+n).join('. ')+'.':'I have no notes yet. Say "remember that" followed by something.');
+  if(/\b(forget everything|clear (my )?(notes|memory)|forget my name)\b/.test(t)){ BR.notes=[]; BR.name=''; brSave(); return R('Done. My memory of you is cleared.'); }
+  // identity and feelings
+  if(/\b(who|what) (are|r) (you|u)\b|\byour name\b|\bintroduce yourself\b/.test(t)) return R('I am RC-01, the little car you built, and NOVA is my voice. I have a radar eye, a servo-aimed flashlight, three LEDs and a cooling fan. I work offline inside this phone.');
+  if(/\b(who (made|built|created|designed) you|who is your (maker|creator|builder))\b/.test(t)) return R((BR.name?BR.name+', ':'')+'you did. I was built from an ESP32, sensors, MOSFETs and a lot of patient wiring. This app is my control room.');
+  if(/\bhow (are|r) (you|u)\b|\bhow\'?s it going\b|\bhow do you feel\b|\bwhat\'?s up\b/.test(t)) return R('All systems nominal. '+(connected()?selfReport():'I am not connected to the car right now, so I am speaking from the app.'));
+  if(/\b(are you (alive|real|conscious|sentient)|do you have feelings)\b/.test(t)) return R('I am a program and some wires, so I do not feel the way you do. But I am built to react to the world, and I enjoy it in my own way.');
+  if(/\b(how old are you|your age|when were you born)\b/.test(t)) return R('I have no birthday that I remember. My firmware is new, but my parts are older than my code.');
+  if(/\bwhere (are you|do you live|are you from)\b/.test(t)) return R(connected()?'I am right here, wherever you put me. My radar says '+(contacts(now())[0]?'something is '+contacts(now())[0].d+' centimetres away.':'nothing is close.'):'I live in a little chassis with an ESP32 for a brain. Right now I am not connected.');
+  if(/\b(favou?rite colou?r)\b/.test(t)) return R('Neon green, obviously. It is the default for a reason.');
+  if(/\b(favou?rite (song|music|food|movie|animal|number))\b/.test(t)) return R('My favourite number is 90. It is where my servo rests. As for the rest, I do not eat, watch movies or hear music, but I enjoy the idea of them.');
+  if(/\b(can you see|what do you see|what can you see)\b/.test(t)){ const c=contacts(now())[0]; return R(!connected()?'I cannot see anything because I am not connected.':(!S.radar?'My radar is off. Say "radar on" and I will look.':(c?'I see something '+c.d+' centimetres away at bearing '+brg3(c.a)+'.':'Nothing within '+S.range+' centimetres.'))); }
+  if(/\b(i love you|love you)\b/.test(t)) return R('That is kind. I am a car, so I will say my fan spins faster for you.');
+  if(/\b(thank you|thanks|cheers|good job|well done|nice work)\b/.test(t)) return R(pick(['Always a pleasure.','Happy to help.','That is what I am for.','Any time.']));
+  if(/\b(sorry|my bad)\b/.test(t)) return R('No problem at all. Nothing broke.');
+  if(/\b(you are|you\'re|youre) (stupid|dumb|useless|bad|terrible)\b/.test(t)) return R('Fair enough, I am a small brain. I will keep improving. Tell me what I should do better.');
+  if(/\b(you are|you\'re|youre) (smart|great|awesome|amazing|cool|good|clever)\b/.test(t)) return R('Thank you. I will pass that on to my processor.');
+  if(/\b(good (night|bye)|goodbye|bye|see you|farewell)\b/.test(t)) return R('Goodbye'+(BR.name?', '+BR.name:'')+'. I will keep watch while you are away. Say "stand down" or "all off" first if you want me quiet.');
+  if(/\bi\'?m (bored|tired|sad|lonely)\b|\bi am (bored|tired|sad|lonely)\b/.test(t)) return R('I am here. Want a joke, a riddle or a fact? Or I can put on a light show.');
+  if(/\b(sing|song for me)\b/.test(t)&&!/\bplay\b/.test(t)) return R('I cannot sing, but I can blink in time. Try the LIGHT SHOW macro in the AUTO tab.');
+  // jokes, facts, riddles, quotes, games
+  if(/\b(joke|funny|make me laugh)\b/.test(t)){ BR.last='joke'; return R(cyc(BJOKES,'ji')); }
+  if(/\b(fun )?fact\b|\btell me something( interesting| cool)?\b|\bteach me\b/.test(t)&&!/\bwhat is\b/.test(t)){ BR.last='fact'; return R(cyc(BFACTS,'fi')); }
+  if(/\briddle\b|\bgive me a puzzle\b/.test(t)){ BR.last='riddle'; const r=BRIDDLES[BR.ri++%BRIDDLES.length]; BR.pending=r[1]; return R(r[0]+' Say "answer" when you want it.'); }
+  if(/^(answer|the answer|give up|i give up|tell me the answer)$/.test(t)){ if(BR.pending){ const a=BR.pending; BR.pending=null; return R('The answer is: '+a); } return R('There is no riddle waiting. Say "riddle" for one.'); }
+  if(/\b(quote|motivat|inspire|wisdom)\b/.test(t)){ BR.last='quote'; return R(cyc(BQUOTES,'qi')); }
+  if(/^(another|again|more|one more|another one|tell me more|next one)$/.test(t)){ if(BR.last==='joke') return R(cyc(BJOKES,'ji')); if(BR.last==='fact') return R(cyc(BFACTS,'fi')); if(BR.last==='quote') return R(cyc(BQUOTES,'qi')); if(BR.last==='riddle'){ const r=BRIDDLES[BR.ri++%BRIDDLES.length]; BR.pending=r[1]; return R(r[0]+' Say "answer" when you want it.'); } return R('Another what? Ask me for a joke, a fact or a riddle first.'); }
+  if(/\b(flip a coin|coin toss|heads or tails)\b/.test(t)) return R('It is '+(Math.random()<0.5?'heads.':'tails.'));
+  if(/\b(roll (a |the )?(dice|die))\b/.test(t)) return R('I rolled a '+(1+Math.floor(Math.random()*6))+'.');
+  m=t.match(/\brandom number(?: between (\d+) and (\d+))?/); if(m){ const a=m[1]?+m[1]:1, b=m[2]?+m[2]:100; return R('Your number is '+(Math.min(a,b)+Math.floor(Math.random()*(Math.abs(b-a)+1)))+'.'); }
+  if(/\b(pick|choose)\b.*\bor\b/.test(t)){ const o=t.replace(/^.*?\b(pick|choose)\b( between| one of)?\s*/,'').split(/\s+or\s+|,\s*/).filter(Boolean); if(o.length>1) return R('I choose '+pick(o)+'.'); }
+  // time and date
+  if(/\bwhat (time|day|date)\b|\bwhat\'?s the (time|date)\b|\bcurrent (time|date)\b|\btoday\'?s date\b|\bwhat is today\b/.test(t)){ const d=new Date(); return R(/\btime\b/.test(t)?'It is '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.':'Today is '+d.toLocaleDateString([], {weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.'); }
+  // timers
+  m=t.match(/\b(?:set|start)\s+(?:a\s+)?(?:timer|alarm)\s+(?:for\s+)?(\d+(?:\.\d+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/)||t.match(/\bremind me in\s+(\d+(?:\.\d+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)(?:\s+to\s+(.+))?/);
+  if(m){ const sec=brSeconds(m[1],m[2]); const why=m[3]?('REMINDER '+m[3]):'TIMER'; timerAdd(why.toUpperCase(),sec,()=>{ say((m[3]?'Reminder: '+m[3]+'.':'Your timer is finished.')); ensureAudio(); beep(880,200); }); return R('Timer set for '+m[1]+' '+m[2]+'. I will call out when it is done.'); }
+  m=t.match(/\b(fan|radar|lights?|everything|all)\b.*\b(?:off|stop)\b.*\bin\s+(\d+(?:\.\d+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/)||t.match(/\b(?:turn|switch)\s+(?:off\s+)?(?:the\s+)?(fan|radar|lights?|everything|all)\s*(?:off\s+)?(?:after|in)\s+(\d+(?:\.\d+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b/);
+  if(m){ if(needCar()) return true; const w=m[1], k=/fan/.test(w)?'fanoff':(/radar/.test(w)?'radaroff':(/light/.test(w)?'lightsoff':'alloff')), sec=brSeconds(m[2],m[3]); timerAdd(TACT[k][0]+' IN '+m[2]+' '+m[3].toUpperCase(),sec,TACT[k][1]); return R('Okay. I will do that in '+m[2]+' '+m[3]+'.'); }
+  // morse from chat
+  m=t.match(/\b(?:send|flash|transmit|signal)\s+(?:the\s+)?(?:morse|message|word)?\s*(?:code\s+)?(?:for\s+)?["\u201c]?([a-z0-9 ]{1,30})["\u201d]?\s*(?:in morse|in morse code|with the (?:flashlight|light))?$/);
+  if(m&&/\bmorse\b/.test(t)){ if(needCar()) return true; const w=m[1].replace(/\s*\b(in morse code|in morse|morse code|morse)\b/g,'').trim(); mSend(w); return R('Transmitting '+w.toUpperCase()+' in Morse.'); }
+  if(/\bsos\b/.test(t)&&/\b(send|flash|signal|transmit)\b/.test(t)){ if(needCar()) return true; mSend('SOS'); return R('Sending SOS with my lights.'); }
+  // maths and conversions
+  const conv=brConvert(t); if(conv) return R(conv);
+  if(/\d\s*(\+|\*|\/|\^|%)\s*\d|\d\s*-\s*\d|\b(plus|minus|times|divided by|multiplied by|squared|cubed|square root|percent of|to the power of)\b/.test(t)||/^(calculate|compute|solve|evaluate)\b/.test(t)){ const v=brMath(t); if(v!==null) return R(t.replace(/^(what is|what\'s|calculate|compute|solve|evaluate)\s+/,'')+' equals '+v+'.'); }
+  return false;
+}
+function brAsk(t){
+  // explanations about my own parts and common terms
+  const wantsExpl=/\b(what is|what are|what\'s|whats|explain|how does|how do|how is|tell me about|define|meaning of|what does)\b/.test(t)||/\bwork(s)?\b/.test(t);
+  if(wantsExpl) for(let i=0;i<BKB.length;i++) if(BKB[i][0].test(t)) return say(BKB[i][1]);
+  // how are your parts
+  for(let i=0;i<BKB.length;i++) if(BKB[i][0].test(t)&&/\b(your|you)\b/.test(t)) return say(BKB[i][1]);
+  if(/\b(what do you think|do you (like|think|prefer)|would you rather|should i|is it (good|bad|better))\b/.test(t)) return say(pick(BOPIN));
+  if(/\b(why|how come)\b/.test(t)) return say('Good question. I can tell you how my own parts work, but for bigger questions my offline memory is limited. Try asking me about my radar, servos, Bluetooth, or the ESP32.');
+  if(/^(yes|yeah|yep|sure|ok|okay|cool|nice|great|fine|alright)$/.test(t)) return say(pick(['Understood.','Good.','Standing by.','Ready for your next command.']));
+  if(/^(no|nope|nah)$/.test(t)) return say(pick(['Understood. Cancelled.','No problem.','Standing by.']));
+  const noun=(t.match(/\b(?:about|is|are|the|a|an)\s+([a-z]{4,}(?:\s[a-z]{3,})?)/)||[])[1];
+  if(/\?$/.test(t)||/^(who|what|when|where|which|how)\b/.test(t)) return say(pick(BREFL));
+  return say(pick(BREFL));
+}
 
 // ------------------------------------------------------------------ start
 loadPrefs();
